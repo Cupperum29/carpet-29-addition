@@ -6,10 +6,10 @@
 //
 // 指令：
 //      1.根据投掷器/合成器数量计算能供给的猪灵的数量
-//        /gold_amount_calculator_for_piglin dropper <数量> -> 根据投掷器数量计算其能供给的猪灵的数量
-//        /gold_amount_calculator_for_piglin crafter <数量> -> 根据合成器数量计算其能供给的猪灵的数量
+//        /gold_amount_calculator_for_piglin dropper <投掷器数量> -> 根据投掷器数量计算其能供给的猪灵的数量
+//        /gold_amount_calculator_for_piglin crafter <合成器数量> -> 根据合成器数量计算其能供给的猪灵的数量
 //      2.根据猪灵的数量计算所需的投掷器/合成器数量
-//        /gold_amount_calculator_for_piglin piglin <数量> -> 根据猪灵的数量计算所需的投掷器/合成器数量
+//        /gold_amount_calculator_for_piglin piglin <猪灵数量> -> 根据猪灵的数量计算所需的投掷器/合成器数量
 //
 // 数据：
 //      1.猪灵交易间隔 6 秒
@@ -124,7 +124,8 @@ calc_gold_amount(piglin_amount) ->
     calc_dropper = piglin_amount / (global_piglin_trade_cycle / global_dropper_cycle);
     calc_crafter = piglin_amount / (global_piglin_trade_cycle / global_crafter_cycle * global_craft_rate);
 
-    if//判断投掷器数量是否为整数
+    //判断投掷器数量是否为整数
+    if
     (
         calc_dropper % 1 != 0,
         (
