@@ -12,7 +12,7 @@
   "carpet.rule.piglinTradeEfficiencyCalculator.desc": "根据猪灵数量计算各种物品的交易效率以及总效率",
   "carpet.rule.piglinTradeEfficiencyCalculator.extra.0": "/piglin_trade_efficiency_calculator\n用法：\n/piglin_trade_efficiency_calculator <piglin number> -> 输出猪灵交易效率列表\n/piglin_trade_efficiency_calculator <piglin number> <item> -> 输出猪灵交易中特定物品的效率",
   //容器进脏报警
-  "carpet.rule.itemAlarmForContainer.name": "容器进脏报警",
+  "carpet.rule.itemAlarmForContainer.name": "容器进脏报警器",
   "carpet.rule.itemAlarmForContainer.desc": "容器中进了不该进的物品或者物品的数量达到某个条件后报警",
   "carpet.rule.itemAlarmForContainer.extra.0": "/item_alarm_for_container\n用法：\n/item_alarm_for_container blacklist <pos> <item> -> 位于<pos>容器进入指定的物品即报警\n/item_alarm_for_container whitelist <pos> <item> -> 位于<pos>容器进入非指定的物品即报警\n/item_alarm_for_container capacity <pos> <item> is <capacity> -> 位于<pos>容器物品数量达到<capacity>时报警\n/item_alarm_for_container capacity <pos> <item> not <capacity>-> 位于<pos>容器物品数量不为<capacity>时报警\n/item_alarm_for_container capacity <pos> <item> greater <capacity> -> 位于<pos>容器物品数量大于<capacity>时报警\n/item_alarm_for_container capacity <pos> <item> less <capacity> -> 位于<pos>容器物品数量小于<capacity>时报警\n/item_alarm_for_container cycle -> 获取当前检测周期，默认值:1gt\n/item_alarm_for_container cycle <tick> -> 改变当前检测周期为<tick>",
 //命令
