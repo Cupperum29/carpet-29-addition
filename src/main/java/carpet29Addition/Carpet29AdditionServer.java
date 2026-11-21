@@ -1,0 +1,133 @@
+package carpet29Addition;
+
+import carpet.CarpetExtension;
+import carpet.CarpetServer;
+import carpet.api.settings.SettingsManager;
+import carpet.script.CarpetScriptServer;
+import carpet.script.Module;
+import carpet29Addition.utils.Carpet29AdditionTranslation;
+import com.mojang.brigadier.CommandDispatcher;
+import net.fabricmc.api.ModInitializer;
+import net.fabricmc.loader.api.FabricLoader;
+import net.fabricmc.loader.api.ModContainer;
+import net.minecraft.commands.CommandBuildContext;
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.server.level.ServerPlayer;
+import carpet29Addition.commands.explainPermissionLevel;
+
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Stream;
+
+
+public class Carpet29AdditionServer implements CarpetExtension, ModInitializer
+{
+    //需要扫描scarpet脚本和库文件的路径
+    private static final String SCRIPT_DIR = "assets/carpet-29-addition/scarpet/";
+    // 扫描所有需要加载的scarpet脚本文件和库文件
+    private static List<Module> scanModules()
+    {
+        List<Module> modules = new ArrayList<>();
+        ModContainer container = FabricLoader.getInstance().getModContainer("carpet-29-addition").orElseThrow();
+        for (Path root : container.getRootPaths())
+        {
+            Path dir = root.resolve(SCRIPT_DIR);
+            if (!Files.exists(dir)) continue;
+            try (Stream<Path> stream = Files.walk(dir))
+            {
+                stream.filter(Files::isRegularFile)
+                        .filter(p ->
+                        {
+                            String f = p.getFileName().toString();
+                            return f.endsWith(".sc") || f.endsWith(".scl");//sc.代表脚本文件，scl代表库文件
+                        })
+                        .forEach(p -> modules.add(Module.fromPath(p)));
+            } catch (IOException e){throw new RuntimeException("Failed to scan bundled scripts", e);}
+        }
+        return modules;
+    }
+
+    private static final List<Module> MODULES = scanModules();
+
+    @Override
+    public void onInitialize()//初始化时调用
+    {
+        CarpetServer.manageExtension(this);// 把自己注册进 CarpetServer.extensions
+        // 注册列表中的脚本：.sc 注册为规则脚本，.scl 注册为内置库文件
+        MODULES.forEach(module ->
+        {
+            if (module.library())
+            {
+                CarpetScriptServer.registerBuiltInApp(module);//库文件
+            }
+            else
+            {
+                CarpetScriptServer.registerSettingsApp(module);//脚本文件
+            }
+        });
+    }
+
+    public void onGameStarted()//游戏启动时调用
+    {
+        CarpetServer.settingsManager.parseSettingsClass(registeringRules.class);//解析registeringRules.class中的所有规则，要添加规则就到这个类中添加
+
+        /*
+        CarpetServer.settingsManager.registerRuleObserver
+        (
+         (source, changedRule, userInput) ->
+          {
+            if (source == null)
+            {
+                return;
+            }
+
+            if (changedRule.categories().contains("29"))
+            {
+                Messenger.m(source, "gi 29 规则已变更: " + changedRule.name() + " = " + userInput);
+            }
+            else
+            {
+                Messenger.print_server_message
+                        (source.getServer(), source.getTextName() + " 修改了 Carpet 规则 " + changedRule.name());
+            }
+          }
+        );*/
+    }
+
+    @Override
+    public SettingsManager extensionSettingsManager()
+    {
+        return CarpetServer.settingsManager;
+    }
+
+    @Override
+    public void registerCommands(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext commandBuildContext)//注册命令调用
+    {
+        explainPermissionLevel.register(dispatcher);
+    }
+
+
+
+    @Override
+    public void onPlayerLoggedIn(ServerPlayer player)//玩家登录时调用
+    {
+
+    }
+
+    @Override
+    public void onPlayerLoggedOut(ServerPlayer player)//玩家退出时调用
+    {
+
+    }
+
+    @Override
+    public Map<String, String> canHasTranslations(String lang)//获取所有翻译
+    {
+        return Carpet29AdditionTranslation.getTranslationFromResourcePath(lang);
+    }
+}

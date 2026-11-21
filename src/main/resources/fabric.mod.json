@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "carpet-29-addition",
+  "version": "${version}",
+  "name": "Carpet 29 Addition",
+  "description": "29的一些妙妙工具",
+  "authors": ["Cupperum29"],
+  "contact":
+  {
+    "homepage": "https://space.bilibili.com/86969415"
+  },
+  "license": "MIT",
+  "icon": "assets/carpet-29-addition/icon.png",
+  "environment": "*",
+  "entrypoints":
+  {
+    "fabric-datagen": ["carpet29Addition.client.Carpet29AdditionDataGenerator"],
+    "client": ["carpet29Addition.client.Carpet29AdditionClient"],
+    "main": ["carpet29Addition.Carpet29AdditionServer"]
+  },
+  "mixins": ["carpet-29-addition.mixins.json"],
+  "depends":
+  {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "carpet": "*",
+    "minecraft": "${minecraft_version}"
+  }
+}

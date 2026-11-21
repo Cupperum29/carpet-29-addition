@@ -1,0 +1,21 @@
+{//换行符：\n
+//地毯分类
+  "carpet.category.storage": "Storage Tech",
+  "carpet.category.calculator": "Calculator",
+//规则
+  //金锭数量计算器
+  "carpet.rule.goldAmountCalculatorForPiglin.name": "goldAmountCalculatorForPiglin",
+  "carpet.rule.goldAmountCalculatorForPiglin.desc": "Calculate the efficiency of gold ingot replenishment based on the number of piglin and how many droppers/synthesizers are needed",
+  "carpet.rule.goldAmountCalculatorForPiglin.extra.0": "0\n1",
+  //猪林交易效率计算器
+  "carpet.rule.piglinTradeEfficiencyCalculator.name": "piglinTradeEfficiencyCalculator",
+  "carpet.rule.piglinTradeEfficiencyCalculator.desc": "Calculate the total efficiency and the transaction efficiency of various items based on the number of piglins",
+  "carpet.rule.piglinTradeEfficiencyCalculator.extra.0": "/piglin_trade_efficiency_calculator\nusage: \n/piglin_trade_efficiency_calculator <piglin number> -> print the list of trade efficiency\n/piglin_trade_efficiency_calculator <piglin number> <item> -> print the trade efficiency of item you want",
+  //容器进脏报警
+  "carpet.rule.itemAlarmForContainer.name": "itemAlarmForContainer",
+  "carpet.rule.itemAlarmForContainer.desc": "Alarm when items that should not be put in the container or the number of items reaches a certain condition",
+  "carpet.rule.itemAlarmForContainer.extra.0": "/item_alarm_for_container\nusage:\n/item_alarm_for_container blacklist <pos> <item> -> alarm when the item you set is in the container at position <pos>\n/item_alarm_for_container whitelist <pos> <item> -> alarm when the item except for what you set is in the container at position <pos>\n/item_alarm_for_container capacity <pos> <item> is <capacity> -> alarm when the capacity of item you set reach <capacity> in the container at position <pos>\n/item_alarm_for_container capacity <pos> <item> not <capacity>-> alarm when the capacity of item you set is not <capacity> in the container at position <pos>\n/item_alarm_for_container capacity <pos> <item> greater <capacity> -> alarm when the capacity of item you set is greater than <capacity> in the container at position <pos>\n/item_alarm_for_container capacity <pos> <item> less <capacity> -> alarm when the capacity of item you set is less than <capacity> in the container at position <pos>\n/item_alarm_for_container cycle -> get the current cycle of detection,default:1gt\n/item_alarm_for_container cycle <tick> -> change the current cycle of detection to <tick>",
+  //指令
+    //解释权限等级
+    "carpet29.command.explainPermissionLevel.success": "§l=============================================§r\nPermission level\n§7§l·§r§aLevel 0§r: Normal player, no cheat permissions, restricted by spawn protection, no cheat permissions, can only use basic information commands such as /tell and /me\n§7§l·§r§bLevel 1§r: Moderator, not restricted by spawn protection, otherwise the same as a normal player\n§7§l·§r§eLevel 2§r: Game master, not restricted by worldspawnpoiont protection, allowed to use cheat commands such as /tp and /give\n§7§l·§r§6Level 3§r: Server admin, allowed to use multiplayer management commands such as /kick and /ban\n§7§l·§r§cLevel 4§r: Server owner, allowed to use all commands, such as /stop and /save-all\n§l=============================================§r"
+}

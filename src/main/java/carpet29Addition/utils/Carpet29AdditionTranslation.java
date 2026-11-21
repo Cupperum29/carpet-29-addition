@@ -1,0 +1,38 @@
+package carpet29Addition.utils;
+
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.google.gson.reflect.TypeToken;
+import org.apache.commons.io.IOUtils;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.Collections;
+import java.util.Map;
+
+public class Carpet29AdditionTranslation
+{
+    public static Map<String, String> getTranslationFromResourcePath(String lang)
+    {
+        //读jar里的文件流，即读取语言文件
+        InputStream langFile = Carpet29AdditionTranslation.class.getClassLoader().getResourceAsStream("assets/carpet-29-addition/lang/%s.json".formatted(lang));
+        if (langFile == null) 
+        {
+            // 没有该语言的文件
+            return Collections.emptyMap();//则返回空映射，表示"这个语言我没有翻译"，不会 NPE
+        }
+        String jsonData;
+        try 
+        {
+            jsonData = IOUtils.toString(langFile, StandardCharsets.UTF_8);
+        } 
+        catch (IOException e) 
+        {
+            return Collections.emptyMap();//读取文件失败，返回空映射
+        }
+        @SuppressWarnings("deprecation") // gson 永远不会移除这个方法
+        Gson gson = new GsonBuilder().setLenient().create(); // setLenient : 允许在 JSON 中包含注释，即“// 这是一个注释”或“/* 这是一个注释 */”
+        return gson.fromJson(jsonData, new TypeToken<Map<String, String>>() {}.getType());//将 JSON 字符串解析为 Map<String, String> 类型
+    }
+}
