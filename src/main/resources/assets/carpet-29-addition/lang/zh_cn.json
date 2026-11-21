@@ -4,9 +4,9 @@
   "carpet.category.calculator": "计算器",
 //规则
   //金锭数量计算器
-  "carpet.rule.goldAmountCalculatorForPiglin.name": "猪交金锭数量计算器",
-  "carpet.rule.goldAmountCalculatorForPiglin.desc": "根据猪灵数量计算金锭补充的效率以及需要多少投掷器/合成器",
-  "carpet.rule.goldAmountCalculatorForPiglin.extra.0": "空规则，还没写脚本\n1",
+  "carpet.rule.goldAmountCalculatorForPiglin.name": "金锭效率计算器",
+  "carpet.rule.goldAmountCalculatorForPiglin.desc": "根据投掷器/合成器数量计算其能供给的猪灵的数量和根据猪灵的数量计算所需的投掷器/合成器数量",
+  "carpet.rule.goldAmountCalculatorForPiglin.extra.0": "指令：\n/gold_amount_calculator_for_piglin dropper <投掷器数量> -> 根据投掷器数量计算其能供给的猪灵的数量\n/gold_amount_calculator_for_piglin crafter <合成器数量> -> 根据合成器数量计算其能供给的猪灵的数量\n/gold_amount_calculator_for_piglin piglin <猪灵数量> -> 根据猪灵的数量计算所需的投掷器/合成器数量\n根据猪灵数量计算合成器/投掷器数量时，需注意投掷器/合成器的效率是否有溢出，否则会导致浪费",
   //猪灵交易效率计算器
   "carpet.rule.piglinTradeEfficiencyCalculator.name": "猪灵交易效率计算器",
   "carpet.rule.piglinTradeEfficiencyCalculator.desc": "根据猪灵数量计算各种物品的交易效率以及总效率",

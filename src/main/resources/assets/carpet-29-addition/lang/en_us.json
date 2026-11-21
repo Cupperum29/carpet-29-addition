@@ -4,9 +4,9 @@
   "carpet.category.calculator": "Calculator",
 //规则
   //金锭数量计算器
-  "carpet.rule.goldAmountCalculatorForPiglin.name": "goldAmountCalculatorForPiglin",
-  "carpet.rule.goldAmountCalculatorForPiglin.desc": "Calculate the efficiency of gold ingot replenishment based on the number of piglin and how many droppers/synthesizers are needed",
-  "carpet.rule.goldAmountCalculatorForPiglin.extra.0": "0\n1",
+  "carpet.rule.goldAmountCalculatorForPiglin.name": "Gold Ingot Efficiency Calculator",
+  "carpet.rule.goldAmountCalculatorForPiglin.desc": "Calculate how many piglins the given number of droppers/crafters can supply, and calculate how many droppers/crafters are needed based on the number of piglins",
+  "carpet.rule.goldAmountCalculatorForPiglin.extra.0": "Commands:\n/gold_amount_calculator_for_piglin dropper <dropper amount> -> calculate how many piglins the given number of droppers can supply\n/gold_amount_calculator_for_piglin crafter <crafter amount> -> calculate how many piglins the given number of crafters can supply\n/gold_amount_calculator_for_piglin piglin <piglin amount> -> calculate how many droppers/crafters are needed based on the number of piglins\nWhen calculating the number of crafters/droppers from the number of piglins, note whether the efficiency of the droppers/crafters overflows, otherwise it will cause waste",
   //猪林交易效率计算器
   "carpet.rule.piglinTradeEfficiencyCalculator.name": "piglinTradeEfficiencyCalculator",
   "carpet.rule.piglinTradeEfficiencyCalculator.desc": "Calculate the total efficiency and the transaction efficiency of various items based on the number of piglins",
