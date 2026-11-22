@@ -96,7 +96,8 @@ public class Carpet29AdditionServer implements CarpetExtension, ModInitializer
                         (source.getServer(), source.getTextName() + " 修改了 Carpet 规则 " + changedRule.name());
             }
           }
-        );*/
+        );
+        */
     }
 
     @Override
