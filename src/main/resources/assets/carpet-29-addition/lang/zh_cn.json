@@ -15,7 +15,15 @@
   "carpet.rule.itemAlarmForContainer.name": "容器进脏报警器",
   "carpet.rule.itemAlarmForContainer.desc": "容器中进了不该进的物品或者物品的数量达到某个条件后报警",
   "carpet.rule.itemAlarmForContainer.extra.0": "/item_alarm_for_container\n用法：\n/item_alarm_for_container blacklist <pos> <item> -> 位于<pos>容器进入指定的物品即报警\n/item_alarm_for_container whitelist <pos> <item> -> 位于<pos>容器进入非指定的物品即报警\n/item_alarm_for_container capacity <pos> <item> is <capacity> -> 位于<pos>容器物品数量达到<capacity>时报警\n/item_alarm_for_container capacity <pos> <item> not <capacity>-> 位于<pos>容器物品数量不为<capacity>时报警\n/item_alarm_for_container capacity <pos> <item> greater <capacity> -> 位于<pos>容器物品数量大于<capacity>时报警\n/item_alarm_for_container capacity <pos> <item> less <capacity> -> 位于<pos>容器物品数量小于<capacity>时报警\n/item_alarm_for_container cycle -> 获取当前检测周期，默认值:1gt\n/item_alarm_for_container cycle <tick> -> 改变当前检测周期为<tick>",
-//命令
+  //打包机数量计算器
+  "carpet.rule.boxLoaderAmountCalculator.name": "打包机数量计算器",
+  "carpet.rule.boxLoaderAmountCalculator.desc": "根据输入的效率计算（满速）打包机的数量",
+  "carpet.rule.boxLoaderAmountCalculator.extra.0": "/box_loader_amount_calculator\n用法：\n/box_loader_amount_calculator <物品效率> -> 根据物品的效率算出所需的打包机的倍速和打包机数量\n/box_loader_amount_calculator <物品效率> <打包机倍速> -> 根据物品的效率和打包机倍速算出所需的打包机数量",
+  //漏斗计数器计算打包机数量
+  "carpet.rule.hopperCounterCalculateBoxLoader.name": "漏斗计数器计算打包机数量",
+  "carpet.rule.hopperCounterCalculateBoxLoader.desc": "漏斗计数器输出结果的同时计算打包机的数量",
+  "carpet.rule.hopperCounterCalculateBoxLoader.extra.0": "",
+  //命令
   //权限等级解释
   "carpet29.command.explainPermissionLevel.success": "§l=============================================§r\n权限等级\n§7§l·§r§a等级0§r：普通玩家，无作弊权限，受出生点保护限制，无作弊权限，只能用/tell、/me等基础信息类命令\n§7§l·§r§b等级1§r：主持人，不受世界出生点保护的限制，其余与普通玩家无异\n§7§l·§r§e等级2§r：游戏管理员，不受世界出生点保护的限制，允许使用/tp、/give等作弊命令\n§7§l·§r§6等级3§r：服务器管理员，允许使用/kick、/ban等多人游戏管理相关命令\n§7§l·§r§c等级4§r：服主，允许使用所有命令，如/stop、/save-all\n§l=============================================§r"
 }
