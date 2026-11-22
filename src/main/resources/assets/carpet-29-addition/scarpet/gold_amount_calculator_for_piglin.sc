@@ -36,7 +36,8 @@ __config() ->
     'arguments' ->{
                    'dropper_amount' -> {
                                         'type' -> 'int',//限制输入整数
-                                        'min' -> 1//限制为正整数，数量为负数无意义
+                                        'min' -> 1,//限制为正整数，数量为负数无意义
+                                        'suggest' -> [1]//堵死原本的建议项
                                        },
                    'crafter_amount' -> {
                                         'type' -> 'int',//限制输入整数
