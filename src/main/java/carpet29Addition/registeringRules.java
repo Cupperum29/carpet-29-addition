@@ -44,5 +44,5 @@ public class registeringRules
     @Rule(
             categories = {"29", STORAGE_TECH, CREATIVE,FEATURE}
          )
-    public static boolean hopperCounterCalculateBoxLoader = true; // 默认开启
+    public static boolean hopperCounterCalculateBoxLoader = false; // 默认关闭
 }

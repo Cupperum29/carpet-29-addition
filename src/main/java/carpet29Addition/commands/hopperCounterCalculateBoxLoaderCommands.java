@@ -1,0 +1,124 @@
+package carpet29Addition.commands;
+/*
+import carpet.commands.CounterCommand;//不需要mixin也能实现
+import org.spongepowered.asm.mixin.Mixin;
+*/
+import carpet.CarpetSettings;
+import carpet.helpers.HopperCounter;
+import carpet.utils.Messenger;
+
+import carpet29Addition.utils.HopperCounterBoxLoaderAccess;
+import carpet29Addition.registeringRules;// 导入注册规则类
+
+import com.mojang.brigadier.CommandDispatcher;
+import com.mojang.brigadier.arguments.IntegerArgumentType;
+import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.Commands;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.DyeColor;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import static net.minecraft.commands.Commands.argument;
+import static net.minecraft.commands.Commands.literal;
+
+/*
+让每种物品的后面多一个打包机数量和打包机倍数，即“<数量>个<倍速>倍打包机”
+要获取物品的效率，然后得到打包机的效率，这是还没指定打包机的倍速
+就要注册三个指令
+        /counter <打包机倍速>
+        /counter <color> <打包机倍速>
+        /counter <color> realtime <打包机倍速>      //这个感觉不需要
+保留不输入打包机倍速的情况，让计数器输出原本的样式
+也就是不需要修改没有输入倍速时的输出样式，不修改原本的方法
+仅添加新的指令，这里不知道是否一定要混入/counter的注册指令，还是说我可以自己再注册/counter……
+感觉可以自己再注册，会自动合并
+*/
+//Mixin(CounterCommand.class)  不用mixin也可以实现
+public class hopperCounterCalculateBoxLoaderCommands
+{
+    public static void register(CommandDispatcher<CommandSourceStack> dispatcher)// 注册上面提到三个指令
+    {
+        LiteralArgumentBuilder<CommandSourceStack> counterCommand = Commands.literal("counter");
+
+        //    /counter <打包机倍速>限制范围为最小值为1的正整数
+        counterCommand.then
+                (
+                        argument("box_loader_rate", IntegerArgumentType.integer(1))
+                                .requires(_ -> registeringRules.hopperCounterCalculateBoxLoader && CarpetSettings.hopperCounters)// 需要规则和漏斗计数器启用，默认关闭
+                                .executes(c ->
+                                        addBoxLoaderAmount(c.getSource(), null, IntegerArgumentType.getInteger(c, "box_loader_rate"))
+                                         )
+                );
+        //    /counter 羊毛颜色 <打包机倍速>
+        for (DyeColor dyeColor : DyeColor.values())
+        {
+            counterCommand.then
+                    (
+                            literal(dyeColor.toString())
+                                    .then
+                                    (
+                                            argument("box_loader_rate", IntegerArgumentType.integer(1))
+                                                    .requires(_ -> registeringRules.hopperCounterCalculateBoxLoader && CarpetSettings.hopperCounters)// 需要规则和漏斗计数器启用，默认关闭
+                                                    .executes(c ->
+                                                            addBoxLoaderAmount(c.getSource(), dyeColor, IntegerArgumentType.getInteger(c, "box_loader_rate"))
+                                                    )
+                                    )
+                    );
+        }
+        dispatcher.register(counterCommand);
+    }
+    //执行指令的方法
+    /*
+    private static int addBoxLoaderAmountForAll(CommandContext<CommandSourceStack> context)
+    {
+
+        return 1;
+    }
+
+     */
+    @SuppressWarnings("SameReturnValue")
+    private static int addBoxLoaderAmount(CommandSourceStack sourceStack, DyeColor color, int box_Loader_Rate)
+    {
+        if (color != null)
+        {
+            send(sourceStack, HopperCounter.getCounter(color), box_Loader_Rate);
+            return 1;
+        }
+        List<Component> messages = new ArrayList<>();
+        for (DyeColor dyeColor : DyeColor.values())
+        {
+            List<Component> temp = ((HopperCounterBoxLoaderAccess) HopperCounter.getCounter(dyeColor))
+                    .carpet29Addition$formatWithBoxLoader(sourceStack.getServer(), false, box_Loader_Rate);
+            if (temp.size() > 1)
+            {
+                if (!messages.isEmpty())
+                {
+                    messages.add(Messenger.s(""));
+                }
+                messages.addAll(temp);
+            }
+        }
+        if (messages.isEmpty())
+        {
+            messages.add(Messenger.s("No items have been counted yet."));
+        }
+        for (Component message : messages)
+        {
+            sourceStack.sendSuccess(() -> message, false);
+        }
+        return 1;
+    }
+
+    private static void send(CommandSourceStack sourceStack, HopperCounter counter, int box_Loader_Rate)
+    {
+        for (Component message : ((HopperCounterBoxLoaderAccess) counter)
+                .carpet29Addition$formatWithBoxLoader(sourceStack.getServer(), false, box_Loader_Rate))
+        {
+            sourceStack.sendSuccess(() -> message, false);
+        }
+    }
+}

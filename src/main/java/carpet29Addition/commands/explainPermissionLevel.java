@@ -1,6 +1,7 @@
 package carpet29Addition.commands;
 
 import com.mojang.brigadier.CommandDispatcher;
+
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
@@ -16,7 +17,7 @@ public class explainPermissionLevel  //注册解释命令
                                 .requires(explainPermissionLevel::canUse)
                                 .executes(context ->
                                 {
-                                    context.getSource().sendSuccess(() -> Component.translatable("carpet29.command.explainPermissionLevel.success"),//打印翻译键"carpet29.command.explainPermissionLevel.success"对应的文本
+                                    context.getSource().sendSuccess(() -> Component.translatable("carpet29Addition.command.explainPermissionLevel.success"),//打印翻译键"carpet29Addition.command.explainPermissionLevel.success"对应的文本
                                             false);
                                     return 1;
                                 })

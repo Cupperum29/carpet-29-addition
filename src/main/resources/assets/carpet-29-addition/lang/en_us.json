@@ -8,11 +8,11 @@
   "carpet.rule.goldAmountCalculatorForPiglin.desc": "Calculate how many piglins the given number of droppers/crafters can supply, and calculate how many droppers/crafters are needed based on the number of piglins",
   "carpet.rule.goldAmountCalculatorForPiglin.extra.0": "Commands:\n/gold_amount_calculator_for_piglin dropper <dropper amount> -> calculate how many piglins the given number of droppers can supply\n/gold_amount_calculator_for_piglin crafter <crafter amount> -> calculate how many piglins the given number of crafters can supply\n/gold_amount_calculator_for_piglin piglin <piglin amount> -> calculate how many droppers/crafters are needed based on the number of piglins\nWhen calculating the number of crafters/droppers from the number of piglins, note whether the efficiency of the droppers/crafters overflows, otherwise it will cause waste",
   //Piglin trade efficiency calculator
-  "carpet.rule.piglinTradeEfficiencyCalculator.name": "piglinTradeEfficiencyCalculator",
+  "carpet.rule.piglinTradeEfficiencyCalculator.name": "Piglin Trade Efficiency Calculator",
   "carpet.rule.piglinTradeEfficiencyCalculator.desc": "Calculate the total efficiency and the transaction efficiency of various items based on the number of piglins",
   "carpet.rule.piglinTradeEfficiencyCalculator.extra.0": "/piglin_trade_efficiency_calculator\nusage: \n/piglin_trade_efficiency_calculator <piglin number> -> print the list of trade efficiency\n/piglin_trade_efficiency_calculator <piglin number> <item> -> print the trade efficiency of item you want",
   //Container item alarm
-  "carpet.rule.itemAlarmForContainer.name": "itemAlarmForContainer",
+  "carpet.rule.itemAlarmForContainer.name": "Item Alarm for Container",
   "carpet.rule.itemAlarmForContainer.desc": "Alarm when items that should not be put in the container or the number of items reaches a certain condition",
   "carpet.rule.itemAlarmForContainer.extra.0": "/item_alarm_for_container\nusage:\n/item_alarm_for_container blacklist <pos> <item> -> alarm when the item you set is in the container at position <pos>\n/item_alarm_for_container whitelist <pos> <item> -> alarm when the item except for what you set is in the container at position <pos>\n/item_alarm_for_container capacity <pos> <item> is <capacity> -> alarm when the capacity of item you set reach <capacity> in the container at position <pos>\n/item_alarm_for_container capacity <pos> <item> not <capacity>-> alarm when the capacity of item you set is not <capacity> in the container at position <pos>\n/item_alarm_for_container capacity <pos> <item> greater <capacity> -> alarm when the capacity of item you set is greater than <capacity> in the container at position <pos>\n/item_alarm_for_container capacity <pos> <item> less <capacity> -> alarm when the capacity of item you set is less than <capacity> in the container at position <pos>\n/item_alarm_for_container cycle -> get the current cycle of detection,default:1gt\n/item_alarm_for_container cycle <tick> -> change the current cycle of detection to <tick>",
   //Box loader amount calculator
@@ -22,8 +22,11 @@
   //Hopper counter calculates box loader amount
   "carpet.rule.hopperCounterCalculateBoxLoader.name": "Hopper Counter Calculates Box Loader Amount",
   "carpet.rule.hopperCounterCalculateBoxLoader.desc": "Calculate the number of box loaders at the same time as the hopper counter outputs its results",
-  "carpet.rule.hopperCounterCalculateBoxLoader.extra.0": "",
-  //Commands
-    //Permission level explanation
-    "carpet29.command.explainPermissionLevel.success": "§l=============================================§r\nPermission level\n§7§l·§r§aLevel 0§r: Normal player, no cheat permissions, restricted by spawn protection, no cheat permissions, can only use basic information commands such as /tell and /me\n§7§l·§r§bLevel 1§r: Moderator, not restricted by spawn protection, otherwise the same as a normal player\n§7§l·§r§eLevel 2§r: Game master, not restricted by worldspawnpoiont protection, allowed to use cheat commands such as /tp and /give\n§7§l·§r§6Level 3§r: Server admin, allowed to use multiplayer management commands such as /kick and /ban\n§7§l·§r§cLevel 4§r: Server owner, allowed to use all commands, such as /stop and /save-all\n§l=============================================§r"
+  "carpet.rule.hopperCounterCalculateBoxLoader.extra.0": "Requires the hopperCounters rule to be enabled\n/counter <box_loader_rate> -> (all hopper counters) append the number of box loaders to each item entry\n/counter <color> <box_loader_rate> -> (hopper counter of the specified color) append the number of box loaders to each item entry",
+//Commands
+  // /explainPermissionLevel
+  "carpet29Addition.command.explainPermissionLevel.success": "§l=============================================§r\nPermission level\n§7§l·§r§aLevel 0§r: Normal player, no cheat permissions, restricted by spawn protection, no cheat permissions, can only use basic information commands such as /tell and /me\n§7§l·§r§bLevel 1§r: Moderator, not restricted by spawn protection, otherwise the same as a normal player\n§7§l·§r§eLevel 2§r: Game master, not restricted by worldspawnpoiont protection, allowed to use cheat commands such as /tp and /give\n§7§l·§r§6Level 3§r: Server admin, allowed to use multiplayer management commands such as /kick and /ban\n§7§l·§r§cLevel 4§r: Server owner, allowed to use all commands, such as /stop and /save-all\n§l=============================================§r",
+  // /counter ?<wool_color> <box_loader_rate>
+  "carpet29Addition.mixins.hopperCounterCalculateBoxLoaderMixin.box_loader_rate": "Number of box loader",
+  "carpet29Addition.mixins.hopperCounterCalculateBoxLoaderMixin.box_loader_rate_colon": ":"
 }

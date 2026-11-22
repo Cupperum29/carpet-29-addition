@@ -5,15 +5,19 @@ import carpet.CarpetServer;
 import carpet.api.settings.SettingsManager;
 import carpet.script.CarpetScriptServer;
 import carpet.script.Module;
+
+import carpet29Addition.commands.hopperCounterCalculateBoxLoaderCommands;
 import carpet29Addition.utils.Carpet29AdditionTranslation;
+import carpet29Addition.commands.explainPermissionLevel;
+
 import com.mojang.brigadier.CommandDispatcher;
+
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.loader.api.ModContainer;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.server.level.ServerPlayer;
-import carpet29Addition.commands.explainPermissionLevel;
 
 
 import java.io.IOException;
@@ -110,6 +114,7 @@ public class Carpet29AdditionServer implements CarpetExtension, ModInitializer
     public void registerCommands(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext commandBuildContext)//注册命令调用
     {
         explainPermissionLevel.register(dispatcher);
+        hopperCounterCalculateBoxLoaderCommands.register(dispatcher);
     }
 
 
