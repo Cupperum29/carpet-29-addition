@@ -63,7 +63,12 @@ public class shovelRightClickToDirtMixin
         return carpet29Addition$dirtPathTransformer;
     }
     //判断触发条件，也就是玩家拿着铲子对着右键
-    @Inject(method = "transformBlock", at = @At("HEAD"), cancellable = true)
+    @Inject
+            (
+                    method = "transformBlock",
+                    at = @At("HEAD"),
+                    cancellable = true
+            )
     private void carpet29Addition$shovelDirtPathToDirt(UseOnContext context, CallbackInfoReturnable<InteractionResult> cir)
     {
         if (!shovelRightClickToDirt) {return;}//检测规则启动
@@ -73,11 +78,12 @@ public class shovelRightClickToDirtMixin
         Holder<BlockTransformer> transformer = stack.get(DataComponents.BLOCK_TRANSFORMER);
         if (transformer == null || !transformer.is(BlockTransformers.SHOVEL)) {return;}//检测铲子
         Player player = context.getPlayer();
-        if (player != null //检测玩家
-            && context.getHand() == InteractionHand.MAIN_HAND//检测住主手
-            && player.getOffhandItem().has(DataComponents.BLOCKS_ATTACKS)//检测副手有攻击能力？（应该就是空的意思？）
-            && !player.isSecondaryUseActive())//检测shift？
-            //这个应该是排除玩家是否下蹲在右键土径的情况？
+        if (
+                player != null //检测玩家
+                && context.getHand() == InteractionHand.MAIN_HAND//检测住主手
+                && player.getOffhandItem().has(DataComponents.BLOCKS_ATTACKS)//检测副手有攻击能力（就是空的意思）
+                && !player.isSecondaryUseActive()//检测shift
+           )//排除玩家下蹲时右键土径的情况
         {return;}
         if (!context.getLevel().getBlockState(context.getClickedPos()).is(Blocks.DIRT_PATH)) {return;}//检测土径
         cir.setReturnValue(rule.transformBlock(context)); //走原版的逻辑
