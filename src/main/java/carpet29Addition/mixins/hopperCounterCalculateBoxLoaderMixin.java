@@ -143,7 +143,7 @@ public abstract class hopperCounterCalculateBoxLoaderMixin implements HopperCoun
                     return Messenger.c
                             (
                                     "g - ",
-                                    itemName,
+                                    itemName,//没有加颜色就是默认白色
                                     "g : ",
                                     "wb " + count,
                                     "g , ",
@@ -153,7 +153,7 @@ public abstract class hopperCounterCalculateBoxLoaderMixin implements HopperCoun
                                     "wb " + box_Loader_Rate,
                                     Component.translatable("carpet29Addition.mixins.hopperCounterCalculateBoxLoaderMixin.box_loader_rate").withStyle(Messenger.parseStyle("w")),
                                     Component.translatable("carpet29Addition.mixins.hopperCounterCalculateBoxLoaderMixin.box_loader_rate_colon").withStyle(Messenger.parseStyle("g")),
-                                    "wb " + Math.ceil((double) count * 8.0 / ((double) ticks * box_Loader_Rate))   //完整的是count * (20.0 * 60.0 * 60.0) / ticks /(box_Loader_Rate * 9000L)，自动简化了
+                                    String.format("wb %.0f",Math.ceil((double) count * 8.0 / ((double) ticks * box_Loader_Rate)))   //完整的是count * (20.0 * 60.0 * 60.0) / ticks /(box_Loader_Rate * 9000L)，自动简化了
                             );
                 }
                 ).toList()
