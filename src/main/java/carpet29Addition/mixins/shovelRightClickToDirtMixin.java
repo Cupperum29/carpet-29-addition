@@ -30,7 +30,7 @@ import static carpet29Addition.registeringRules.shovelRightClickToDirt;
 
 /*
 想要铲子右键土径变成泥土
-要修改的类是transformBlock方法，要往里面加一个土径变泥土的转换逻辑，并且要限制是玩家拿着铲子右键
+要修改的类是transformBlock方法，要往里面加一个土径变泥土的转换逻辑，并且要限制玩家拿着铲子右键
 */
 
 @Mixin(BlockTransformer.class)
