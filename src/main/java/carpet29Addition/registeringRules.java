@@ -45,4 +45,10 @@ public class registeringRules
             categories = {"29", STORAGE_TECH, CREATIVE,FEATURE}
          )
     public static boolean hopperCounterCalculateBoxLoader = false; // 默认关闭
+
+    //铲子右键土径变成泥土
+    @Rule(
+            categories = {"29", SURVIVAL,FEATURE}
+         )
+    public static boolean shovelRightClickToDirt = false; // 默认关闭
 }
