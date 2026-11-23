@@ -149,12 +149,11 @@ public abstract class hopperCounterCalculateBoxLoaderMixin implements HopperCoun
                                     "g , ",
                                     String.format("wb %.1f", count * (20.0 * 60.0 * 60.0) / ticks),
                                     "w /h",
-                                    "g  ,",
+                                    "g , ",
                                     "wb " + box_Loader_Rate,
                                     Component.translatable("carpet29Addition.mixins.hopperCounterCalculateBoxLoaderMixin.box_loader_rate").withStyle(Messenger.parseStyle("w")),
                                     Component.translatable("carpet29Addition.mixins.hopperCounterCalculateBoxLoaderMixin.box_loader_rate_colon").withStyle(Messenger.parseStyle("g")),
                                     "wb " + Math.ceil((double) count * 8.0 / ((double) ticks * box_Loader_Rate))   //完整的是count * (20.0 * 60.0 * 60.0) / ticks /(box_Loader_Rate * 9000L)，自动简化了
-
                             );
                 }
                 ).toList()
