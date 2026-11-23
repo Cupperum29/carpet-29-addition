@@ -15,15 +15,16 @@ import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 
 import net.minecraft.commands.CommandSourceStack;
-import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.DyeColor;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 import static net.minecraft.commands.Commands.argument;
 import static net.minecraft.commands.Commands.literal;
+import static net.minecraft.commands.SharedSuggestionProvider.suggest;
 
 /*
 让每种物品的后面多一个打包机数量和打包机倍数，即“<数量>个<倍速>倍打包机”
@@ -40,15 +41,15 @@ import static net.minecraft.commands.Commands.literal;
 //Mixin(CounterCommand.class)  不用mixin也可以实现
 public class hopperCounterCalculateBoxLoaderCommands
 {
-    public static void register(CommandDispatcher<CommandSourceStack> dispatcher)// 注册上面提到三个指令
+    public static void register(CommandDispatcher<CommandSourceStack> dispatcher)// 注册上面提到的指令
     {
-        LiteralArgumentBuilder<CommandSourceStack> counterCommand = Commands.literal("counter");
-
+        LiteralArgumentBuilder<CommandSourceStack> counterCommand = literal("counter");
         //    /counter <打包机倍速>限制范围为最小值为1的正整数
         counterCommand.then
                 (
                         argument("box_loader_rate", IntegerArgumentType.integer(1))
                                 .requires(_ -> registeringRules.hopperCounterCalculateBoxLoader && CarpetSettings.hopperCounters)// 需要规则和漏斗计数器启用，默认关闭
+                                .suggests((_, suggestionsBuilder) -> suggest(Arrays.stream(new String[]{"12","6"}), suggestionsBuilder))//打包机倍速建议值
                                 .executes(c ->
                                         addBoxLoaderAmount(c.getSource(), null, IntegerArgumentType.getInteger(c, "box_loader_rate"))
                                          )
@@ -62,7 +63,8 @@ public class hopperCounterCalculateBoxLoaderCommands
                                     .then
                                     (
                                             argument("box_loader_rate", IntegerArgumentType.integer(1))
-                                                    .requires(_ -> registeringRules.hopperCounterCalculateBoxLoader && CarpetSettings.hopperCounters)// 需要规则和漏斗计数器启用，默认关闭
+                                                    .requires(_ -> registeringRules.hopperCounterCalculateBoxLoader && CarpetSettings.hopperCounters)
+                                                    .suggests((_, suggestionsBuilder) -> suggest(Arrays.stream(new String[]{"12","6"}), suggestionsBuilder))
                                                     .executes(c ->
                                                             addBoxLoaderAmount(c.getSource(), dyeColor, IntegerArgumentType.getInteger(c, "box_loader_rate"))
                                                     )
