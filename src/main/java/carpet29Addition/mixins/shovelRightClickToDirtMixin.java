@@ -78,13 +78,7 @@ public class shovelRightClickToDirtMixin
         Holder<BlockTransformer> transformer = stack.get(DataComponents.BLOCK_TRANSFORMER);
         if (transformer == null || !transformer.is(BlockTransformers.SHOVEL)) {return;}//检测铲子
         Player player = context.getPlayer();
-        if (
-                player != null //检测玩家
-                && context.getHand() == InteractionHand.MAIN_HAND//检测住主手
-                && player.getOffhandItem().has(DataComponents.BLOCKS_ATTACKS)//检测副手有攻击能力（就是空的意思）
-                && !player.isSecondaryUseActive()//检测shift
-           )//排除玩家下蹲时右键土径的情况
-        {return;}
+        if (player != null && (  player.isCreative() || player.getOffhandItem().has(DataComponents.BLOCKS_ATTACKS) && player.isSecondaryUseActive())){return;}//排除非生存模式的玩家和玩家在生存模式中下蹲时右键土径的情况
         if (!context.getLevel().getBlockState(context.getClickedPos()).is(Blocks.DIRT_PATH)) {return;}//检测土径
         cir.setReturnValue(rule.transformBlock(context)); //走原版的逻辑
     }

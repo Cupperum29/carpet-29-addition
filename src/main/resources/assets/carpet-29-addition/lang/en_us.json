@@ -25,7 +25,16 @@
   "carpet.rule.hopperCounterCalculateBoxLoader.extra.0": "Requires the hopperCounters rule to be enabled\n/counter <box_loader_rate> -> (all hopper counters) append the number of box loaders to each item entry\n/counter <color> <box_loader_rate> -> (hopper counter of the specified color) append the number of box loaders to each item entry",
   //Shovel right click dirt path to dirt
   "carpet.rule.shovelRightClickToDirt.name": "Shovel Right Click Dirt Path to Dirt",
-  "carpet.rule.shovelRightClickToDirt.desc": "Right-click a dirt path block with a shovel to turn it into dirt",
+  "carpet.rule.shovelRightClickToDirt.desc": "In survival mode, right-click a dirt path block with a shovel to turn it into dirt",
+  //Dead and live coral convert to each other on empty-hand right click
+  "carpet.rule.coralRightClickToConvert.name": "Coral Converts with Empty-Hand Right Click",
+  "carpet.rule.coralRightClickToConvert.desc": "In creative mode, right-clicking with an empty hand converts dead coral and live coral into each other",
+  //Cactus wrench switches coral color
+  "carpet.rule.flippinCactusSwitchCoralColor.name": "Cactus Wrench Switches Coral Color",
+  "carpet.rule.flippinCactusSwitchCoralColor.desc": "In creative mode, a cactus wrench can switch the color of coral",
+  //Bone meal right click converts dead coral to live coral
+  "carpet.rule.boneRightClickToConvert.name": "Bone Meal Right Click Converts Dead Coral to Live Coral",
+  "carpet.rule.boneRightClickToConvert.desc": "When next to water, right-clicking dead coral with bone meal converts it into live coral",
 //Commands
   // /explainPermissionLevel
   "carpet29Addition.command.explainPermissionLevel.success": "§l=============================================§r\nPermission level\n§7§l·§r§aLevel 0§r: Normal player, no cheat permissions, restricted by spawn protection, no cheat permissions, can only use basic information commands such as /tell and /me\n§7§l·§r§bLevel 1§r: Moderator, not restricted by spawn protection, otherwise the same as a normal player\n§7§l·§r§eLevel 2§r: Game master, not restricted by worldspawnpoiont protection, allowed to use cheat commands such as /tp and /give\n§7§l·§r§6Level 3§r: Server admin, allowed to use multiplayer management commands such as /kick and /ban\n§7§l·§r§cLevel 4§r: Server owner, allowed to use all commands, such as /stop and /save-all\n§l=============================================§r",

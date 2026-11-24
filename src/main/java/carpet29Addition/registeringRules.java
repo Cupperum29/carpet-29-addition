@@ -31,7 +31,7 @@ public class registeringRules
             categories = {"29", STORAGE_TECH, CALCULATOR, SCARPET,CREATIVE},
             appSource = "item_alarm_for_container"
          )
-    public static boolean itemAlarmForContainer = true; // 默认开启
+    public static boolean itemAlarmForContainer = false; // 默认关闭
 
     //打包机数量计算器
     @Rule(
@@ -51,4 +51,22 @@ public class registeringRules
             categories = {"29", SURVIVAL,FEATURE}
          )
     public static boolean shovelRightClickToDirt = false; // 默认关闭
+
+    //死活珊瑚类空手右键互相转换
+    @Rule(
+            categories = {"29", CREATIVE,FEATURE}
+    )
+    public static boolean coralRightClickToConvert = false; // 默认关闭
+
+    //仙人掌扳手切换珊瑚类颜色
+    @Rule(
+            categories = {"29", CREATIVE,FEATURE}
+    )
+    public static boolean flippinCactusSwitchCoralColor = false; // 默认关闭
+
+    //骨粉右键死珊瑚类转换为活珊瑚类
+    @Rule(
+            categories = {"29", SURVIVAL,FEATURE}
+    )
+    public static boolean boneRightClickToConvert = false; // 默认关闭
 }
