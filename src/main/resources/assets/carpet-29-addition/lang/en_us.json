@@ -26,9 +26,9 @@
   //Shovel right click dirt path to dirt
   "carpet.rule.shovelRightClickToDirt.name": "Shovel Right Click Dirt Path to Dirt",
   "carpet.rule.shovelRightClickToDirt.desc": "In survival mode, right-click a dirt path block with a shovel to turn it into dirt",
-  //Dead and live coral convert to each other on empty-hand right click
-  "carpet.rule.coralRightClickToConvert.name": "Coral Converts with Empty-Hand Right Click",
-  "carpet.rule.coralRightClickToConvert.desc": "In creative mode, right-clicking with an empty hand converts dead coral and live coral into each other",
+  //Right click switches coral between live and dead
+  "carpet.rule.SwitchBetweenLiveAndDeadCorals.name": "Right Click Switches Coral Between Live and Dead",
+  "carpet.rule.SwitchBetweenLiveAndDeadCorals.desc": "In creative mode, right-clicking with an empty hand converts dead coral and live coral into each other",
   //Cactus wrench switches coral color
   "carpet.rule.flippinCactusSwitchCoralColor.name": "Cactus Wrench Switches Coral Color",
   "carpet.rule.flippinCactusSwitchCoralColor.desc": "In creative mode, a cactus wrench can switch the color of coral",

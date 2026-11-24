@@ -18,7 +18,7 @@
     "client": ["carpet29Addition.client.Carpet29AdditionClient"],
     "main": ["carpet29Addition.Carpet29AdditionServer"]
   },
-  "mixins": ["carpet-29-addition.mixins.json"],
+  "mixins": ["carpet-29-addition.mixins.json","carpet-29-addition.client.mixins.json"],
   "depends":
   {
     "fabricloader": ">=${loader_version}",

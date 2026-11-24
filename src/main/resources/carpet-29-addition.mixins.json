@@ -3,17 +3,15 @@
   "minVersion": "0.8",
   "package": "carpet29Addition.mixins",
   "compatibilityLevel": "JAVA_25",
-  "mixins":
-  [
+  "mixins": [
     "hopperCounterCalculateBoxLoaderMixin",
-    "shovelRightClickToDirtMixin"
+    "shovelRightClickToDirtMixin",
+    "SwitchBetweenLiveAndDeadCoralsMixin"
   ],
-  "injectors":
-  {
+  "injectors": {
     "defaultRequire": 1
   },
-  "overwrites":
-  {
+  "overwrites": {
     "requireAnnotations": true
   }
 }

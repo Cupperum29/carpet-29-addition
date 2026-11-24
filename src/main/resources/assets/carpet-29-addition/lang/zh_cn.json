@@ -26,9 +26,9 @@
   //铲子右键点击土块变成泥土
   "carpet.rule.shovelRightClickToDirt.name": "铲子右击土径变成泥土",
   "carpet.rule.shovelRightClickToDirt.desc": "生存模式下，铲子右键点击土径方块，把土径变成泥土",
-  //死活珊瑚类空手右键互相转换
-  "carpet.rule.coralRightClickToConvert.name": "死活珊瑚类空手右键互相转换",
-  "carpet.rule.coralRightClickToConvert.desc": "创造模式下，空手右键能让死珊瑚类和活珊瑚类互相转换",
+  //空手右键切换珊瑚类死活
+  "carpet.rule.SwitchBetweenLiveAndDeadCorals.name": "右键切换珊瑚类死活",
+  "carpet.rule.SwitchBetweenLiveAndDeadCorals.desc": "创造模式下，空手右键能让死珊瑚类和活珊瑚类互相转换",
   //仙人掌扳手切换珊瑚类颜色
   "carpet.rule.flippinCactusSwitchCoralColor.name": "仙人掌扳手切换珊瑚类颜色",
   "carpet.rule.flippinCactusSwitchCoralColor.desc": "创造模式下，仙人掌扳手能切换珊瑚类的颜色",
