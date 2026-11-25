@@ -58,7 +58,7 @@ public class SplashManagerMixin
             Component.literal("老实赚钱，很枯燥吧").withStyle(ChatFormatting.YELLOW),
             Component.literal("计划通！").withStyle(ChatFormatting.YELLOW),
             Component.literal("吔屎啦，梁非凡!").withStyle(ChatFormatting.YELLOW),
-            Component.literal("识时务者为俊杰").withStyle(ChatFormatting.YELLOW),
+            Component.literal("level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 1.0F, 1.0F);").withStyle(ChatFormatting.YELLOW),
             Component.literal("声音这么小还想开军舰！").withStyle(ChatFormatting.YELLOW),
             Component.literal("That's why I 悲愤！").withStyle(ChatFormatting.YELLOW),
             Component.literal("搞比利").withStyle(ChatFormatting.YELLOW),
