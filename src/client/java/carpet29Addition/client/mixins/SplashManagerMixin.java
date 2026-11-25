@@ -169,7 +169,11 @@ public class SplashManagerMixin
             Component.literal("难道这就是你分手的借口~").withStyle(ChatFormatting.YELLOW),
             Component.literal("我个人认为意大利面就应该拌42号混凝土！").withStyle(ChatFormatting.YELLOW),
             Component.literal("加油！奥利给！").withStyle(ChatFormatting.YELLOW),
-            Component.literal("关掉！关掉！一定要关掉！").withStyle(ChatFormatting.YELLOW)
+            Component.literal("关掉！关掉！一定要关掉！").withStyle(ChatFormatting.YELLOW),
+            Component.literal("听见你说 外战看滔博~").withStyle(ChatFormatting.YELLOW),
+            Component.literal("张万森，下雪了").withStyle(ChatFormatting.YELLOW),
+            Component.literal("宫廷玉液酒，一百八一杯").withStyle(ChatFormatting.YELLOW),
+            Component.literal("一把十手").withStyle(ChatFormatting.YELLOW)
     );
 
     @Inject(
