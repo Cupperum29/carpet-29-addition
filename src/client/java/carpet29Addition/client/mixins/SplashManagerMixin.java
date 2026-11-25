@@ -116,7 +116,7 @@ public class SplashManagerMixin
             Component.literal("我不搬你们看什么").withStyle(ChatFormatting.YELLOW),
             Component.literal("Creeper?Awww man!").withStyle(ChatFormatting.YELLOW),
             Component.literal("为高考静音！").withStyle(ChatFormatting.YELLOW),
-            Component.literal("SBI detected！").withStyle(ChatFormatting.YELLOW),
+            Component.literal("SBI. detected！").withStyle(ChatFormatting.YELLOW),
             Component.literal("DEI detected！").withStyle(ChatFormatting.YELLOW),
             Component.literal("又不是类魂").withStyle(ChatFormatting.YELLOW),
             Component.literal("这一次，是我们人类赢了").withStyle(ChatFormatting.YELLOW),
@@ -173,7 +173,8 @@ public class SplashManagerMixin
             Component.literal("听见你说 外战看滔博~").withStyle(ChatFormatting.YELLOW),
             Component.literal("张万森，下雪了").withStyle(ChatFormatting.YELLOW),
             Component.literal("宫廷玉液酒，一百八一杯").withStyle(ChatFormatting.YELLOW),
-            Component.literal("一把十手").withStyle(ChatFormatting.YELLOW)
+            Component.literal("田文镜，我操你妈！").withStyle(ChatFormatting.YELLOW),
+            Component.literal("数风流人物，还看今朝！").withStyle(ChatFormatting.YELLOW)
     );
 
     @Inject(
