@@ -155,7 +155,7 @@ public class SplashManagerMixin
             Component.literal("我的审稿！").withStyle(ChatFormatting.YELLOW),
             Component.literal("先生来买朵花吧~").withStyle(ChatFormatting.YELLOW),
             Component.literal("我练功发自内心！！！").withStyle(ChatFormatting.YELLOW),
-            Component.literal("得得得得得得得得得得得得得得得得得得得得得得得得得").withStyle(ChatFormatting.YELLOW),
+            Component.literal("得得得得得得得得得得得得得得得").withStyle(ChatFormatting.YELLOW),
             Component.literal("老马啊~").withStyle(ChatFormatting.YELLOW),
             Component.literal("在山的那边海的那边有一只蓝精灵~").withStyle(ChatFormatting.YELLOW),
             Component.literal("一把十手").withStyle(ChatFormatting.YELLOW),
@@ -174,7 +174,8 @@ public class SplashManagerMixin
             Component.literal("张万森，下雪了").withStyle(ChatFormatting.YELLOW),
             Component.literal("宫廷玉液酒，一百八一杯").withStyle(ChatFormatting.YELLOW),
             Component.literal("田文镜，我操你妈！").withStyle(ChatFormatting.YELLOW),
-            Component.literal("数风流人物，还看今朝！").withStyle(ChatFormatting.YELLOW)
+            Component.literal("数风流人物，还看今朝！").withStyle(ChatFormatting.YELLOW),
+            Component.literal("叮咚鸡").withStyle(ChatFormatting.YELLOW)
     );
 
     @Inject(
