@@ -6,7 +6,7 @@
   "mixins": [
     "hopperCounterCalculateBoxLoaderMixin",
     "shovelRightClickToDirtMixin",
-    "SwitchBetweenLiveAndDeadCoralsMixin"
+    "switchBetweenLiveAndDeadCoralsMixin"
   ],
   "injectors": {
     "defaultRequire": 1

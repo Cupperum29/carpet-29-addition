@@ -6,9 +6,9 @@ import org.spongepowered.asm.mixin.Mixin;
 import carpet.CarpetSettings;
 import carpet.helpers.HopperCounter;
 import carpet.utils.Messenger;
-
-import carpet29Addition.utils.HopperCounterBoxLoaderAccess;
-import carpet29Addition.registeringRules;// 导入注册规则类
+import carpet29Addition.utils.commandRegistrar;
+import carpet29Addition.utils.hopperCounterBoxLoaderAccess;
+import carpet29Addition.registrationRules;// 导入注册规则类
 
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
@@ -39,16 +39,16 @@ import static net.minecraft.commands.SharedSuggestionProvider.suggest;
 感觉可以自己再注册，会自动合并
 */
 //Mixin(CounterCommand.class)  不用mixin也可以实现
-public class hopperCounterCalculateBoxLoaderCommands
+public class hopperCounterCalculateBoxLoaderCommands implements commandRegistrar
 {
-    public static void register(CommandDispatcher<CommandSourceStack> dispatcher)// 注册上面提到的指令
+    public void register(CommandDispatcher<CommandSourceStack> dispatcher)// 注册上面提到的指令
     {
         LiteralArgumentBuilder<CommandSourceStack> counterCommand = literal("counter");
         //    /counter <打包机倍速>限制范围为最小值为1的正整数
         counterCommand.then
                 (
                         argument("box_loader_rate", IntegerArgumentType.integer(1))
-                                .requires(_ -> registeringRules.hopperCounterCalculateBoxLoader && CarpetSettings.hopperCounters)// 需要规则和漏斗计数器启用，默认关闭
+                                .requires(_ -> registrationRules.hopperCounterCalculateBoxLoader && CarpetSettings.hopperCounters)// 需要规则和漏斗计数器启用，默认关闭
                                 .suggests((_, suggestionsBuilder) -> suggest(Arrays.stream(new String[]{"12","6"}), suggestionsBuilder))//打包机倍速建议值
                                 .executes(c ->
                                         addBoxLoaderAmount(c.getSource(), null, IntegerArgumentType.getInteger(c, "box_loader_rate"))
@@ -63,7 +63,7 @@ public class hopperCounterCalculateBoxLoaderCommands
                                     .then
                                     (
                                             argument("box_loader_rate", IntegerArgumentType.integer(1))
-                                                    .requires(_ -> registeringRules.hopperCounterCalculateBoxLoader && CarpetSettings.hopperCounters)
+                                                    .requires(_ -> registrationRules.hopperCounterCalculateBoxLoader && CarpetSettings.hopperCounters)
                                                     .suggests((_, suggestionsBuilder) -> suggest(Arrays.stream(new String[]{"12","6"}), suggestionsBuilder))
                                                     .executes(c ->
                                                             addBoxLoaderAmount(c.getSource(), dyeColor, IntegerArgumentType.getInteger(c, "box_loader_rate"))
@@ -93,7 +93,7 @@ public class hopperCounterCalculateBoxLoaderCommands
         List<Component> messages = new ArrayList<>();
         for (DyeColor dyeColor : DyeColor.values())
         {
-            List<Component> temp = ((HopperCounterBoxLoaderAccess) HopperCounter.getCounter(dyeColor))
+            List<Component> temp = ((hopperCounterBoxLoaderAccess) HopperCounter.getCounter(dyeColor))
                     .carpet29Addition$formatWithBoxLoader(sourceStack.getServer(), false, box_Loader_Rate);
             if (temp.size() > 1)
             {
@@ -117,7 +117,7 @@ public class hopperCounterCalculateBoxLoaderCommands
 
     private static void send(CommandSourceStack sourceStack, HopperCounter counter, int box_Loader_Rate)
     {
-        for (Component message : ((HopperCounterBoxLoaderAccess) counter)
+        for (Component message : ((hopperCounterBoxLoaderAccess) counter)
                 .carpet29Addition$formatWithBoxLoader(sourceStack.getServer(), false, box_Loader_Rate))
         {
             sourceStack.sendSuccess(() -> message, false);

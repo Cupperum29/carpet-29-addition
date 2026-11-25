@@ -6,9 +6,7 @@ import carpet.api.settings.SettingsManager;
 import carpet.script.CarpetScriptServer;
 import carpet.script.Module;
 
-import carpet29Addition.commands.hopperCounterCalculateBoxLoaderCommands;
-import carpet29Addition.utils.Carpet29AdditionTranslation;
-import carpet29Addition.commands.explainPermissionLevel;
+import carpet29Addition.utils.carpet29AdditionTranslation;
 
 import com.mojang.brigadier.CommandDispatcher;
 
@@ -29,9 +27,9 @@ import java.util.Map;
 import java.util.stream.Stream;
 
 
-public class Carpet29AdditionServer implements CarpetExtension, ModInitializer
+public class carpet29AdditionServer implements CarpetExtension, ModInitializer
 {
-    //需要扫描scarpet脚本和库文件的路径
+    //scarpet脚本和库文件的路径
     private static final String SCRIPT_DIR = "assets/carpet-29-addition/scarpet/";
     // 扫描所有需要加载的scarpet脚本文件和库文件
     private static List<Module> scanModules()
@@ -78,7 +76,7 @@ public class Carpet29AdditionServer implements CarpetExtension, ModInitializer
 
     public void onGameStarted()//游戏启动时调用
     {
-        CarpetServer.settingsManager.parseSettingsClass(registeringRules.class);//解析registeringRules.class中的所有规则，要添加规则就到这个类中添加
+        CarpetServer.settingsManager.parseSettingsClass(registrationRules.class);//解析registeringRules.class中的所有规则，要添加规则就到这个类中添加
 
         /*
         CarpetServer.settingsManager.registerRuleObserver
@@ -113,8 +111,8 @@ public class Carpet29AdditionServer implements CarpetExtension, ModInitializer
     @Override
     public void registerCommands(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext commandBuildContext)//注册命令调用
     {
-        explainPermissionLevel.register(dispatcher);
-        hopperCounterCalculateBoxLoaderCommands.register(dispatcher);
+        carpet29Addition.utils.commandLoader.registerAll(dispatcher);
+
     }
 
 
@@ -134,6 +132,6 @@ public class Carpet29AdditionServer implements CarpetExtension, ModInitializer
     @Override
     public Map<String, String> canHasTranslations(String lang)//获取所有翻译
     {
-        return Carpet29AdditionTranslation.getTranslationFromResourcePath(lang);
+        return carpet29AdditionTranslation.getTranslationFromResourcePath(lang);
     }
 }

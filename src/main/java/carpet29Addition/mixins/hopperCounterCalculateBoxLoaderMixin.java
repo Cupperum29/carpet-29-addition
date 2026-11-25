@@ -5,7 +5,7 @@ package carpet29Addition.mixins;
 import carpet.helpers.HopperCounter;
 import carpet.utils.Messenger;
 
-import carpet29Addition.utils.HopperCounterBoxLoaderAccess;
+import carpet29Addition.utils.hopperCounterBoxLoaderAccess;
 
 import it.unimi.dsi.fastutil.objects.Object2LongMap;
 
@@ -30,7 +30,7 @@ import java.util.List;
 import static carpet.helpers.HopperCounter.guessColor;
 
 @Mixin(HopperCounter.class)
-public abstract class hopperCounterCalculateBoxLoaderMixin implements HopperCounterBoxLoaderAccess
+public abstract class hopperCounterCalculateBoxLoaderMixin implements hopperCounterBoxLoaderAccess
 {
     @Shadow private long startMillis;
     @Shadow private long startTick;

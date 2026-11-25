@@ -4,7 +4,7 @@ import carpet.api.settings.*;
 
 import static carpet.api.settings.RuleCategory.*;
 
-public class registeringRules
+public class registrationRules
 {
     //新建规则分类，记得去语言文件添加翻译键
     public static final String STORAGE_TECH = "Storage Tech";// 储电分类

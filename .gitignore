@@ -6,18 +6,20 @@
 
 # Gradle build folder
 build
-
+# IDE 同步产物（syncIdeResources 会把 fabric.mod.json 复制到这里）
+bin/
+注册命令.md
+scarpet脚本注意事项.md
+carpet-extra规则注册 → 运行.md
+Mixin 注入点参考总结.md
+temp.md
 # IntelliJ
 out/
 .idea
 *.iml
 # mpeltonen/sbt-idea plugin
 .idea_modules/
-注册命令.md
-scarpet脚本注意事项.md
-carpet-extra规则注册 → 运行.md
-Mixin 注入点参考总结.md
-temp.md
+
 # virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
 hs_err_pid*
 # Common working directory

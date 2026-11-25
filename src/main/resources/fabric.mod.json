@@ -16,9 +16,17 @@
   {
     "fabric-datagen": ["carpet29Addition.client.Carpet29AdditionDataGenerator"],
     "client": ["carpet29Addition.client.Carpet29AdditionClient"],
-    "main": ["carpet29Addition.Carpet29AdditionServer"]
+    "main": [
+      "carpet29Addition.carpet29AdditionServer"
+    ]
   },
-  "mixins": ["carpet-29-addition.mixins.json","carpet-29-addition.client.mixins.json"],
+  "mixins":
+  ["carpet-29-addition.mixins.json",
+    {
+    "config": "carpet-29-addition.client.mixins.json",
+    "environment": "client"
+    }
+  ],
   "depends":
   {
     "fabricloader": ">=${loader_version}",

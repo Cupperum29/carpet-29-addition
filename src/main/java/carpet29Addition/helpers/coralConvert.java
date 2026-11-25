@@ -3,9 +3,7 @@ package carpet29Addition.helpers;
 import carpet.CarpetSettings;
 import carpet.utils.Messenger;
 
-import carpet29Addition.registeringRules;
-
-import net.minecraft.sounds.SoundEvents;
+import carpet29Addition.registrationRules;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.ClickEvent;
@@ -13,7 +11,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.HoverEvent;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
-import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.*;
@@ -23,13 +20,13 @@ import net.minecraft.world.phys.BlockHitResult;
 
 import java.util.Map;
 
-public class CoralConvert
+public class coralConvert
 {
 //死活转换
     public static boolean DeadAliveConvertCreative(BlockState instance, Level level, Player player, BlockHitResult blockHitResult)
     {
         //排除非创造玩家、非空手的玩家和规则未开启的情况
-        if(!player.isCreative() || !registeringRules.SwitchBetweenLiveAndDeadCorals || !player.getMainHandItem().isEmpty()){return false;}
+        if(!player.isCreative() || !registrationRules.SwitchBetweenLiveAndDeadCorals || !player.getMainHandItem().isEmpty()){return false;}
         boolean previousSkipUpdates = CarpetSettings.impendingFillSkipUpdates.get();//Carpet自己也会在useItemOn期间设置这个标志，先记住原值
         CarpetSettings.impendingFillSkipUpdates.set(true);//转换期间抑制更新
         boolean result = DeadAlive(player,instance, level, blockHitResult);

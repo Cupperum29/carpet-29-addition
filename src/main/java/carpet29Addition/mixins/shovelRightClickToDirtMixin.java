@@ -25,7 +25,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-import static carpet29Addition.registeringRules.shovelRightClickToDirt;
+import static carpet29Addition.registrationRules.shovelRightClickToDirt;
 
 /*
 想要铲子右键土径变成泥土

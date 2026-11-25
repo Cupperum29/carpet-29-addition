@@ -5,7 +5,7 @@ import net.minecraft.server.MinecraftServer;
 
 import java.util.List;
 
-public interface HopperCounterBoxLoaderAccess
+public interface hopperCounterBoxLoaderAccess
 {
     List<Component> carpet29Addition$formatWithBoxLoader(MinecraftServer server, boolean realTime, int box_Loader_Rate);
 }

@@ -1,5 +1,6 @@
 package carpet29Addition.commands;
 
+import carpet29Addition.utils.commandRegistrar;
 import com.mojang.brigadier.CommandDispatcher;
 
 import net.minecraft.commands.CommandSourceStack;
@@ -7,9 +8,9 @@ import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 
-public class explainPermissionLevel  //注册解释命令
+public class explainPermissionLevel implements commandRegistrar //注册解释命令
 {
-    public static void register(CommandDispatcher<CommandSourceStack> dispatcher )
+    public void register(CommandDispatcher<CommandSourceStack> dispatcher)
     {
         dispatcher.register
                 (

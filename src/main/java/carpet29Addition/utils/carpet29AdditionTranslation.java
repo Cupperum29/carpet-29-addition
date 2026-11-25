@@ -12,12 +12,12 @@ import java.nio.charset.StandardCharsets;
 import java.util.Collections;
 import java.util.Map;
 
-public class Carpet29AdditionTranslation
+public class carpet29AdditionTranslation
 {
     public static Map<String, String> getTranslationFromResourcePath(String lang)
     {
         //读jar里的文件流，即读取语言文件
-        InputStream langFile = Carpet29AdditionTranslation.class.getClassLoader().getResourceAsStream("assets/carpet-29-addition/lang/%s.json".formatted(lang));
+        InputStream langFile = carpet29AdditionTranslation.class.getClassLoader().getResourceAsStream("assets/carpet-29-addition/lang/%s.json".formatted(lang));
         if (langFile == null) 
         {
             // 没有该语言的文件
