@@ -57,16 +57,4 @@ public class registeringRules
             categories = {"29", CREATIVE,FEATURE}
          )
     public static boolean SwitchBetweenLiveAndDeadCorals = false; // 默认关闭
-
-    //仙人掌扳手切换珊瑚类颜色
-    @Rule(
-            categories = {"29", CREATIVE,FEATURE}
-         )
-    public static boolean flippinCactusSwitchCoralColor = false; // 默认关闭
-
-    //骨粉右键死珊瑚类转换为活珊瑚类
-    @Rule(
-            categories = {"29", SURVIVAL,FEATURE}
-         )
-    public static boolean boneRightClickToConvert = false; // 默认关闭
 }

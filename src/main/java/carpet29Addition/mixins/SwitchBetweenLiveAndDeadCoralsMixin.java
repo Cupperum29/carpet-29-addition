@@ -1,6 +1,7 @@
 package carpet29Addition.mixins;
 
 import carpet29Addition.helpers.CoralConvert;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayerGameMode;
 import net.minecraft.server.level.ServerPlayer;
@@ -10,6 +11,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
+
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -33,10 +35,10 @@ public class SwitchBetweenLiveAndDeadCoralsMixin
     @Inject(method = "useItemOn", at = @At("HEAD"), cancellable = true)
     private void switchBetweenLiveAndDeadCorals(ServerPlayer player, Level level, ItemStack itemStack, InteractionHand hand, BlockHitResult hitResult, CallbackInfoReturnable<InteractionResult> cir)
     {
-        if (hand != InteractionHand.MAIN_HAND) {return;}//必须有这条，不然会处理副手的交互，主手副手各一次，又切回去了
+        if (hand != InteractionHand.MAIN_HAND) {return;}//必须有这条，不然会处理副手的交互（处理右键交互的时候是循环主副手的），主手副手各一次，又切回去了
         BlockPos pos = hitResult.getBlockPos();
         BlockState state = level.getBlockState(pos);
-        if (CoralConvert.DeadAliveConvertCreative(state, level, player, hitResult)) //这里是触发切换的方法
+        if (CoralConvert.DeadAliveConvertCreative(state, level, player, hitResult)) //触发切换
         {
             cir.setReturnValue(InteractionResult.SUCCESS);
         }
