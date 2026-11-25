@@ -4,6 +4,7 @@ import carpet.CarpetSettings;
 import carpet.utils.Messenger;
 
 import carpet29Addition.registrationRules;
+import carpet29Addition.utils.soundHelper;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.ClickEvent;
@@ -11,6 +12,9 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.HoverEvent;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.*;
@@ -19,6 +23,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 
 import java.util.Map;
+
+import static carpet29Addition.registrationRules.SwitchBetweenLiveAndDeadCoralsAlarm;
 
 public class coralConvert
 {
@@ -90,6 +96,7 @@ public class coralConvert
                         Map.entry(Blocks.DEAD_HORN_CORAL_WALL_FAN, Blocks.HORN_CORAL_WALL_FAN)
                 );
         Block newBlock = coralDeadAlive.get(block);
+        if(newBlock == null){return false;} //没这句其余所有的空手右键功能都会失效
         //以新方块的默认状态为底，把原状态里的属性（WATERLOGGED、FACING等）尽量拿过来
         BlockState newState = newBlock.defaultBlockState().withPropertiesOf(state);
         level.setBlock(pos, newState, Block.UPDATE_CLIENTS); //只同步客户端，不引发邻居更新
@@ -121,17 +128,25 @@ public class coralConvert
                                 (
                                         "/player"+ " " + player.getPlainTextName() + " " + "look" + " " + "at" + " " + (pos.getX()+0.5) + " " + (pos.getY()+0.5) + " " + (pos.getZ()+0.5)
                                 )));
-        Messenger.m
-                (
-                        player,
-                        tpButton,
-                        "l " + "[" + pos.toShortString() + "]",
-                        "w ,",
-                        block.getName().withStyle(ChatFormatting.YELLOW),
-                        "w  -> ",
-                        newBlock.getName().withStyle(ChatFormatting.YELLOW),
-                        lookButton
-                );
+        if(SwitchBetweenLiveAndDeadCoralsAlarm)
+        {
+            Messenger.m
+                    (
+                            player,
+                            lookButton,
+                            tpButton,
+                            "l " + ",[" + pos.toShortString() + "]",
+                            "w ,",
+                            block.getName().withStyle(ChatFormatting.YELLOW),
+                            "w  -> ",
+                            newBlock.getName().withStyle(ChatFormatting.YELLOW)
+                    );
+            if (player instanceof ServerPlayer sp)//播放音效
+            {
+                soundHelper.playTo(sp, SoundEvents.NOTE_BLOCK_BELL, SoundSource.BLOCKS,
+                        pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 1.0F, 1.0F);
+            }
+        }
         return true;
     }
 }

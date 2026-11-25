@@ -8,7 +8,7 @@ public class registrationRules
 {
     //新建规则分类，记得去语言文件添加翻译键
     public static final String STORAGE_TECH = "Storage Tech";// 储电分类
-    public static final String CALCULATOR = "calculator";// 计算器分类
+    public static final String CALCULATOR = "Calculator";// 计算器分类
 
     //规则设置
 
@@ -57,4 +57,9 @@ public class registrationRules
             categories = {"29", CREATIVE,FEATURE}
          )
     public static boolean SwitchBetweenLiveAndDeadCorals = false; // 默认关闭
+    //右键切换珊瑚类死活报警器
+    @Rule(
+            categories = {"29", CREATIVE,FEATURE}
+         )
+    public static boolean SwitchBetweenLiveAndDeadCoralsAlarm = false; // 默认关闭
 }
