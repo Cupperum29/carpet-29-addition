@@ -106,7 +106,7 @@ public class CoralConvert
                         .withBold(true)
                         .withHoverEvent(new HoverEvent.ShowText
                                 (
-                                        Component.translatable("carpet29Addition.helpers.CoralConvert.translatable.tp")
+                                        Component.translatable("Carpet29Addition.helpers.CoralConvert.translatable.tp")
                                                 .withStyle(ChatFormatting.WHITE)
                                 ))
                         .withClickEvent(new ClickEvent.RunCommand
@@ -119,7 +119,7 @@ public class CoralConvert
                         .withBold(true)
                         .withHoverEvent(new HoverEvent.ShowText
                                 (
-                                        Component.translatable("carpet29Addition.helpers.CoralConvert.translatable.look")
+                                        Component.translatable("Carpet29Addition.helpers.CoralConvert.translatable.look")
                                                 .withStyle(ChatFormatting.WHITE)
                                 ))
                         .withClickEvent(new ClickEvent.RunCommand
