@@ -1,4 +1,4 @@
-package carpet29Addition.client.mixins;
+package Carpet29Addition.client.mixins;
 
 
 import net.minecraft.ChatFormatting;

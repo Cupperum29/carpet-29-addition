@@ -14,10 +14,10 @@
   "environment": "*",
   "entrypoints":
   {
-    "fabric-datagen": ["carpet29Addition.client.Carpet29AdditionDataGenerator"],
-    "client": ["carpet29Addition.client.Carpet29AdditionClient"],
+    "fabric-datagen": ["Carpet29Addition.client.Carpet29AdditionDataGenerator"],
+    "client": ["Carpet29Addition.client.Carpet29AdditionClient"],
     "main": [
-      "carpet29Addition.carpet29AdditionServer"
+      "Carpet29Addition.Carpet29AdditionServer"
     ]
   },
   "mixins":

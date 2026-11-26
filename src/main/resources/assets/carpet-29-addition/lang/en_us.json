@@ -34,10 +34,11 @@
   "carpet.rule.SwitchBetweenLiveAndDeadCoralsAlarm.desc": "When dead coral and live coral convert into each other, output the coordinates of the conversion, the original block and the converted block; click tp to teleport to the converted position, or click look to look at it",
 //Commands
   // /explainPermissionLevel
-  "carpet29Addition.command.explainPermissionLevel.success": "§l=============================================§r\nPermission level\n§7§l·§r§aLevel 0§r: Normal player, no cheat permissions, restricted by spawn protection, no cheat permissions, can only use basic information commands such as /tell and /me\n§7§l·§r§bLevel 1§r: Moderator, not restricted by spawn protection, otherwise the same as a normal player\n§7§l·§r§eLevel 2§r: Game master, not restricted by worldspawnpoiont protection, allowed to use cheat commands such as /tp and /give\n§7§l·§r§6Level 3§r: Server admin, allowed to use multiplayer management commands such as /kick and /ban\n§7§l·§r§cLevel 4§r: Server owner, allowed to use all commands, such as /stop and /save-all\n§l=============================================§r",
+  "Carpet29Addition.command.ExplainPermissionLevel.success": "§l=============================================§r\nPermission level\n§7§l·§r§aLevel 0§r: Normal player, no cheat permissions, restricted by spawn protection, no cheat permissions, can only use basic information commands such as /tell and /me\n§7§l·§r§bLevel 1§r: Moderator, not restricted by spawn protection, otherwise the same as a normal player\n§7§l·§r§eLevel 2§r: Game master, not restricted by worldspawnpoiont protection, allowed to use cheat commands such as /tp and /give\n§7§l·§r§6Level 3§r: Server admin, allowed to use multiplayer management commands such as /kick and /ban\n§7§l·§r§cLevel 4§r: Server owner, allowed to use all commands, such as /stop and /save-all\n§l=============================================§r",
   // /counter ?<wool_color> <box_loader_rate>
-  "carpet29Addition.mixins.hopperCounterCalculateBoxLoaderMixin.box_loader_rate": "Number of box loader",
-//Coral Convert
-  "carpet29Addition.helpers.CoralConvert.translatable.tp": "Tp",
-  "carpet29Addition.helpers.CoralConvert.translatable.look": "Look at"
+  "Carpet29Addition.mixins.HopperCounterCalculateBoxLoaderMixin.box_loader_rate": "Number of box loader",
+  "Carpet29Addition.mixins.HopperCounterCalculateBoxLoaderMixin.box_loader_rate_colon": ":",
+  // /Coral Convert
+  "Carpet29Addition.helpers.CoralConvert.translatable.tp": "Tp",
+  "Carpet29Addition.helpers.CoralConvert.translatable.look": "Look at"
 }

@@ -1,10 +1,10 @@
-package carpet29Addition;
+package Carpet29Addition;
 
 import carpet.api.settings.*;
 
 import static carpet.api.settings.RuleCategory.*;
 
-public class registrationRules
+public class RegistrationRules
 {
     //新建规则分类，记得去语言文件添加翻译键
     public static final String STORAGE_TECH = "Storage Tech";// 储电分类
@@ -56,10 +56,10 @@ public class registrationRules
     @Rule(
             categories = {"29", CREATIVE,FEATURE}
          )
-    public static boolean SwitchBetweenLiveAndDeadCorals = false; // 默认关闭
+    public static boolean switchBetweenLiveAndDeadCorals = false; // 默认关闭
     //右键切换珊瑚类死活报警器
     @Rule(
             categories = {"29", CREATIVE,FEATURE}
          )
-    public static boolean SwitchBetweenLiveAndDeadCoralsAlarm = false; // 默认关闭
+    public static boolean switchBetweenLiveAndDeadCoralsAlarm = false; // 默认关闭
 }

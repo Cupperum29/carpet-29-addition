@@ -1,12 +1,13 @@
-package carpet29Addition;
+package Carpet29Addition;
 
+import Carpet29Addition.utils.CommandLoader;
 import carpet.CarpetExtension;
 import carpet.CarpetServer;
 import carpet.api.settings.SettingsManager;
 import carpet.script.CarpetScriptServer;
 import carpet.script.Module;
 
-import carpet29Addition.utils.carpet29AdditionTranslation;
+import Carpet29Addition.utils.Carpet29AdditionTranslation;
 
 import com.mojang.brigadier.CommandDispatcher;
 
@@ -27,7 +28,7 @@ import java.util.Map;
 import java.util.stream.Stream;
 
 
-public class carpet29AdditionServer implements CarpetExtension, ModInitializer
+public class Carpet29AdditionServer implements CarpetExtension, ModInitializer
 {
     //scarpet脚本和库文件的路径
     private static final String SCRIPT_DIR = "assets/carpet-29-addition/scarpet/";
@@ -76,7 +77,7 @@ public class carpet29AdditionServer implements CarpetExtension, ModInitializer
 
     public void onGameStarted()//游戏启动时调用
     {
-        CarpetServer.settingsManager.parseSettingsClass(registrationRules.class);//解析registeringRules.class中的所有规则，要添加规则就到这个类中添加
+        CarpetServer.settingsManager.parseSettingsClass(RegistrationRules.class);//解析registeringRules.class中的所有规则，要添加规则就到这个类中添加
 
         /*
         CarpetServer.settingsManager.registerRuleObserver
@@ -111,7 +112,7 @@ public class carpet29AdditionServer implements CarpetExtension, ModInitializer
     @Override
     public void registerCommands(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext commandBuildContext)//注册命令调用
     {
-        carpet29Addition.utils.commandLoader.registerAll(dispatcher);
+        CommandLoader.registerAll(dispatcher);
 
     }
 
@@ -132,6 +133,6 @@ public class carpet29AdditionServer implements CarpetExtension, ModInitializer
     @Override
     public Map<String, String> canHasTranslations(String lang)//获取所有翻译
     {
-        return carpet29AdditionTranslation.getTranslationFromResourcePath(lang);
+        return Carpet29AdditionTranslation.getTranslationFromResourcePath(lang);
     }
 }

@@ -1,4 +1,4 @@
-package carpet29Addition.client;
+package Carpet29Addition.client;
 
 import net.fabricmc.api.ClientModInitializer;
 

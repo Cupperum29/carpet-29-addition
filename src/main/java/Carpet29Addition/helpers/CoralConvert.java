@@ -1,10 +1,10 @@
-package carpet29Addition.helpers;
+package Carpet29Addition.helpers;
 
 import carpet.CarpetSettings;
 import carpet.utils.Messenger;
 
-import carpet29Addition.registrationRules;
-import carpet29Addition.utils.soundHelper;
+import Carpet29Addition.RegistrationRules;
+import Carpet29Addition.utils.SoundPlayer;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.ClickEvent;
@@ -13,8 +13,6 @@ import net.minecraft.network.chat.HoverEvent;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.*;
@@ -24,15 +22,15 @@ import net.minecraft.world.phys.BlockHitResult;
 
 import java.util.Map;
 
-import static carpet29Addition.registrationRules.SwitchBetweenLiveAndDeadCoralsAlarm;
+import static Carpet29Addition.RegistrationRules.switchBetweenLiveAndDeadCoralsAlarm;
 
-public class coralConvert
+public class CoralConvert
 {
 //死活转换
     public static boolean DeadAliveConvertCreative(BlockState instance, Level level, Player player, BlockHitResult blockHitResult)
     {
         //排除非创造玩家、非空手的玩家和规则未开启的情况
-        if(!player.isCreative() || !registrationRules.SwitchBetweenLiveAndDeadCorals || !player.getMainHandItem().isEmpty()){return false;}
+        if(!player.isCreative() || !RegistrationRules.switchBetweenLiveAndDeadCorals || !player.getMainHandItem().isEmpty()){return false;}
         boolean previousSkipUpdates = CarpetSettings.impendingFillSkipUpdates.get();//Carpet自己也会在useItemOn期间设置这个标志，先记住原值
         CarpetSettings.impendingFillSkipUpdates.set(true);//转换期间抑制更新
         boolean result = DeadAlive(player,instance, level, blockHitResult);
@@ -128,14 +126,15 @@ public class coralConvert
                                 (
                                         "/player"+ " " + player.getPlainTextName() + " " + "look" + " " + "at" + " " + (pos.getX()+0.5) + " " + (pos.getY()+0.5) + " " + (pos.getZ()+0.5)
                                 )));
-        if(SwitchBetweenLiveAndDeadCoralsAlarm)
+        if(switchBetweenLiveAndDeadCoralsAlarm)
         {
             Messenger.m
                     (
                             player,
                             lookButton,
+                            "w ",
                             tpButton,
-                            "l " + ",[" + pos.toShortString() + "]",
+                            "l " + " [" + pos.toShortString() + "]",
                             "w ,",
                             block.getName().withStyle(ChatFormatting.YELLOW),
                             "w  -> ",
@@ -143,8 +142,9 @@ public class coralConvert
                     );
             if (player instanceof ServerPlayer sp)//播放音效
             {
-                soundHelper.playTo(sp, SoundEvents.NOTE_BLOCK_BELL, SoundSource.BLOCKS,
-                        pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 1.0F, 1.0F);
+                SoundPlayer.alarmToPlayer(sp);
+//                SoundPlayer.playTo(sp, SoundEvents.NOTE_BLOCK_BELL, SoundSource.BLOCKS,
+//                        pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 1.0F, 1.0F);
             }
         }
         return true;

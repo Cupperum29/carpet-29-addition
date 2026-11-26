@@ -1,11 +1,11 @@
 //代码直接从carpet.helpers.HopperCounter里改过来
 
-package carpet29Addition.mixins;
+package Carpet29Addition.mixins;
 
 import carpet.helpers.HopperCounter;
 import carpet.utils.Messenger;
 
-import carpet29Addition.utils.hopperCounterBoxLoaderAccess;
+import Carpet29Addition.utils.HopperCounterBoxLoaderAccess;
 
 import it.unimi.dsi.fastutil.objects.Object2LongMap;
 
@@ -30,7 +30,7 @@ import java.util.List;
 import static carpet.helpers.HopperCounter.guessColor;
 
 @Mixin(HopperCounter.class)
-public abstract class hopperCounterCalculateBoxLoaderMixin implements hopperCounterBoxLoaderAccess
+public abstract class HopperCounterCalculateBoxLoaderMixin implements HopperCounterBoxLoaderAccess
 {
     @Shadow private long startMillis;
     @Shadow private long startTick;
@@ -40,7 +40,7 @@ public abstract class hopperCounterCalculateBoxLoaderMixin implements hopperCoun
     @Shadow public abstract long getTotalItems();
 
     //输出漏斗计数器时给每个物品加上打包机数量,realtime暂时用不上，但是代码没删
-    public List<Component> carpet29Addition$formatWithBoxLoader(MinecraftServer server, boolean realTime, int box_Loader_Rate) //最后还有参数brief，我下面注释掉了，这里就先删了
+    public List<Component> Carpet29Addition$formatWithBoxLoader(MinecraftServer server, boolean realTime, int box_Loader_Rate) //最后还有参数brief，我下面注释掉了，这里就先删了
     {
         long ticks = Math.max(realTime ? (System.currentTimeMillis() - startMillis) / 50 : server.overworld().getGameTime() - startTick, 1);
         if (startTick < 0)
@@ -151,8 +151,8 @@ public abstract class hopperCounterCalculateBoxLoaderMixin implements hopperCoun
                                     "w /h",
                                     "g , ",
                                     "wb " + box_Loader_Rate,
-                                    Component.translatable("carpet29Addition.mixins.hopperCounterCalculateBoxLoaderMixin.box_loader_rate").withStyle(Messenger.parseStyle("w")),
-                                    Component.translatable("carpet29Addition.mixins.hopperCounterCalculateBoxLoaderMixin.box_loader_rate_colon").withStyle(Messenger.parseStyle("g")),
+                                    Component.translatable("Carpet29Addition.mixins.HopperCounterCalculateBoxLoaderMixin.box_loader_rate").withStyle(Messenger.parseStyle("w")),
+                                    Component.translatable("Carpet29Addition.mixins.HopperCounterCalculateBoxLoaderMixin.box_loader_rate_colon").withStyle(Messenger.parseStyle("g")),
                                     String.format("wb %.0f",Math.ceil((double) count * 8.0 / ((double) ticks * box_Loader_Rate)))   //完整的是count * (20.0 * 60.0 * 60.0) / ticks /(box_Loader_Rate * 9000L)，自动简化了
                             );
                 }

@@ -1,4 +1,4 @@
-package carpet29Addition.mixins;
+package Carpet29Addition.mixins;
 
 import java.util.List;
 
@@ -25,7 +25,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-import static carpet29Addition.registrationRules.shovelRightClickToDirt;
+import static Carpet29Addition.RegistrationRules.shovelRightClickToDirt;
 
 /*
 想要铲子右键土径变成泥土
@@ -33,7 +33,7 @@ import static carpet29Addition.registrationRules.shovelRightClickToDirt;
 */
 
 @Mixin(BlockTransformer.class)
-public class shovelRightClickToDirtMixin
+public class ShovelRightClickToDirtMixin
 {
     @Unique
     private static BlockTransformer carpet29Addition$dirtPathTransformer;

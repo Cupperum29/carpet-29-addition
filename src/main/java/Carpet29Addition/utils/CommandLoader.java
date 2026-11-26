@@ -1,4 +1,4 @@
-package carpet29Addition.utils;
+package Carpet29Addition.utils;
 
 import com.mojang.brigadier.CommandDispatcher;
 
@@ -19,11 +19,11 @@ import java.util.stream.Stream;
 
 /**
  * 自动发现并注册 {@code carpet29Addition.utils} 包（含子包）下所有
- * {@link commandRegistrar} 的实现类。
+ * {@link CommandRegistrar} 的实现类。
  * <p>
  * 开发环境与打包后的 jar 都能工作：前者走 build/classes 目录，后者走 jar 文件系统。
  */
-public final class commandLoader
+public final class CommandLoader
 {
     private static final Logger LOGGER = LoggerFactory.getLogger("carpet-29-addition");
 
@@ -33,33 +33,33 @@ public final class commandLoader
     private static final String PACKAGE_PATH = COMMAND_PACKAGE.replace('.', '/');
 
     /** 扫描结果缓存：类路径在运行期不会变，扫一次就够 */
-    private static List<commandRegistrar> commandInstances;
+    private static List<CommandRegistrar> commandInstances;
 
-    private commandLoader() {}
+    private CommandLoader() {}
 
     /** 供 Carpet 扩展的 registerCommands 调用 */
     public static void registerAll(CommandDispatcher<CommandSourceStack> dispatcher)
     {
-        List<commandRegistrar> commands = instances();
-        for (commandRegistrar command : commands)
+        List<CommandRegistrar> commands = instances();
+        for (CommandRegistrar command : commands)
         {
             command.register(dispatcher);
         }
         LOGGER.info("[carpet-29-addition] 已自动注册 {} 个命令类", commands.size());
     }
 
-    private static synchronized List<commandRegistrar> instances()
+    private static synchronized List<CommandRegistrar> instances()
     {
         if (commandInstances != null)
         {
             return commandInstances;
         }
 
-        List<commandRegistrar> list = new ArrayList<>();
+        List<CommandRegistrar> list = new ArrayList<>();
         for (String className : scanClassNames())
         {
             // 接口本身和本类都不是命令，跳过
-            if (className.equals(commandRegistrar.class.getName()) || className.equals(commandLoader.class.getName()))
+            if (className.equals(CommandRegistrar.class.getName()) || className.equals(CommandLoader.class.getName()))
             {
                 continue;
             }
@@ -68,7 +68,7 @@ public final class commandLoader
             try
             {
                 // 不初始化，避免扫描阶段就跑静态代码块
-                clazz = Class.forName(className, false, commandLoader.class.getClassLoader());
+                clazz = Class.forName(className, false, CommandLoader.class.getClassLoader());
             }
             catch (ClassNotFoundException | LinkageError e)
             {
@@ -76,7 +76,7 @@ public final class commandLoader
                 continue;
             }
 
-            if (!commandRegistrar.class.isAssignableFrom(clazz)
+            if (!CommandRegistrar.class.isAssignableFrom(clazz)
                     || clazz.isInterface()
                     || Modifier.isAbstract(clazz.getModifiers()))
             {
@@ -85,7 +85,7 @@ public final class commandLoader
 
             try
             {
-                list.add((commandRegistrar) clazz.getDeclaredConstructor().newInstance());
+                list.add((CommandRegistrar) clazz.getDeclaredConstructor().newInstance());
             }
             catch (ReflectiveOperationException e)
             {
@@ -164,7 +164,7 @@ public final class commandLoader
         // 开发环境下 getRootPaths() 有时只给出资源目录，这里用自身 class 的位置再兜一次
         try
         {
-            var codeSource = commandLoader.class.getProtectionDomain().getCodeSource();
+            var codeSource = CommandLoader.class.getProtectionDomain().getCodeSource();
             if (codeSource != null && codeSource.getLocation() != null)
             {
                 URI uri = codeSource.getLocation().toURI();
