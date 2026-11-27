@@ -1,8 +1,10 @@
 package Carpet29Addition.mixins;
 
 import Carpet29Addition.RegistrationRules;
+
 import carpet.utils.Messenger;
 import carpet.utils.WoolTool;
+
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -36,8 +38,8 @@ import java.util.Map;
      即哪一游戏刻哪个坐标收到多少NC更新，总数多少，距离上次更新多少游戏刻
      第<gametick>游戏刻，<pos>NC更新了<time>次，总共<total>次，周期<cycle>gt
   因此需要将游戏刻、当前游戏刻的更新次数、更新周期和总的更新次数绑定到坐标上，而坐标在不同维度又互相独立，因此考虑嵌套HashMap
-  除此之外，因为更新次数、更新周期、和游戏刻这三个数据在播报了之后就没用了，因此分离为独立的HashMap，用完就清除
-  而总的更新次数需要保留，仅在规则关闭、播报失败时清除
+  每个维度每个坐标保存一个 long[4] = {当前统计的游戏刻, 该游戏刻的更新次数, 总更新次数, 上次播报的游戏刻}，
+  播报后直接覆盖该游戏刻的数据而不是清除整个表，这样既保住了总数，也保住了下次计算周期需要的历史游戏刻
 
 */
 @Mixin(BlockBehaviour.BlockStateBase.class)
