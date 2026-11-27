@@ -1,5 +1,6 @@
 package Carpet29Addition;
 
+import Carpet29Addition.validators.NCUpdateDetectorBroadcastRadiusValidator;
 import carpet.api.settings.*;
 
 import static carpet.api.settings.RuleCategory.*;
@@ -7,10 +8,13 @@ import static carpet.api.settings.RuleCategory.*;
 public class RegistrationRules
 {
     //新建规则分类，记得去语言文件添加翻译键
+    //翻译键格式："carpet.category.分类名"，即下面“=”后面的字符串，没有不会报错但是没法翻译
     public static final String STORAGE_TECH = "Storage Tech";// 储电分类
     public static final String CALCULATOR = "Calculator";// 计算器分类
 
-    //规则设置
+    //规则设置，记得为每个规则添加.name、.desc、.extra.x（可选）翻译键
+    //没有name和desc会报错no language key provided！！
+    //extra. 后面的数字区别行，虽然支持换行符\n，但是这样看着清爽些
 
     //金锭效率计算器
     @Rule(
@@ -57,9 +61,24 @@ public class RegistrationRules
             categories = {"29", CREATIVE,FEATURE}
          )
     public static boolean switchBetweenLiveAndDeadCorals = false; // 默认关闭
+
     //右键切换珊瑚类死活报警器
     @Rule(
             categories = {"29", CREATIVE,FEATURE}
          )
     public static boolean switchBetweenLiveAndDeadCoralsAlarm = false; // 默认关闭
+
+    //NC更新检测器
+    @Rule(
+            categories = {"29", CREATIVE,FEATURE}
+         )
+    public static boolean NCUpdateDetector = false; // 默认关闭
+
+    //NC更新检测器播报半径
+    @Rule(
+            categories = {"29", CREATIVE,FEATURE},
+            validators = {NCUpdateDetectorBroadcastRadiusValidator.class}
+         )
+    public static int NCUpdateDetectorBroadcastRadius = 64; // 默认半径64,为1表示不启用
+
 }

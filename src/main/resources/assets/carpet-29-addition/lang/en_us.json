@@ -32,6 +32,13 @@
   //Right click switches coral between live and dead alarm
   "carpet.rule.switchBetweenLiveAndDeadCoralsAlarm.name": "Right Click Switches Coral Between Live and Dead Alarm",
   "carpet.rule.switchBetweenLiveAndDeadCoralsAlarm.desc": "When dead coral and live coral convert into each other, play an alarm sound and output the coordinates of the conversion, the original block and the converted block; click tp to teleport to the conversion position or click look to look at the conversion position",
+  //NC update detector
+  "carpet.rule.NCUpdateDetector.name": "NC Update Detector",
+  "carpet.rule.NCUpdateDetector.desc": "Detect NC update on wool blocks",
+  //NC update detector broadcast radius
+  "carpet.rule.NCUpdateDetectorBroadcastRadius.name": "NC Update Detector Broadcast Radius",
+  "carpet.rule.NCUpdateDetectorBroadcastRadius.desc": "Broadcast radius of the NC update detector, default 64; players within this range will receive the update messages",
+  "carpet.rule.NCUpdateDetectorBroadcastRadius.validator": "The NC update detector broadcast radius must be within [0,128]!",
 //Commands
   // /explainPermissionLevel
   "Carpet29Addition.command.ExplainPermissionLevel.success": "§l=============================================§r\nPermission level\n§7§l·§r§aLevel 0§r: Normal player, no cheat permissions, restricted by spawn protection, no cheat permissions, can only use basic information commands such as /tell and /me\n§7§l·§r§bLevel 1§r: Moderator, not restricted by spawn protection, otherwise the same as a normal player\n§7§l·§r§eLevel 2§r: Game master, not restricted by worldspawnpoiont protection, allowed to use cheat commands such as /tp and /give\n§7§l·§r§6Level 3§r: Server admin, allowed to use multiplayer management commands such as /kick and /ban\n§7§l·§r§cLevel 4§r: Server owner, allowed to use all commands, such as /stop and /save-all\n§l=============================================§r",
@@ -40,5 +47,11 @@
   "Carpet29Addition.mixins.HopperCounterCalculateBoxLoaderMixin.box_loader_rate_colon": ":",
   // /Coral Convert
   "Carpet29Addition.helpers.CoralConvert.translatable.tp": "Tp",
-  "Carpet29Addition.helpers.CoralConvert.translatable.look": "Look at"
+  "Carpet29Addition.helpers.CoralConvert.translatable.look": "Look at",
+//mixin
+  //NC update detector
+  "Carpet29Addition.mixin.BlockUpdateDetectorMixin.message.update": "has been updated",
+  "Carpet29Addition.mixin.BlockUpdateDetectorMixin.message.time": "time(s)",
+  "Carpet29Addition.mixin.BlockUpdateDetectorMixin.message.total": "for a total of",
+  "Carpet29Addition.mixin.BlockUpdateDetectorMixin.message.cycle": "interval"
 }

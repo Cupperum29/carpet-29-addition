@@ -39,7 +39,7 @@ public abstract class HopperCounterCalculateBoxLoaderMixin implements HopperCoun
     @Final @Shadow private Object2LongMap<Item> counter;
     @Shadow public abstract long getTotalItems();
 
-    //输出漏斗计数器时给每个物品加上打包机数量,realtime暂时用不上，但是代码没删
+    //输出漏斗计数器时给每个物品加上打包机数量,realtime暂时用不上，先注释掉
     public List<Component> Carpet29Addition$formatWithBoxLoader(MinecraftServer server, boolean realTime, int box_Loader_Rate) //最后还有参数brief，我下面注释掉了，这里就先删了
     {
         long ticks = Math.max(realTime ? (System.currentTimeMillis() - startMillis) / 50 : server.overworld().getGameTime() - startTick, 1);

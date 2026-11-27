@@ -34,7 +34,7 @@ public class CoralConvert
         boolean previousSkipUpdates = CarpetSettings.impendingFillSkipUpdates.get();//Carpet自己也会在useItemOn期间设置这个标志，先记住原值
         CarpetSettings.impendingFillSkipUpdates.set(true);//转换期间抑制更新
         boolean result = DeadAlive(player,instance, level, blockHitResult);
-        CarpetSettings.impendingFillSkipUpdates.set(previousSkipUpdates);//还原成进入前的值，避免影响原版交互流程
+        CarpetSettings.impendingFillSkipUpdates.set(previousSkipUpdates);//还原成进入前的值
         return result;
     }
     public static boolean DeadAlive(Player player,BlockState state, Level level, BlockHitResult hit)

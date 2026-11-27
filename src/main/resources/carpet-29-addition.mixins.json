@@ -4,6 +4,7 @@
   "package": "Carpet29Addition.mixins",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
+    "BlockUpdateDetectorMixin",
     "HopperCounterCalculateBoxLoaderMixin",
     "ShovelRightClickToDirtMixin",
     "SwitchBetweenLiveAndDeadCoralsMixin"
