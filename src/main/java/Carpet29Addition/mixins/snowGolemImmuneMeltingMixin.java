@@ -1,0 +1,45 @@
+package Carpet29Addition.mixins;
+
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.animal.golem.AbstractGolem;
+import net.minecraft.world.entity.animal.golem.SnowGolem;
+import net.minecraft.world.level.Level;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+
+import static Carpet29Addition.RegistrationRules.snowGolemImmuneMelting;
+
+@Mixin(SnowGolem.class)
+public abstract class snowGolemImmuneMeltingMixin extends AbstractGolem
+{
+    protected snowGolemImmuneMeltingMixin(EntityType<? extends AbstractGolem> type, Level level) {
+        super(type, level);
+    }
+
+    //免疫恶地、沙漠、热带草原、下界生物群系以及它们的变种等生物群系（来自中文mc wiki）和下界的融化（SNOW_GOLEM_MELTS控制）
+    @ModifyExpressionValue
+            (
+                    method = "aiStep",
+                    at = @At(
+                            value = "INVOKE",
+                            target = "Lnet/minecraft/world/attribute/EnvironmentAttributeSystem;getValue(Lnet/minecraft/world/attribute/EnvironmentAttribute;Lnet/minecraft/world/phys/Vec3;)Ljava/lang/Object;"
+                            )
+            )
+    private Object BiomeAndNether(Object original)
+    {
+        if(snowGolemImmuneMelting)
+        {
+            return Boolean.FALSE;
+        }
+        return original;
+    }
+
+    //免疫水方块和下雨的融化（其实不该叫融化，因为不受SNOW_GOLEM_MELTS控制）
+    @ModifyReturnValue(method = "isSensitiveToWater", at = @At("RETURN"),require = 1)
+    private boolean water(boolean original)
+    {
+        return !snowGolemImmuneMelting; //免疫水true -> 对水敏感false，因此要取反
+    }
+}

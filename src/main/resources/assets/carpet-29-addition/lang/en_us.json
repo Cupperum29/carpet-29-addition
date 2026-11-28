@@ -42,8 +42,12 @@
   "carpet.rule.NCUpdateDetectorBroadcastRadius.desc": "Broadcast radius of the NC update detector, default 64; players within this range will receive the update messages",
   "carpet.rule.NCUpdateDetectorBroadcastRadius.validator": "The NC update detector broadcast radius must be within [1,128]!",
   //Input interval traverser
-  "carpet.rule.inputIntervalTraverse.name": "Input Interval Traverser",
-  "carpet.rule.inputIntervalTraverse.desc": "Traverse the input intervals and output all input intervals",
+  "carpet.rule.inputIntervalIterator.name": "Input Interval Traverser",
+  "carpet.rule.inputIntervalIterator.desc": "Traverse the input intervals within the specified range",
+  //Snow golem immune to melting
+  "carpet.rule.snowGolemImmuneMelting.name": "Snow Golem Immune to Melting",
+  "carpet.rule.snowGolemImmuneMelting.desc": "Snow golems do not melt in desert biomes, the Nether or water",
+  "carpet.rule.snowGolemImmuneMelting.extra.0": "Snow golems won't melt accidentally anymore XD",
 //Commands
   // /explainPermissionLevel
   "Carpet29Addition.command.ExplainPermissionLevel.success": "§l=============================================§r\nPermission level\n§7§l·§r§aLevel 0§r: Normal player, no cheat permissions, restricted by spawn protection, no cheat permissions, can only use basic information commands such as /tell and /me\n§7§l·§r§bLevel 1§r: Moderator, not restricted by spawn protection, otherwise the same as a normal player\n§7§l·§r§eLevel 2§r: Game master, not restricted by worldspawnpoiont protection, allowed to use cheat commands such as /tp and /give\n§7§l·§r§6Level 3§r: Server admin, allowed to use multiplayer management commands such as /kick and /ban\n§7§l·§r§cLevel 4§r: Server owner, allowed to use all commands, such as /stop and /save-all\n§l=============================================§r",

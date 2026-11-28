@@ -32,7 +32,7 @@ public class RegistrationRules
 
     //容器进脏报警器
     @Rule(
-            categories = {"29", STORAGE_TECH, CALCULATOR, SCARPET,CREATIVE},
+            categories = {"29", STORAGE_TECH, CALCULATOR, SCARPET,CREATIVE,EXPERIMENTAL},
             appSource = "item_alarm_for_container"
          )
     public static boolean itemAlarmForContainer = false; // 默认关闭
@@ -87,4 +87,10 @@ public class RegistrationRules
             options = {"fakePlayer", "false", "summonItem"}
          )
     public static String inputIntervalIterator = "false"; // 默认关闭
+
+    //雪傀儡免疫融化
+    @Rule(
+            categories = {"29", FEATURE}
+         )
+    public static boolean snowGolemImmuneMelting = false; // 默认关闭
 }

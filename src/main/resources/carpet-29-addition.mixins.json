@@ -4,10 +4,11 @@
   "package": "Carpet29Addition.mixins",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
-    "NCUpdateDetectorMixin",
     "HopperCounterCalculateBoxLoaderMixin",
+    "NCUpdateDetectorMixin",
     "ShovelRightClickToDirtMixin",
-    "SwitchBetweenLiveAndDeadCoralsMixin"
+    "SwitchBetweenLiveAndDeadCoralsMixin",
+    "snowGolemImmuneMeltingMixin"
   ],
   "injectors": {
     "defaultRequire": 1

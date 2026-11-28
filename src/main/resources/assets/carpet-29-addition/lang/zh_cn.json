@@ -42,8 +42,12 @@
   "carpet.rule.NCUpdateDetectorBroadcastRadius.desc": "NC更新检测器的播报半径，默认64,该范围内的玩家都会收到更新信息",
   "carpet.rule.NCUpdateDetectorBroadcastRadius.validator": "NC更新检测器播报半径为[1,128]！",
   //输入间隔遍历器
-  "carpet.rule.inputIntervalTraverse.name": "输入间隔遍历器",
-  "carpet.rule.inputIntervalTraverse.desc": "遍历指定范围的输入间隔",
+  "carpet.rule.inputIntervalIterator.name": "输入间隔遍历器",
+  "carpet.rule.inputIntervalIterator.desc": "遍历指定范围的输入间隔",
+  //雪傀儡免疫融化
+  "carpet.rule.snowGolemImmuneMelting.name": "坚韧的雪傀儡",
+  "carpet.rule.snowGolemImmuneMelting.desc": "雪傀儡在沙漠群系、地狱、水、雨中时都不会融化",
+  "carpet.rule.snowGolemImmuneMelting.extra.0": "妈妈我再也不怕雪傀儡突然暴毙了>=<",
 //命令
   // /explainPermissionLevel
   "Carpet29Addition.command.ExplainPermissionLevel.success": "§l=============================================§r\n权限等级\n§7§l·§r§a等级0§r：普通玩家，无作弊权限，受出生点保护限制，无作弊权限，只能用/tell、/me等基础信息类命令\n§7§l·§r§b等级1§r：主持人，不受世界出生点保护的限制，其余与普通玩家无异\n§7§l·§r§e等级2§r：游戏管理员，不受世界出生点保护的限制，允许使用/tp、/give等作弊命令\n§7§l·§r§6等级3§r：服务器管理员，允许使用/kick、/ban等多人游戏管理相关命令\n§7§l·§r§c等级4§r：服主，允许使用所有命令，如/stop、/save-all\n§l=============================================§r",
