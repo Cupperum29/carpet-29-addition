@@ -1,0 +1,101 @@
+# Carpet 29 Addition 
+## 简介
+29的一些妙妙工具，尤其为储电添加了一些实用的工具
+## 内容
+### 指令
+- `/explainPermissionLevel` \
+  解释了四种权限等级的意义，用于玩家让玩家看到规则的`0`、`1`、`2`、`3`、`4`等级时迅速了解其区别
+<img width="1322" height="361" alt="image" src="https://github.com/user-attachments/assets/02778cb9-1810-4439-a507-b628e680be1e" />
+
+### 地毯规则（Ctrl+F可在网页内搜索）
+#### 分类
+新增了分类
+- `29`
+- `储电`
+- `计算器`
+#### 规则（划入`实验性`分类的规则表示代码不完整，可能功能不全或完全无法使用）
+- **金锭效率计算器（goldAmountCalculatorForPiglin）**
+  - 分类：`29`、`储电`、`计算器`、`Scarpet脚本语言`
+  - 默认值：`开启（true）`
+  - 脚本名：`gold_amount_calculator_for_piglin.sc`
+  - 功能：
+    - 根据投掷器/合成器数量计算其能供给的猪灵的数量
+    - 根据猪灵的数量计算所需的投掷器/合成器数量
+  - 指令：
+    - `/gold_amount_calculator_for_piglin dropper <投掷器数量>` -> 根据投掷器数量计算其能供给的猪灵的数量
+    - `/gold_amount_calculator_for_piglin crafter <合成器数量>` -> 根据合成器数量计算其能供给的猪灵的数量
+    - `/gold_amount_calculator_for_piglin piglin <猪灵数量>` -> 根据猪灵的数量计算所需的投掷器/合成器数量
+- **猪灵交易效率计算器（piglinTradeEfficiencyCalculator）**
+  - 分类：`29`、`储电`、`计算器`、`Scarpet脚本语言`
+  - 默认值：开启（true）
+  - 脚本名：piglin_trade_efficiency_calculator.sc
+  - 功能：自动检测游戏版本并区分1.21.6+和1.21.6-，根据猪灵数量计算每种产物的效率，单独或成表输出
+  - 指令：
+    - /piglin_trade_efficiency_calculator <猪灵数量> -> 成表输出各个物品的交易效率
+    - /piglin_trade_efficiency_calculator <猪灵数量> <物品> -> 单独输出单独输出指定物品的交易效率
+  - 注意事项：1.21.6多了个失水恶魂，导致其他物品的期望发生了变化，本计算器进行了区分，因此支持1.21.6以后的版本
+- **容器进脏报警器（itemAlarmForContainer）**
+  - 分类：`29`、`储电`、`计算器`、`Scarpet脚本语言`、`实验性`
+  - 默认值：`关闭（false）`
+  - 脚本名：`item_alarm_for_container.sc`
+  - *注意事项：当前脚本代码不完整，没有关闭警报的功能，因此使用结束后一定要手动触发警报，否则不会关闭！*
+  - 功能：容器中的某个物品达到特定条件即触发报警
+  - 指令：
+    - 黑名单模式：`/item_alarm_for_container blacklist <坐标> <物品>` -> 容器进入指定的物品即报警
+    - 白名单模式：`/item_alarm_for_container whitelist <坐标> <物品>` -> 容器进入非指定的物品即报警
+    - 数量检测模式：容器中某个物品数量达到特定条件即报警
+      - 大于： `/item_alarm_for_container capacity <坐标> <物品> greater <数量>` -> 容器内指定物品总数大于指定数量即报警
+      - 小于：`/item_alarm_for_container capacity <坐标> <物品> less <数量>` -> 小于指定数量即报警
+      - 等于：`/item_alarm_for_container capacity <坐标> <物品> is <数量> ->` 等于指定数量即报警
+      - 不等于：`/item_alarm_for_container capacity <坐标> <物品> not <数量>` -> 不等于指定数量即报警
+    - 检测周期
+      - 修改周期：`/item_alarm_for_container cycle <tick>` -> 将检测周期修改为指定值，单位gt
+      - 获取当前周期：`/item_alarm_for_container cycle` -> 获取当前检测周期
+- **打包机数量计算器（boxLoaderAmountCalculator）**
+  - 分类：`29`、`储电`、`计算器`、`Scarpet脚本语言`
+  - 默认值：`开启（false）`
+  - 脚本名：`box_loader_amount_calculator.sc`
+  - 功能：
+    - 根据物品的效率（单位：个/h）算出所需的打包机的倍速（尽量取大）和打包机数量
+    - 根据物品的效率和打包机的倍速算出所需的打包机数量
+  - 指令：
+    - `/box_loader_amount_calculator <物品效率>` -> 根据物品的效率算出所需的打包机的倍速和打包机数量
+    - `/box_loader_amount_calculator <物品效率> <打包机倍速>` -> 根据物品的效率和打包机倍速算出所需的打包机数量
+<img width="1204" height="720" alt="image" src="https://github.com/user-attachments/assets/e6160e24-96ca-469d-a489-08e7e17e479f" />
+
+- **漏斗计数器计算打包机数量（hopperCounterCalculateBoxLoader）**
+  - 分类：`29`、`储电`、`创造`、`特性`
+  - 默认值：`关闭（false）`
+  - 功能：为漏斗计数器每种物品的效率后添加需要多少个指定倍速的打包机
+  - 指令：
+    - `/counter <打包机倍速>` -> 列出所有颜色羊毛的漏斗计数器的效率列表和每种物品所需的指定的打包机数量
+    - `/counter <羊毛颜色> <打包机倍速>` -> 列出指定颜色羊毛的漏斗计数器的效率列表和每种巫婆所需的指定的打包机数量
+- **铲子右键土径变成泥土（shovelRightClickToDirt）**
+  - 分类：`29`、`生存`、`特性`
+  - 默认值：`关闭（false）`
+  - 功能：在生存模式，铲子对着土径右键可将其变回泥土（连点刷使用量警告）
+- **右键切换珊瑚类死活（switchBetweenLiveAndDeadCorals）**
+  - 分类：`29`、`创造`、`特性`
+  - 默认值：`关闭（false）`
+  - 功能：在创造模式中，空手右键珊瑚类（珊瑚、珊瑚扇、珊瑚块）可切换死活，并且切换过来的活珊瑚不会失活
+- **右键切换珊瑚类死活报警器（switchBetweenLiveAndDeadCoralsAlarm）**
+  - 分类：`29`、`创造`、`特性`
+  - 默认值：`关闭（false）`
+  - 功能：提示玩家被转换的珊瑚的坐标和转换前的珊瑚和转换后的珊瑚，并提供两个用于快速定位的按钮，并播放音效加强提醒
+<img width="948" height="335" alt="image" src="https://github.com/user-attachments/assets/6e1eb6a5-f3a1-4f06-8432-884011cb4061" />
+    
+- **NC更新检测器（NCUpdateDetector）**
+  - 分类：`29`、`创造`、`特性`、`实验性`
+  - 默认值：`关闭（false）`
+  - *注意事项：目前代码不全，除了关闭规并触发一次NC更新之外没有清空总数的方法，请谨慎使用，否则会导致内存泄漏*
+  - 功能：检测羊毛方块所处坐标收到的NC更新的次数,并向播报范围内的玩家播报当前游戏刻哪个坐标被更新，更新了多少次，累计更新了多少次，更新间隔多少gt
+<img width="999" height="511" alt="image" src="https://github.com/user-attachments/assets/eac766fe-6925-4156-9e8b-14a24ebf7d1f" />
+  
+- **NC更新检测器播报半径（NCUpdateDetectorBroadcastRadius）**
+  - 分类：`29`、`创造`、`特性`、`实验性`
+  - 默认值：`64`
+  - 功能：控制NC更新检测器播报的范围\
+- **坚韧的雪傀儡（snowGolemImmuneMelting）**
+  - 分类：`29`、`特性`
+  - 默认值：`关闭（false）`
+  - 功能：雪傀儡在恶地、沙漠、热带草原以及它们的变种等生物群系、下界、水中和雨中不会受伤
