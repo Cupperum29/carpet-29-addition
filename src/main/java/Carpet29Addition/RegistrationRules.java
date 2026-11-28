@@ -8,7 +8,7 @@ import static carpet.api.settings.RuleCategory.*;
 public class RegistrationRules
 {
     //新建规则分类，记得去语言文件添加翻译键
-    //翻译键格式："carpet.category.分类名"，即下面“=”后面的字符串，没有不会报错但是没法翻译
+    //翻译键格式："carpet.category.分类名"，分类名即下面“=”后面的字符串，没有不会报错但是没法翻译
     public static final String STORAGE_TECH = "Storage Tech";// 储电分类
     public static final String CALCULATOR = "Calculator";// 计算器分类
 

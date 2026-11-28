@@ -15,6 +15,7 @@
   "carpet.rule.itemAlarmForContainer.name": "容器进脏报警器",
   "carpet.rule.itemAlarmForContainer.desc": "容器中进了不该进的物品或者物品的数量达到某个条件后报警",
   "carpet.rule.itemAlarmForContainer.extra.0": "/item_alarm_for_container\n用法：\n/item_alarm_for_container blacklist <pos> <item> -> 位于<pos>容器进入指定的物品即报警\n/item_alarm_for_container whitelist <pos> <item> -> 位于<pos>容器进入非指定的物品即报警\n/item_alarm_for_container capacity <pos> <item> is <capacity> -> 位于<pos>容器物品数量达到<capacity>时报警\n/item_alarm_for_container capacity <pos> <item> not <capacity>-> 位于<pos>容器物品数量不为<capacity>时报警\n/item_alarm_for_container capacity <pos> <item> greater <capacity> -> 位于<pos>容器物品数量大于<capacity>时报警\n/item_alarm_for_container capacity <pos> <item> less <capacity> -> 位于<pos>容器物品数量小于<capacity>时报警\n/item_alarm_for_container cycle -> 获取当前检测周期，默认值:1gt\n/item_alarm_for_container cycle <tick> -> 改变当前检测周期为<tick>",
+  "carpet.rule.itemAlarmForContainer.extra.1": "代码不完整，慎用",
   //打包机数量计算器
   "carpet.rule.boxLoaderAmountCalculator.name": "打包机数量计算器",
   "carpet.rule.boxLoaderAmountCalculator.desc": "根据输入的效率计算（满速）打包机的数量",
@@ -35,11 +36,14 @@
   //NC更新检测器
   "carpet.rule.NCUpdateDetector.name": "NC更新检测器",
   "carpet.rule.NCUpdateDetector.desc": "检测羊毛方块收到的NC更新",
+  "carpet.rule.NCUpdateDetector.extra.0": "目前功能尚未完善，可能导致内存泄漏",
   //NC更新检测器播报半径
   "carpet.rule.NCUpdateDetectorBroadcastRadius.name": "NC更新检测器播报半径",
   "carpet.rule.NCUpdateDetectorBroadcastRadius.desc": "NC更新检测器的播报半径，默认64,该范围内的玩家都会收到更新信息",
-  "carpet.rule.NCUpdateDetectorBroadcastRadius.extra.0": "目前功能尚未完善，可能导致内存泄漏",
   "carpet.rule.NCUpdateDetectorBroadcastRadius.validator": "NC更新检测器播报半径为[1,128]！",
+  //输入间隔遍历器
+  "carpet.rule.inputIntervalTraverse.name": "输入间隔遍历器",
+  "carpet.rule.inputIntervalTraverse.desc": "遍历指定范围的输入间隔",
 //命令
   // /explainPermissionLevel
   "Carpet29Addition.command.ExplainPermissionLevel.success": "§l=============================================§r\n权限等级\n§7§l·§r§a等级0§r：普通玩家，无作弊权限，受出生点保护限制，无作弊权限，只能用/tell、/me等基础信息类命令\n§7§l·§r§b等级1§r：主持人，不受世界出生点保护的限制，其余与普通玩家无异\n§7§l·§r§e等级2§r：游戏管理员，不受世界出生点保护的限制，允许使用/tp、/give等作弊命令\n§7§l·§r§6等级3§r：服务器管理员，允许使用/kick、/ban等多人游戏管理相关命令\n§7§l·§r§c等级4§r：服主，允许使用所有命令，如/stop、/save-all\n§l=============================================§r",
