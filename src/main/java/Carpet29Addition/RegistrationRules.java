@@ -70,7 +70,7 @@ public class RegistrationRules
 
     //NC更新检测器
     @Rule(
-            categories = {"29", CREATIVE, FEATURE}
+            categories = {"29", CREATIVE, FEATURE, EXPERIMENTAL}
          )
     public static boolean NCUpdateDetector = false; // 默认关闭
 

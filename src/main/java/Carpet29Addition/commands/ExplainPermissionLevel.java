@@ -14,7 +14,7 @@ public class ExplainPermissionLevel implements CommandRegistrar //注册解释�
     {
         dispatcher.register
                 (
-                        Commands.literal("ExplainPermissionLevel")//指令：/ExplainPermissionLevel
+                        Commands.literal("explainPermissionLevel")//指令：/explainPermissionLevel
                                 .requires(ExplainPermissionLevel::canUse)
                                 .executes(context ->
                                 {
