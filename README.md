@@ -61,8 +61,6 @@
   - 指令：
     - `/box_loader_amount_calculator <物品效率>` -> 根据物品的效率算出所需的打包机的倍速和打包机数量
     - `/box_loader_amount_calculator <物品效率> <打包机倍速>` -> 根据物品的效率和打包机倍速算出所需的打包机数量
-<img width="1204" height="720" alt="image" src="https://github.com/user-attachments/assets/e6160e24-96ca-469d-a489-08e7e17e479f" />
-
 - **漏斗计数器计算打包机数量（hopperCounterCalculateBoxLoader）**
   - 分类：`29`、`储电`、`创造`、`特性`
   - 默认值：`关闭（false）`
@@ -70,6 +68,8 @@
   - 指令：
     - `/counter <打包机倍速>` -> 列出所有颜色羊毛的漏斗计数器的效率列表和每种物品所需的指定的打包机数量
     - `/counter <羊毛颜色> <打包机倍速>` -> 列出指定颜色羊毛的漏斗计数器的效率列表和每种巫婆所需的指定的打包机数量
+   <img width="1204" height="720" alt="image" src="https://github.com/user-attachments/assets/e6160e24-96ca-469d-a489-08e7e17e479f" />
+   
 - **铲子右键土径变成泥土（shovelRightClickToDirt）**
   - 分类：`29`、`生存`、`特性`
   - 默认值：`关闭（false）`
