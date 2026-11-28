@@ -52,33 +52,39 @@ public class RegistrationRules
 
     //铲子右键土径变成泥土
     @Rule(
-            categories = {"29", SURVIVAL,FEATURE}
+            categories = {"29", SURVIVAL, FEATURE}
          )
     public static boolean shovelRightClickToDirt = false; // 默认关闭
 
     //右键切换珊瑚类死活
     @Rule(
-            categories = {"29", CREATIVE,FEATURE}
+            categories = {"29", CREATIVE, FEATURE}
          )
     public static boolean switchBetweenLiveAndDeadCorals = false; // 默认关闭
 
     //右键切换珊瑚类死活报警器
     @Rule(
-            categories = {"29", CREATIVE,FEATURE}
+            categories = {"29", CREATIVE, FEATURE}
          )
     public static boolean switchBetweenLiveAndDeadCoralsAlarm = false; // 默认关闭
 
     //NC更新检测器
     @Rule(
-            categories = {"29", CREATIVE,FEATURE}
+            categories = {"29", CREATIVE, FEATURE}
          )
     public static boolean NCUpdateDetector = false; // 默认关闭
 
     //NC更新检测器播报半径
     @Rule(
-            categories = {"29", CREATIVE,FEATURE},
+            categories = {"29", CREATIVE, FEATURE, EXPERIMENTAL},
             validators = {NCUpdateDetectorBroadcastRadiusValidator.class}
          )
     public static int NCUpdateDetectorBroadcastRadius = 64; // 默认半径64,为1表示不启用
 
+    //输入间隔遍历器
+    @Rule(
+            categories = {"29", CREATIVE, FEATURE},
+            options = {"fakePlayer", "false", "summonItem"}
+         )
+    public static String inputIntervalIterator = "false"; // 默认关闭
 }

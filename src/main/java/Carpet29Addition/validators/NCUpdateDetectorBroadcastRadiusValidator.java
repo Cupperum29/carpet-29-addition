@@ -5,7 +5,7 @@ import carpet.api.settings.Validator;
 import carpet.utils.Translations;
 import net.minecraft.commands.CommandSourceStack;
 
-public abstract class NCUpdateDetectorBroadcastRadiusValidator extends Validator<Integer>
+public class NCUpdateDetectorBroadcastRadiusValidator extends Validator<Integer>
 {
     @Override
     public Integer validate(CommandSourceStack source, CarpetRule<Integer> rule, Integer newValue, String string)
