@@ -8,10 +8,11 @@
 build
 # IDE 同步产物（syncIdeResources 会把 fabric.mod.json 复制到这里）
 bin/
+# 忽略误传的无关文档
 注册命令.md
 scarpet脚本注意事项.md
-carpet-extra规则注册 → 运行.md
-Mixin 注入点参考总结.md
+extra.md
+注入点参考总结.md
 temp.md
 # IntelliJ
 out/
