@@ -7,8 +7,9 @@
     "HopperCounterCalculateBoxLoaderMixin",
     "NCUpdateDetectorMixin",
     "ShovelRightClickToDirtMixin",
+    "SnowGolemImmuneMeltingMixin",
     "SwitchBetweenLiveAndDeadCoralsMixin",
-    "snowGolemImmuneMeltingMixin"
+    "inputIntervalIteratorServerPlayerMixin"
   ],
   "injectors": {
     "defaultRequire": 1

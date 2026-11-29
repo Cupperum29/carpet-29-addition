@@ -1,11 +1,11 @@
-//代码直接从carpet.helpers.HopperCounter里改过来
+//代码直接从carpet.SuggestionHelpers.HopperCounter里改过来
 
 package Carpet29Addition.mixins;
 
 import carpet.helpers.HopperCounter;
 import carpet.utils.Messenger;
 
-import Carpet29Addition.utils.HopperCounterBoxLoaderAccess;
+import Carpet29Addition.utils.rules.HopperCounterBoxLoaderInterface;
 
 import it.unimi.dsi.fastutil.objects.Object2LongMap;
 
@@ -30,7 +30,7 @@ import java.util.List;
 import static carpet.helpers.HopperCounter.guessColor;
 
 @Mixin(HopperCounter.class)
-public abstract class HopperCounterCalculateBoxLoaderMixin implements HopperCounterBoxLoaderAccess
+public abstract class HopperCounterCalculateBoxLoaderMixin implements HopperCounterBoxLoaderInterface
 {
     @Shadow private long startMillis;
     @Shadow private long startTick;

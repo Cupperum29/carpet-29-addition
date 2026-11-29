@@ -3,11 +3,12 @@ package Carpet29Addition.commands;
 import carpet.commands.CounterCommand;//不需要mixin也能实现
 import org.spongepowered.asm.mixin.Mixin;
 */
+import Carpet29Addition.commands.helpers.RequiresHelpers;
 import carpet.CarpetSettings;
 import carpet.helpers.HopperCounter;
 import carpet.utils.Messenger;
 import Carpet29Addition.utils.CommandRegistrar;
-import Carpet29Addition.utils.HopperCounterBoxLoaderAccess;
+import Carpet29Addition.utils.rules.HopperCounterBoxLoaderInterface;
 import Carpet29Addition.RegistrationRules;// 导入注册规则类
 
 import com.mojang.brigadier.CommandDispatcher;
@@ -48,8 +49,9 @@ public class HopperCounterCalculateBoxLoaderCommands implements CommandRegistrar
         counterCommand.then
                 (
                         argument("box_loader_rate", IntegerArgumentType.integer(1))
-                                .requires(_ -> RegistrationRules.hopperCounterCalculateBoxLoader && CarpetSettings.hopperCounters)// 需要规则和漏斗计数器启用，默认关闭
-                                .suggests((_, suggestionsBuilder) -> suggest(Arrays.stream(new String[]{"12","6"}), suggestionsBuilder))//打包机倍速建议值
+                                .requires(c-> RegistrationRules.hopperCounterCalculateBoxLoader && CarpetSettings.hopperCounters && RequiresHelpers.opCanUse(c))// // 需要规则和漏斗计数器启用（默认关闭），且玩家是创造模式且权限等级 >= 2
+                                .suggests((_, suggestionsBuilder)
+                                        -> suggest(Arrays.stream(new String[]{"12","6"}), suggestionsBuilder))//打包机倍速建议值
                                 .executes(c ->
                                         addBoxLoaderAmount(c.getSource(), null, IntegerArgumentType.getInteger(c, "box_loader_rate"))
                                          )
@@ -63,8 +65,10 @@ public class HopperCounterCalculateBoxLoaderCommands implements CommandRegistrar
                                     .then
                                     (
                                             argument("box_loader_rate", IntegerArgumentType.integer(1))
-                                                    .requires(_ -> RegistrationRules.hopperCounterCalculateBoxLoader && CarpetSettings.hopperCounters)
-                                                    .suggests((_, suggestionsBuilder) -> suggest(Arrays.stream(new String[]{"12","6"}), suggestionsBuilder))
+                                                    .requires(c
+                                                            -> RegistrationRules.hopperCounterCalculateBoxLoader && CarpetSettings.hopperCounters && RequiresHelpers.opCanUse(c))
+                                                    .suggests((_, suggestionsBuilder)
+                                                            -> suggest(Arrays.stream(new String[]{"12","6"}), suggestionsBuilder))
                                                     .executes(c ->
                                                             addBoxLoaderAmount(c.getSource(), dyeColor, IntegerArgumentType.getInteger(c, "box_loader_rate"))
                                                     )
@@ -93,7 +97,7 @@ public class HopperCounterCalculateBoxLoaderCommands implements CommandRegistrar
         List<Component> messages = new ArrayList<>();
         for (DyeColor dyeColor : DyeColor.values())
         {
-            List<Component> temp = ((HopperCounterBoxLoaderAccess) HopperCounter.getCounter(dyeColor))
+            List<Component> temp = ((HopperCounterBoxLoaderInterface) HopperCounter.getCounter(dyeColor))
                     .Carpet29Addition$formatWithBoxLoader(sourceStack.getServer(), false, box_Loader_Rate);
             if (temp.size() > 1)
             {
@@ -117,7 +121,7 @@ public class HopperCounterCalculateBoxLoaderCommands implements CommandRegistrar
 
     private static void send(CommandSourceStack sourceStack, HopperCounter counter, int box_Loader_Rate)
     {
-        for (Component message : ((HopperCounterBoxLoaderAccess) counter)
+        for (Component message : ((HopperCounterBoxLoaderInterface) counter)
                 .Carpet29Addition$formatWithBoxLoader(sourceStack.getServer(), false, box_Loader_Rate))
         {
             sourceStack.sendSuccess(() -> message, false);

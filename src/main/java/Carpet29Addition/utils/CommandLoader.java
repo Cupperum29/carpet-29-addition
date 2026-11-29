@@ -76,9 +76,18 @@ public final class CommandLoader
                 continue;
             }
 
-            if (!CommandRegistrar.class.isAssignableFrom(clazz)
-                    || clazz.isInterface()
-                    || Modifier.isAbstract(clazz.getModifiers()))
+            if (!CommandRegistrar.class.isAssignableFrom(clazz))
+            {
+                // 写了 register 方法却忘了 implements CommandRegistrar，会静默漏注册，这里给出提示
+                if (looksLikeCommandRegistrar(clazz))
+                {
+                    LOGGER.warn("[carpet-29-addition] 类 {} 有 register(CommandDispatcher) 方法但没有实现 {}，已跳过注册",
+                            className, CommandRegistrar.class.getSimpleName());
+                }
+                continue;
+            }
+
+            if (clazz.isInterface() || Modifier.isAbstract(clazz.getModifiers()))
             {
                 continue;
             }
@@ -97,6 +106,26 @@ public final class CommandLoader
         list.sort(Comparator.comparing(a -> a.getClass().getName()));
         LOGGER.info("[carpet-29-addition] 命令自动扫描完成，共发现 {} 个命令类", list.size());
         return commandInstances = List.copyOf(list);
+    }
+
+    /**
+     * 判断某个类是否"看起来想当命令类"：声明了名为 register、
+     * 参数为单个 {@link CommandDispatcher} 的公开方法。
+     * <p>
+     * 只用来给漏写 {@code implements CommandRegistrar} 的类打提示，
+     * 包里的纯工具类（没有该方法）不会被误报。
+     */
+    private static boolean looksLikeCommandRegistrar(Class<?> clazz)
+    {
+        try
+        {
+            var method = clazz.getDeclaredMethod("register", CommandDispatcher.class);
+            return Modifier.isPublic(method.getModifiers());
+        }
+        catch (NoSuchMethodException | LinkageError e)
+        {
+            return false;
+        }
     }
 
     /** 扫描所有候选根路径，收集 {@code xxx.class} 对应的全限定类名 */
@@ -156,7 +185,7 @@ public final class CommandLoader
                 continue;
             }
 
-            Path next = null;
+            Path next;
             try (Stream<Path> children = Files.list(current))
             {
                 next = children.filter(Files::isDirectory)

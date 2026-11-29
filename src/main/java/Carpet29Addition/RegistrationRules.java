@@ -8,13 +8,13 @@ import static carpet.api.settings.RuleCategory.*;
 public class RegistrationRules
 {
     //新建规则分类，记得去语言文件添加翻译键
-    //翻译键格式："carpet.category.分类名"，分类名即下面“=”后面的字符串，没有不会报错但是没法翻译
+    //翻译键格式："carpet.category.分类名"，分类名即下面等于号后面的字符串，没有不会报错但是没法翻译
     public static final String STORAGE_TECH = "Storage Tech";// 储电分类
     public static final String CALCULATOR = "Calculator";// 计算器分类
 
     //规则设置，记得为每个规则添加.name、.desc、.extra.x（可选）翻译键
     //没有name和desc会报错no language key provided！！
-    //extra. 后面的数字区别行，虽然支持换行符\n，但是这样看着清爽些
+    //extra. 后面的数字区别行，虽然支持换行符\n，但是这样看着清爽些（不过我还是用了换行符）
 
     //金锭效率计算器
     @Rule(
@@ -83,10 +83,9 @@ public class RegistrationRules
 
     //输入间隔遍历器
     @Rule(
-            categories = {"29", CREATIVE, FEATURE},
-            options = {"fakePlayer", "false", "summonItem"}
+            categories = {"29", CREATIVE, FEATURE, STORAGE_TECH}
          )
-    public static String inputIntervalIterator = "false"; // 默认关闭
+    public static boolean inputIntervalIterator = false; // 默认关闭
 
     //雪傀儡免疫融化
     @Rule(

@@ -12,9 +12,9 @@ import org.spongepowered.asm.mixin.injection.At;
 import static Carpet29Addition.RegistrationRules.snowGolemImmuneMelting;
 
 @Mixin(SnowGolem.class)
-public abstract class snowGolemImmuneMeltingMixin extends AbstractGolem
+public abstract class SnowGolemImmuneMeltingMixin extends AbstractGolem
 {
-    protected snowGolemImmuneMeltingMixin(EntityType<? extends AbstractGolem> type, Level level) {
+    protected SnowGolemImmuneMeltingMixin(EntityType<? extends AbstractGolem> type, Level level) {
         super(type, level);
     }
 

@@ -1,5 +1,7 @@
 package Carpet29Addition.commands;
 
+import Carpet29Addition.commands.helpers.RequiresHelpers;
+import Carpet29Addition.utils.CommandRegistrar;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 
@@ -18,13 +20,13 @@ import static net.minecraft.commands.Commands.literal;
 3.清空指定维度的所有坐标的两个map的所有数据 /NCUpdateDetectorClear dimension <dimension>
 4.清除当前维度指定坐标的两个map的所有数据 /NCUpdateDetectorClear dimension <pos>
 */
-public class NCUpdateDetectorCommands
+public class NCUpdateDetectorCommands implements CommandRegistrar
 {
     public void register(CommandDispatcher<CommandSourceStack> dispatcher)
     {
         LiteralArgumentBuilder<CommandSourceStack> clearCommand = literal("NCUpdateDetectorClear");// /NCUpdateDetectorClear 开头
         clearCommand.
-                requires(_ -> NCUpdateDetector).
+                requires(c -> NCUpdateDetector && RequiresHelpers.opCanUse(c)).
                 executes(c -> clearAll(c.getSource())
                 );
         clearCommand.
