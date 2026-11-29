@@ -53,7 +53,7 @@
       - 获取当前周期：`/item_alarm_for_container cycle` -> 获取当前检测周期
 - **打包机数量计算器（boxLoaderAmountCalculator）**
   - 分类：`29`、`储电`、`计算器`、`Scarpet脚本语言`
-  - 默认值：`开启（false）`
+  - 默认值：`关闭（false）`
   - 脚本名：`box_loader_amount_calculator.sc`
   - 功能：
     - 根据物品的效率（单位：个/h）算出所需的打包机的倍速（尽量取大）和打包机数量
