@@ -53,7 +53,7 @@
       - 获取当前周期：`/item_alarm_for_container cycle` -> 获取当前检测周期
 - **打包机数量计算器（boxLoaderAmountCalculator）**
   - 分类：`29`、`储电`、`计算器`、`Scarpet脚本语言`
-  - 默认值：`开启（false）`
+  - 默认值：`关闭（false）`
   - 脚本名：`box_loader_amount_calculator.sc`
   - 功能：
     - 根据物品的效率（单位：个/h）算出所需的打包机的倍速（尽量取大）和打包机数量
@@ -61,8 +61,6 @@
   - 指令：
     - `/box_loader_amount_calculator <物品效率>` -> 根据物品的效率算出所需的打包机的倍速和打包机数量
     - `/box_loader_amount_calculator <物品效率> <打包机倍速>` -> 根据物品的效率和打包机倍速算出所需的打包机数量
-<img width="1204" height="720" alt="image" src="https://github.com/user-attachments/assets/e6160e24-96ca-469d-a489-08e7e17e479f" />
-
 - **漏斗计数器计算打包机数量（hopperCounterCalculateBoxLoader）**
   - 分类：`29`、`储电`、`创造`、`特性`
   - 默认值：`关闭（false）`
@@ -70,6 +68,8 @@
   - 指令：
     - `/counter <打包机倍速>` -> 列出所有颜色羊毛的漏斗计数器的效率列表和每种物品所需的指定的打包机数量
     - `/counter <羊毛颜色> <打包机倍速>` -> 列出指定颜色羊毛的漏斗计数器的效率列表和每种巫婆所需的指定的打包机数量
+   <img width="1204" height="720" alt="image" src="https://github.com/user-attachments/assets/e6160e24-96ca-469d-a489-08e7e17e479f" />
+   
 - **铲子右键土径变成泥土（shovelRightClickToDirt）**
   - 分类：`29`、`生存`、`特性`
   - 默认值：`关闭（false）`
@@ -94,8 +94,10 @@
 - **NC更新检测器播报半径（NCUpdateDetectorBroadcastRadius）**
   - 分类：`29`、`创造`、`特性`、`实验性`
   - 默认值：`64`
-  - 功能：控制NC更新检测器播报的范围\
+  - 功能：控制NC更新检测器播报的范围
 - **坚韧的雪傀儡（snowGolemImmuneMelting）**
   - 分类：`29`、`特性`
   - 默认值：`关闭（false）`
   - 功能：雪傀儡在恶地、沙漠、热带草原以及它们的变种等生物群系、下界、水中和雨中不会受伤
+### 闪烁标语
+添加了150+条梗闪烁标语，涵盖动漫梗、古诗词经典、游戏梗、影视名场面、网络热梗等诸多领域
