@@ -20,7 +20,7 @@ public class SplashManagerMixin
     @Unique
     private static final List<Component> CUSTOM_SPLASHES = List.of
     (
-            Component.literal("子曰：“唯女子与小人为难养也，近之则不逊，远之则怨。”").withStyle(ChatFormatting.YELLOW),
+            Component.literal("子曰：“唯女子与小人为难养也，近之则不逊，远之则怨。").withStyle(ChatFormatting.YELLOW),
             Component.literal("犹豫就会败北！").withStyle(ChatFormatting.YELLOW ),
             Component.literal("子日：“有教无类。”").withStyle(ChatFormatting.YELLOW ),
             Component.literal("好收集。。。").withStyle(ChatFormatting.YELLOW),
@@ -58,7 +58,7 @@ public class SplashManagerMixin
             Component.literal("老实赚钱，很枯燥吧").withStyle(ChatFormatting.YELLOW),
             Component.literal("计划通！").withStyle(ChatFormatting.YELLOW),
             Component.literal("吔屎啦，梁非凡!").withStyle(ChatFormatting.YELLOW),
-            Component.literal("level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 1.0F, 1.0F);").withStyle(ChatFormatting.YELLOW),
+            Component.literal("world.execute(me)").withStyle(ChatFormatting.YELLOW),
             Component.literal("声音这么小还想开军舰！").withStyle(ChatFormatting.YELLOW),
             Component.literal("That's why I 悲愤！").withStyle(ChatFormatting.YELLOW),
             Component.literal("搞比利").withStyle(ChatFormatting.YELLOW),

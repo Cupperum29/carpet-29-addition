@@ -12,7 +12,7 @@ import static net.minecraft.commands.Commands.argument;
 import static net.minecraft.commands.Commands.literal;
 
 /*
-注册指令
+注册指令（未完成）
 1.清除所有维度所有坐标的两个map的所有数据 /NCUpdateDetectorClear
 2.清除当前维度所有坐标的两个map的所有数据 /NCUpdateDetectorClear dimension
 3.清空指定维度的所有坐标的两个map的所有数据 /NCUpdateDetectorClear dimension <dimension>
