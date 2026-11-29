@@ -94,7 +94,7 @@
 - **NC更新检测器播报半径（NCUpdateDetectorBroadcastRadius）**
   - 分类：`29`、`创造`、`特性`、`实验性`
   - 默认值：`64`
-  - 功能：控制NC更新检测器播报的范围\
+  - 功能：控制NC更新检测器播报的范围
 - **坚韧的雪傀儡（snowGolemImmuneMelting）**
   - 分类：`29`、`特性`
   - 默认值：`关闭（false）`
