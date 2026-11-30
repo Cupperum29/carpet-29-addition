@@ -1,3 +1,4 @@
+<!--suppress MarkdownUnresolvedLinkLabel -->
 # Carpet 29 Addition 
 ## 简介
 29的一些妙妙工具，尤其为储电添加了一些实用的工具
@@ -27,8 +28,8 @@
     - `/gold_amount_calculator_for_piglin piglin <猪灵数量>` -> 根据猪灵的数量计算所需的投掷器/合成器数量
 - **猪灵交易效率计算器（piglinTradeEfficiencyCalculator）**
   - 分类：`29`、`储电`、`计算器`、`Scarpet脚本语言`
-  - 默认值：开启（true）
-  - 脚本名：piglin_trade_efficiency_calculator.sc
+  - 默认值：`开启（true）`
+  - 脚本名：`piglin_trade_efficiency_calculator.sc`
   - 功能：自动检测游戏版本并区分1.21.6+和1.21.6-，根据猪灵数量计算每种产物的效率，单独或成表输出
   - 指令：
     - /piglin_trade_efficiency_calculator <猪灵数量> -> 成表输出各个物品的交易效率
@@ -99,5 +100,9 @@
   - 分类：`29`、`特性`
   - 默认值：`关闭（false）`
   - 功能：雪傀儡在恶地、沙漠、热带草原以及它们的变种等生物群系、下界、水中和雨中不会受伤
+- **输入间隔遍历器（inputIntervalIterator）**
+  - 分类：`29`、`特性`
+  - 默认值：`关闭（false）`
+  - 功能：遍历[n,m]gt所有的间隔p次，可随时查询遍历进度和终止遍历
 ### 闪烁标语
 添加了150+条梗闪烁标语，涵盖动漫梗、古诗词经典、游戏梗、影视名场面、网络热梗等诸多领域
