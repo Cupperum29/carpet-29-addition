@@ -101,8 +101,13 @@
   - 默认值：`关闭（false）`
   - 功能：雪傀儡在恶地、沙漠、热带草原以及它们的变种等生物群系、下界、水中和雨中不会受伤
 - **输入间隔遍历器（inputIntervalIterator）**
-  - 分类：`29`、`特性`
+  - 分类：`29`、`特性`、`储电`
   - 默认值：`关闭（false）`
   - 功能：遍历[n,m]gt所有的间隔p次，可随时查询遍历进度和终止遍历
+  - 指令：
+    - `/inputIntervalIterator fakePlayerUse <fakePlayer> <beginInterval> <endInterval> <useTimes>` -> 假人右键间隔遍历[beginInterval,endInterval]，共useTimes次
+    - `/inputIntervalIterator fakePlayerUse stop ?<fakePlayer>` -> 停止所有假人右键间隔遍历，有假人名则只停止该假人的遍历进度
+    - `/inputIntervalIterator fakePlayerUse status ?<fakePlayer>` -> 查询所有假人右键间隔遍历进度，有假人名则只查询该假人的遍历进度\
+  *命令方块仅可使用stop和status指令，创建遍历需要op玩家权限*
 ### 闪烁标语
 添加了150+条梗闪烁标语，涵盖动漫梗、古诗词经典、游戏梗、影视名场面、网络热梗等诸多领域
