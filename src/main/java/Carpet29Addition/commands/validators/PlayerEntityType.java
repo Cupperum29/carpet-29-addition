@@ -1,17 +1,17 @@
-package Carpet29Addition.commands.helpers;
+package Carpet29Addition.commands.validators;
 
 import carpet.patches.EntityPlayerMPFake;
 import carpet.utils.Messenger;
 import net.minecraft.commands.CommandSourceStack;
 
-public class PlayerEntityTypeHelpers
+public class PlayerEntityType
 {
     //玩家实体是否存在
     public static boolean isPlayerEntityExist(CommandSourceStack source, String playerEntityName)
     {
         if(source.getServer().getPlayerList().getPlayer(playerEntityName) == null)
         {
-            Messenger.m(source, "rb " + playerEntityName, "r 不存在，请重新输入！");
+            Messenger.m(source, "rb 假人 " + playerEntityName, "r 不存在，请重新输入！");
             return false;
         }
         return true;
@@ -21,7 +21,7 @@ public class PlayerEntityTypeHelpers
     {
         if(!(source.getServer().getPlayerList().getPlayer(playerEntityName) instanceof EntityPlayerMPFake))
         {
-            Messenger.m(source, "rb " + playerEntityName, "r 不是假人，请重新输入！");
+            Messenger.m(source, "rb 假人 " + playerEntityName, "r 不是假人，请重新输入！");
             return false;
         }
         return true;
@@ -31,15 +31,15 @@ public class PlayerEntityTypeHelpers
     {
         if(!(source.getServer().getPlayerList().getPlayer(playerEntityName) instanceof EntityPlayerMPFake fake) || !fake.isAShadow)
         {
-            return true;//不是 shadow 假人，放行
+            return true;//不是 shadow 假人
         }
         return switch (shadow) {
             case 1 -> {
-                Messenger.m(source, "rb " + playerEntityName, "r 是玩家shadow出来的假人，请重新输入！");
+                Messenger.m(source, "rb 假人 " + playerEntityName, "r 是玩家shadow出来的假人，请重新输入！");
                 yield false;
             }
             case 0 -> {
-                Messenger.m(source, "y " + playerEntityName + "是玩家shadow出来的假人，请注意！");
+                Messenger.m(source, "y 假人 " + playerEntityName + " 是玩家shadow出来的假人，请注意！");
                 yield true;
             }
             case -1 -> true;
@@ -59,7 +59,7 @@ public class PlayerEntityTypeHelpers
 
 // String类型的fakePlayerName转成ServerPlayer类，反过来是String name = player.getName().getString();
 // 这样才能跟EntityPlayerMPFake比较判断是否为非shadow假人
-//public class PlayerEntityTypeHelpers
+//public class PlayerEntityType
 //{
 //    private ServerPlayer playerEntity;
 //    //玩家实体是否存在

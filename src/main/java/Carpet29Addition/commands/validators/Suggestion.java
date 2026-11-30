@@ -1,4 +1,4 @@
-package Carpet29Addition.commands.helpers;
+package Carpet29Addition.commands.validators;
 
 import carpet.patches.EntityPlayerMPFake;
 import net.minecraft.server.MinecraftServer;
@@ -9,7 +9,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 
-public class SuggestionHelpers
+public class Suggestion
 {
     //参数的建议项为假人并且不是玩家shadow出来的假人（非限制）
     //想要限制还得再execute里判断 player instanceof EntityPlayerMPFake fake && !fake.isAShadow

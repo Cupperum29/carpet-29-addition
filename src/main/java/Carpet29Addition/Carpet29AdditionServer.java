@@ -16,6 +16,7 @@ import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.loader.api.ModContainer;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 
 
@@ -78,6 +79,22 @@ public class Carpet29AdditionServer implements CarpetExtension, ModInitializer
     public void onGameStarted()//游戏启动时调用
     {
         CarpetServer.settingsManager.parseSettingsClass(RegistrationRules.class);//解析registeringRules.class中的所有规则，要添加规则就到这个类中添加
+
+        /*
+        指令的 .requires() 只在"下发指令树"那一刻求值：玩家登录时服务端按 requires 过滤后把指令树打包发给客户端，
+        客户端据此判断某条指令是否存在（补全、红色"未知指令"、可点击指令的校验都靠它）。
+        运行时改规则只改静态字段，不会重新下发指令树，于是刚打开的规则对应的指令在客户端里仍然不存在，
+        必须重进世界（= 重新登录）才恢复。这里在规则变更后立刻给在线玩家重新下发一次指令树，
+        让 /inputIntervalIterator、/hopperCounterCalculateBoxLoader、/NCUpdateDetectorClear 这类由规则控制的指令即时生效。
+        */
+        CarpetServer.settingsManager.registerRuleObserver((source, changedRule, userInput) ->
+        {
+            if(!changedRule.categories().contains("29")) return;//只关心本模组自己分类下的规则
+            MinecraftServer server = CarpetServer.minecraft_server;
+            if(server == null) return;//服务器还没起来
+            for(ServerPlayer player : server.getPlayerList().getPlayers())
+                server.getCommands().sendCommands(player);//重新按 requires 计算并下发指令树
+        });
 
         /*
         CarpetServer.settingsManager.registerRuleObserver

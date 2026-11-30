@@ -1,6 +1,6 @@
 package Carpet29Addition.commands;
 
-import Carpet29Addition.commands.helpers.RequiresHelpers;
+import Carpet29Addition.commands.validators.Requires;
 import Carpet29Addition.utils.CommandRegistrar;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
@@ -26,7 +26,7 @@ public class NCUpdateDetectorCommands implements CommandRegistrar
     {
         LiteralArgumentBuilder<CommandSourceStack> clearCommand = literal("NCUpdateDetectorClear");// /NCUpdateDetectorClear 开头
         clearCommand.
-                requires(c -> NCUpdateDetector && RequiresHelpers.opCanUse(c)).
+                requires(c -> NCUpdateDetector && Requires.opCanUse(c)).
                 executes(c -> clearAll(c.getSource())
                 );
         clearCommand.

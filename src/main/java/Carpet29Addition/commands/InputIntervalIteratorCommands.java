@@ -1,9 +1,9 @@
 package Carpet29Addition.commands;
 
 import Carpet29Addition.RegistrationRules;
-import Carpet29Addition.commands.helpers.PlayerEntityTypeHelpers;
-import Carpet29Addition.commands.helpers.RequiresHelpers;
-import Carpet29Addition.commands.helpers.SuggestionHelpers;
+import Carpet29Addition.commands.validators.PlayerEntityType;
+import Carpet29Addition.commands.validators.Requires;
+import Carpet29Addition.commands.validators.Suggestion;
 import Carpet29Addition.utils.CommandRegistrar;
 import Carpet29Addition.utils.rules.InputIntervalIteratorInterface;
 
@@ -16,7 +16,15 @@ import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.level.ServerPlayer;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.TreeMap;
 
 import static net.minecraft.commands.Commands.argument;
 import static net.minecraft.commands.Commands.literal;
@@ -42,16 +50,17 @@ public class InputIntervalIteratorCommands implements CommandRegistrar
                 .requires(
                         c
                                 -> RegistrationRules.inputIntervalIterator//需要规则开启
-                                && RequiresHelpers.opCanUse(c)//玩家是创造模式且权限等级 >= 2
+                                && Requires.canUse(c)//玩家需创造模式；命令方块/控制台等非玩家来源只校验权限等级 >= 2
                          );
-        //  /inputIntervalIterator fakePlayerUse <fakePlayer> <beginInterval> <endInterval> <useTimes>
+        //  /inputIntervalIterator fakePlayerUse 系列指令
         inputIntervalIteratorCommand.then
                 (
                 literal("fakePlayerUse") //假人右键遍历模式（指令只负责传行为数据不负责遍历右键，因为这里没有tick方法）
+//                        .requires(Requires::opCanUse)//启动遍历只允许玩家：命令方块/控制台的 source 执行完即失效，跨刻的完成播报会丢
                         .then(
                                 argument("fakePlayer", StringArgumentType.word())
                                 .suggests((c, b)
-                                        -> suggest(SuggestionHelpers.getFakePlayerSuggestions(c.getSource().getServer()), b)//限定为非shadow假人，不要玩家
+                                        -> suggest(Suggestion.getFakePlayerSuggestions(c.getSource().getServer()), b)//限定为非shadow假人，不要玩家
                                          )
                                 .then(argument("beginInterval", IntegerArgumentType.integer(4))//开始间隔最小值为4gt，侦测器最小周期是4gt，小于这个周期也没用
                                         .then(argument("endInterval", IntegerArgumentType.integer(4))//结束间隔最小值为4gt，需大于等于开始间隔
@@ -72,18 +81,21 @@ public class InputIntervalIteratorCommands implements CommandRegistrar
 
                             )
                              .then(literal("status")
+                                     .executes(c -> listAll(c.getSource()))
                                      .then(argument("fakePlayer", StringArgumentType.word())
                                              .suggests((c, b)
-                                                     -> suggest(SuggestionHelpers.getFakePlayerSuggestions(c.getSource().getServer()), b)
-                                              )
-                                             .executes(c -> broadcastProgress(c.getSource(), c.getArgument("fakePlayer", String.class))
-                                              )
+                                                     -> suggest(Suggestion.getFakePlayerSuggestions(c.getSource().getServer()), b)
+                                                      )
+                                             .executes(c
+                                                     -> broadcastProgress(c.getSource(), c.getArgument("fakePlayer", String.class))
+                                                      )
                                      )
                                   )
-                             .then(literal("stop")
+                             .then(literal("stop")//无参数时停止所有假人的遍历
+                                     .executes(c -> stopAll(c.getSource()))
                                      .then(argument("fakePlayer", StringArgumentType.word())
                                              .suggests((c, b)
-                                                     -> suggest(SuggestionHelpers.getFakePlayerSuggestions(c.getSource().getServer()), b)
+                                                     -> suggest(Suggestion.getFakePlayerSuggestions(c.getSource().getServer()), b)
                                                       )
                                              .executes(c
                                                      -> stopIterator(c.getSource(), c.getArgument("fakePlayer", String.class))
@@ -93,17 +105,77 @@ public class InputIntervalIteratorCommands implements CommandRegistrar
                 );
         dispatcher.register(inputIntervalIteratorCommand);
     }
-
-    //遍历状态挂在假人身上，所以要查的是假人，不是执行指令的玩家
-    private int broadcastProgress(CommandSourceStack source, String fakePlayerName)
+    //key为fake人名，value为遍历数据，表示目前正在进行的遍历，用于status指令无指定玩家时输出所有目前正在进行的任务
+    Map<String, double[]> traversedDataMap = new TreeMap<>();//数组为{beginInterval, endInterval, useTimes, progress}，progress∈[0,1]
+    private int listAll(CommandSourceStack source)
     {
-        ServerPlayer player = source.getServer().getPlayerList().getPlayer(fakePlayerName);
-        if(!(player instanceof EntityPlayerMPFake))
+        List<ServerPlayer> iterating = new ArrayList<>();
+        for(ServerPlayer player : source.getServer().getPlayerList().getPlayers())//遍历所有在线玩家
         {
-            Messenger.m(source, "rb " + fakePlayerName , "r 不是假人，请重新输入！");
+            if(!(player instanceof EntityPlayerMPFake)) continue;//真玩家不碰
+            if(!((InputIntervalIteratorInterface) player).carpet_29_addition$isIterating()) continue;//只列正在跑的
+            iterating.add(player);
+        }
+        List<Component> lines = new ArrayList<>();
+        if(iterating.isEmpty())
+        {
+            lines.add(Messenger.c("r 当前没有假人正在遍历！"));
+            sendLines(source, lines);
             return 0;
         }
-        ((InputIntervalIteratorInterface) player).broadcast_29_addition$progress(source, false);//status 只回执给执行指令的玩家
+        lines.add(Messenger.c("l 当前正在进行的遍历任务："));
+        for(ServerPlayer player : iterating)
+        {
+            String name = player.getName().getString();
+            //进度必须实时向假人查询，map 里的旧值只在执行过 status 时才会更新
+            double progress = ((InputIntervalIteratorInterface) player).carpet_29_addition$getProgress();
+            double[] data = traversedDataMap.get(name);
+            String range = data == null ? "" : "[" + (int)data[0] + ", " + (int)data[1] + "]gt，遍历" + (int)data[2] + "次，";
+            lines.add(Messenger.c("w 假人 " + name, "g ：", "w " + range,
+                    "w " + String.format(Locale.ROOT, "%.2f%%", progress * 100)));//小数转百分数
+        }
+        sendLines(source, lines);
+        return 1;
+    }
+
+    private int stopAll(CommandSourceStack source)
+    {
+        List<String> stopped = new ArrayList<>();
+
+        for (ServerPlayer player : source.getServer().getPlayerList().getPlayers())  // 遍历所有在线玩家
+        {
+            if(!(player instanceof EntityPlayerMPFake)) continue;                     // 真玩家不碰
+            InputIntervalIteratorInterface it = (InputIntervalIteratorInterface) player;
+            if(!it.carpet_29_addition$isIterating()) continue;                         // 只处理真在跑的
+
+            it.carpet_29_addition$stopIterator(source, false);                        // 静默停止
+            stopped.add("假人 " + player.getName().getString());                       // 记录名字用于汇总，统一带"假人"前缀
+            traversedDataMap.remove(player.getName().getString());                    // 顺手清理旁路记录
+        }
+        List<Component> lines = new ArrayList<>();
+        if(stopped.isEmpty())
+        {
+            lines.add(Messenger.c("r 当前没有假人正在遍历"));
+            sendLines(source, lines);
+            return 0;
+        }
+        lines.add(Messenger.c("l 已停止 " + stopped.size() + " 个假人的遍历：", "w " + String.join("、", stopped)));
+        sendLines(source, lines);
+        return 1;
+    }
+
+    private int broadcastProgress(CommandSourceStack source, String fakePlayerName)
+    {
+        ServerPlayer player = source.getServer().getPlayerList().getPlayer(fakePlayerName);//遍历状态挂在假人身上，所以要查的是假人，不是执行指令的玩家
+        if(!PlayerEntityType.isPlayerEntityExist(source, fakePlayerName))return 0;
+        if(!(player instanceof EntityPlayerMPFake))
+        {
+            sendLines(source, List.of(Messenger.c("rb 假人 " + fakePlayerName , "r 不是假人，请重新输入！")));
+            return 0;
+        }
+        double progress = ((InputIntervalIteratorInterface) player).broadcast_29_addition$progress(source, false);//status 只回执给执行指令的玩家
+        double[] data = traversedDataMap.get(fakePlayerName);
+        if(data != null) data[3] = progress;//没启动过遍历的假人没有记录，避免空指针
         return 1;
     }
     //停止指定假人的遍历
@@ -111,18 +183,38 @@ public class InputIntervalIteratorCommands implements CommandRegistrar
     {
         ServerPlayer player = source.getServer().getPlayerList().getPlayer(fakePlayerName);
         //判断目标是否存在
-        if(!PlayerEntityTypeHelpers.isPlayerEntityExist(source, fakePlayerName))return 0;
+        if(!PlayerEntityType.isPlayerEntityExist(source, fakePlayerName))return 0;
         if(!(player instanceof EntityPlayerMPFake))
         {
-            Messenger.m(source, "rb " + fakePlayerName , "r 不是假人，请重新输入！");
+            sendLines(source, List.of(Messenger.c("rb 假人 " + fakePlayerName , "r 不是假人，请重新输入！")));
             return 0;
         }
-        if(!PlayerEntityTypeHelpers.isFakePlayerExceptShadow(source, fakePlayerName))return 0;
-        ((InputIntervalIteratorInterface) player).carpet_29_addition$stopIterator(source);
+        if(!PlayerEntityType.isFakePlayerExceptShadow(source, fakePlayerName))return 0;
+        ((InputIntervalIteratorInterface) player).carpet_29_addition$stopIterator(source, true);//单假人停止需要播报，命令方块才能看到输出
+        traversedDataMap.remove(fakePlayerName);
         return 1;
     }
-
-    //执行指令的方法
+    //消息统一出口：
+    //玩家来源逐行发送，聊天栏里仍是多行；
+    //命令方块/控制台来源合并成一条消息——它们每次 sendSystemMessage 都会覆盖"上一次输出"，
+    //逐行发只会留下最后一行
+    private static void sendLines(CommandSourceStack source, List<Component> lines)
+    {
+        if(lines.isEmpty()) return;
+        if(source.getPlayer() != null)
+        {
+            for(Component line : lines) source.sendSystemMessage(line);
+            return;
+        }
+        MutableComponent merged = Component.empty();
+        for(int i = 0; i < lines.size(); i++)
+        {
+            if(i > 0) merged.append(Component.literal(" | "));
+            merged.append(lines.get(i));
+        }
+        source.sendSystemMessage(merged);
+    }
+    //假人右键模式
     public int iterateFakePlayerUse(CommandSourceStack source, String fakePlayerName, int beginInterval, int endInterval, int useTimes)
     {
         ServerPlayer fakePlayerEntity = source.getServer().getPlayerList().getPlayer(fakePlayerName);
@@ -133,15 +225,15 @@ public class InputIntervalIteratorCommands implements CommandRegistrar
             return 0;
         }
         //判断目标是否存在
-        if(!PlayerEntityTypeHelpers.isPlayerEntityExist(source, fakePlayerName))return 0;
+        if(!PlayerEntityType.isPlayerEntityExist(source, fakePlayerName))return 0;
         //判断目标是否为非假人
         if(!(fakePlayerEntity instanceof EntityPlayerMPFake fake))
         {
-            Messenger.m(source, "rb " + fakePlayerName , "r 不是假人，请重新输入！");
+            Messenger.m(source, "rb 假人 " + fakePlayerName , "r 不是假人，请重新输入！");
             return 0;
         }
         //判断目标是否为非shadow假人
-        if(!PlayerEntityTypeHelpers.isFakePlayerExceptShadow(source, fakePlayerName))return 0;
+        if(!PlayerEntityType.isFakePlayerExceptShadow(source, fakePlayerName))return 0;
         int totalTime = 0;//遍历所需的总时长，用于后面输出遍历进度
         //每个间隔i占 i * useTimes 刻（p次点击 + 最后一次点击之后那一整个间隔窗口），
         //所以总时长就是 Σ(i * useTimes)，不做任何末尾修正
@@ -154,6 +246,8 @@ public class InputIntervalIteratorCommands implements CommandRegistrar
         //计时由 mixin 用玩家自己的 tick 次数来做，这里不再传服务器 tick
         ((InputIntervalIteratorInterface) fake).carpet_29_addition$startIntervalLoop(beginInterval, endInterval, useTimes, totalTime, source, fakePlayerName);
         Messenger.m(source, "c 遍历已开始！请等待……共 " + totalClicks + " 次右键，预计等待 " + totalTime + "gt");
+        //往treemap添加当前任务的数据
+        traversedDataMap.put(fakePlayerName, new double[]{beginInterval, endInterval, useTimes, 0});
         return 1;//表示成功，返回0表示失败
     }
 }
