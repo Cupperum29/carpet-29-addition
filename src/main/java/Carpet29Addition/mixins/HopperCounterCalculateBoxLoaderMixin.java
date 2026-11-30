@@ -1,4 +1,4 @@
-//代码直接从carpet.SuggestionHelpers.HopperCounter里改过来
+//代码直接从carpet.Suggestion.HopperCounter里改过来
 
 package Carpet29Addition.mixins;
 

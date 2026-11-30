@@ -7,7 +7,9 @@
   "authors": ["Cupperum29"],
   "contact":
   {
-    "homepage": "https://space.bilibili.com/86969415"
+    "homepage": "https://space.bilibili.com/86969415",
+    "sources": "https://github.com/Cupperum29/carpet-29-addition",
+    "issues": "https://github.com/Cupperum29/carpet-29-addition/issues"
   },
   "license": "MIT",
   "icon": "assets/carpet-29-addition/icon.png",

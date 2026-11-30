@@ -7,6 +7,8 @@ import carpet.utils.Messenger;
 import Carpet29Addition.utils.rules.InputIntervalIteratorInterface;
 
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.level.ServerPlayer;
 
 import org.spongepowered.asm.mixin.Mixin;
@@ -15,6 +17,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 
 
@@ -66,59 +70,72 @@ public abstract class inputIntervalIteratorServerPlayerMixin implements InputInt
         this.starterName = starter.getTextName();//启动当刻快照名字，之后 source 置空也不影响播报
     }
     //终止遍历
-    public void carpet_29_addition$stopIterator(CommandSourceStack viewer)
+    public void carpet_29_addition$stopIterator(CommandSourceStack viewer, boolean notify)
     {
-        if(leftTimesPerInterval <= 0 && finishAtElapsed < 0)//为0表示遍历已完成\已停止\未开启
+        if(!carpet_29_addition$isIterating())//为0表示遍历已完成\已停止\未开启
         {
-            send(viewer, true, "r " + namePrefix() + "目前无进行中的遍历！");
+            if(notify)send(viewer, false, "r " + namePrefix() + "目前无进行中的遍历！");
             return;
         }
         this.leftTimesPerInterval = 0;//停止遍历
         this.finishAtElapsed = -1;//若正处于末尾间隔窗口，一并取消
-        broadcast_29_addition$progress(viewer, true);
+        if(notify)broadcast_29_addition$progress(viewer, false);//只回执执行者，避免 OP 刷屏
         this.source = null;//清启动者
     }
     /*计算并播报当前遍历进度
-    播报内容：
-    第一行：当前遍历进度：xx.x% （ xx gt/xx gt）
-    第二行：经过的现实时长：xx.xx min
-    第三行：剩余的现实时长：xx.xx min
-    第四行：当前遍历的间隔：xx gt
-    */
+播报内容：
+第一行：当前遍历进度：xx.x% （ xx gt/xx gt）
+第二行：经过的现实时长：xx.xx min
+第三行：剩余的现实时长：xx.xx min
+第四行：当前遍历的间隔：xx gt
+*/
     //名字必须和接口里声明的一致，且不能加 @Unique：
     //@Unique 会把方法当成"仅本类内部使用"的辅助方法，一旦被改名就不再满足接口签名，
     //接口方法就会以 abstract 形式留在 ServerPlayer 上，调用时抛 AbstractMethodError
-    public void broadcast_29_addition$progress(CommandSourceStack viewer, boolean broadcast)
+    public double broadcast_29_addition$progress(CommandSourceStack viewer, boolean broadcast)
     {
+        //先把所有行攒起来，最后统一发送：命令方块每调用一次 sendSystemMessage 就会覆盖
+        //"上一次输出"，逐行发送只会留下最后一行，所以非玩家来源必须合并成一条消息
+        List<Object[]> lines = new ArrayList<>();
         if(totalTime <= 0)//从未开始过遍历，totalTime 还是初始值
         {
-            send(viewer, broadcast, "r " + namePrefix() + "当前无进行中的遍历！");
-            return;
+            lines.add(new Object[]{"r " + namePrefix() + "当前无进行中的遍历！"});
+            sendLines(viewer, broadcast, lines);
+            return 0;
         }
         int elapsed = elapsedTicks;
         if(elapsed >= totalTime)//已完整走完最后一个间隔窗口
         {
-            send(viewer, broadcast, "l " + namePrefix() + "当前遍历已完成！",
-                    "gi  (实际 " + elapsed + "gt / 预计 " + totalTime + "gt)");//把两个数都打出来，方便核对
-            return;
+            lines.add(new Object[]{"l " + namePrefix() + "当前遍历已完成！",
+                    "gi  (实际 " + elapsed + "gt / 预计 " + totalTime + "gt)"});//把两个数都打出来，方便核对
+            sendLines(viewer, broadcast, lines);
+            return 1;
         }
         //两个"进行中"的标记都归位，说明是被 stop 掉的，而不是还在跑
         boolean running = leftTimesPerInterval > 0 || finishAtElapsed >= 0;
         if(!running)
         {
-            send(viewer, broadcast, "r " + namePrefix() + "遍历已停止！",
-                    "gi  (实际 " + elapsed + "gt / 预计 " + totalTime + "gt)");
-            send(viewer, broadcast, "y 如下为停止时的进度：");
+            lines.add(new Object[]{"r " + namePrefix() + "遍历已停止！",
+                    "gi  (实际 " + elapsed + "gt / 预计 " + totalTime + "gt)"});
+            lines.add(new Object[]{"y 如下为停止时的进度："});
         }
-        send(viewer, broadcast, "w 启动者", "g : ", "w " + this.starterName);
-        send(viewer, broadcast, "w 遍历对象", "g : ", "w " + "假人" + this.fakePlayerName);
+        lines.add(new Object[]{"w 启动者", "g : ", "w " + this.starterName});
+        lines.add(new Object[]{"w 遍历对象", "g : ", "w 假人 " + this.fakePlayerName});
         String percent = String.format(Locale.ROOT, "%.2f%%", elapsed / (float)totalTime * 100);//小数转百分数
-        send(viewer, broadcast, "w 当前遍历进度", "g : ", "w " + percent, "gi  (" + elapsed + "gt / " + totalTime + "gt)");
+        lines.add(new Object[]{"w 当前遍历进度", "g : ", "w " + percent, "gi  (" + elapsed + "gt / " + totalTime + "gt)"});
         String min = String.format(Locale.ROOT, "%.2f", elapsed / 20.0 / 60.0);
-        send(viewer, broadcast, "w 经过的现实时长", "g : ", "w " + min + " min");
+        lines.add(new Object[]{"w 经过的现实时长", "g : ", "w " + min + " min"});
         String leftMin = String.format(Locale.ROOT, "%.2f", (totalTime - elapsed) / 20.0 / 60.0);
-        send(viewer, broadcast, "w 剩余的现实时长", "g : ", "w " + leftMin + " min");
-        send(viewer, broadcast, "w 当前遍历的间隔", "g : ", "w " + currentInterval + " gt");
+        lines.add(new Object[]{"w 剩余的现实时长", "g : ", "w " + leftMin + " min"});
+        lines.add(new Object[]{"w 当前遍历的间隔", "g : ", "w " + currentInterval + " gt"});
+        sendLines(viewer, broadcast, lines);
+        return elapsed / (float)totalTime;//返回进度
+    }
+    //只查询进度、不播报，供 status 列表汇总使用；名字必须和接口一致，不能加 @Unique
+    public double carpet_29_addition$getProgress()
+    {
+        if(totalTime <= 0) return 0;//从未开始过遍历
+        return Math.min(elapsedTicks / (float)totalTime, 1.0);
     }
     //假人名字前缀，名字为空时不打 "[null]"
     @Unique
@@ -133,6 +150,27 @@ public abstract class inputIntervalIteratorServerPlayerMixin implements InputInt
         if(viewer == null) return;
         if(broadcast) Messenger.m(viewer, fields);
         else viewer.sendSystemMessage(Messenger.c(fields));
+    }
+    //多行消息统一出口：
+    //玩家来源逐行发送，聊天栏里仍是多行；
+    //命令方块/控制台来源合并成一条消息——它们每次 sendSystemMessage 都会覆盖"上一次输出"，
+    //逐行发只会留下最后一行
+    @Unique
+    private void sendLines(CommandSourceStack viewer, boolean broadcast, List<Object[]> lines)
+    {
+        if(viewer == null || lines.isEmpty()) return;
+        if(viewer.getPlayer() != null)
+        {
+            for(Object[] line : lines) send(viewer, broadcast, line);
+            return;
+        }
+        MutableComponent merged = Component.empty();
+        for(int i = 0; i < lines.size(); i++)
+        {
+            if(i > 0) merged.append(Component.literal(" | "));
+            merged.append(Messenger.c(lines.get(i)));
+        }
+        viewer.sendSystemMessage(merged);
     }
     @Inject(method = "tick", at = @At(value = "HEAD"))
     private void inputIntervalIterator(CallbackInfo ci)
@@ -190,5 +228,11 @@ public abstract class inputIntervalIteratorServerPlayerMixin implements InputInt
             leftTimesPerInterval = usedTimesPerInterval;
         }
         elapsedTicks++;
+    }
+    public boolean carpet_29_addition$isIterating()
+    {
+        return totalTime > 0                       // 启动过
+                && elapsedTicks < totalTime            // 没走完
+                && (leftTimesPerInterval > 0 || finishAtElapsed >= 0); // 没被 stop 掉
     }
 }

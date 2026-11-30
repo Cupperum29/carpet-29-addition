@@ -3,7 +3,7 @@ package Carpet29Addition.commands;
 import carpet.commands.CounterCommand;//不需要mixin也能实现
 import org.spongepowered.asm.mixin.Mixin;
 */
-import Carpet29Addition.commands.helpers.RequiresHelpers;
+import Carpet29Addition.commands.validators.Requires;
 import carpet.CarpetSettings;
 import carpet.helpers.HopperCounter;
 import carpet.utils.Messenger;
@@ -49,7 +49,7 @@ public class HopperCounterCalculateBoxLoaderCommands implements CommandRegistrar
         counterCommand.then
                 (
                         argument("box_loader_rate", IntegerArgumentType.integer(1))
-                                .requires(c-> RegistrationRules.hopperCounterCalculateBoxLoader && CarpetSettings.hopperCounters && RequiresHelpers.opCanUse(c))// // 需要规则和漏斗计数器启用（默认关闭），且玩家是创造模式且权限等级 >= 2
+                                .requires(c-> RegistrationRules.hopperCounterCalculateBoxLoader && CarpetSettings.hopperCounters && Requires.opCanUse(c))// // 需要规则和漏斗计数器启用（默认关闭），且玩家是创造模式且权限等级 >= 2
                                 .suggests((_, suggestionsBuilder)
                                         -> suggest(Arrays.stream(new String[]{"12","6"}), suggestionsBuilder))//打包机倍速建议值
                                 .executes(c ->
@@ -66,7 +66,7 @@ public class HopperCounterCalculateBoxLoaderCommands implements CommandRegistrar
                                     (
                                             argument("box_loader_rate", IntegerArgumentType.integer(1))
                                                     .requires(c
-                                                            -> RegistrationRules.hopperCounterCalculateBoxLoader && CarpetSettings.hopperCounters && RequiresHelpers.opCanUse(c))
+                                                            -> RegistrationRules.hopperCounterCalculateBoxLoader && CarpetSettings.hopperCounters && Requires.opCanUse(c))
                                                     .suggests((_, suggestionsBuilder)
                                                             -> suggest(Arrays.stream(new String[]{"12","6"}), suggestionsBuilder))
                                                     .executes(c ->
