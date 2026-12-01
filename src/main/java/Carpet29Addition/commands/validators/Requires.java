@@ -6,7 +6,8 @@ import net.minecraft.server.level.ServerPlayer;
 
 public class Requires
 {
-    public static boolean opCanUse(CommandSourceStack source) //检查玩家能否使用作弊命令且为创造模式
+    //检查玩家能否使用作弊命令且为创造模式
+    public static boolean opCanUse(CommandSourceStack source)
     {
         ServerPlayer player = source.getPlayer();
         return player != null //为玩家

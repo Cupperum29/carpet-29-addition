@@ -1,0 +1,197 @@
+package Carpet29Addition.commands;
+
+import Carpet29Addition.RegistrationRules;
+import Carpet29Addition.commands.validators.Requires;
+import Carpet29Addition.utils.CommandRegistrar;
+
+import com.mojang.brigadier.CommandDispatcher;
+import com.mojang.brigadier.arguments.IntegerArgumentType;
+import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
+
+import net.minecraft.ChatFormatting;
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.Container;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.ShulkerBoxBlockEntity;
+
+import java.util.Arrays;
+import java.util.Set;
+
+import static net.minecraft.commands.Commands.argument;
+import static net.minecraft.commands.Commands.literal;
+import static net.minecraft.commands.SharedSuggestionProvider.suggest;
+
+/*   实现功能：计算容器容量
+*    两个模式：潜影盒模式和非盒模式
+*    盒模式：先计算出范围内有多少个容器槽位，相当于有多少个盒子，再计算出盒子的容量
+*    散货模式：直接计算出容器的容量
+*    注意：1.不同类型的堆叠物品在槽位中能存放的数量不同，
+*         例如，64堆叠一个槽位最多放64个，16堆叠一个槽位最多放16个，8堆叠一个槽位最多放8个，不可堆叠一个槽位只能放1个
+*         2.盒子中不能装盒子，所以潜影盒模式中要把盒子排除！！！！！！！！！！！
+*         3.inventory_size会把大箱子当成54，然后如果直接按坐标遍历，会导致槽位重复计算
+*    有两个方法
+*        （用方法2）
+*        1. 直接一张写死每种容器的槽位数量，
+*           例如建一个final hashmap，key是容器类型，value是容器的槽位数量，
+*           从世界获取方块的种类，然后统计hashmap中每个key对应的容器类型的总数
+*           后直接根据hashmap的key对应的value计算出范围内的槽位总数
+*        2. 逐个解析容器的槽位数量，每个坐标做判断是否为容器（两个箱子相连形成的大箱子是否重复计算？会！）
+*           然后取其槽位数量（可能会获取到实体（例如漏斗矿车和运输矿车）的槽位数量？），最后相加得到总和
+*           tips：要排除实体，要排除大箱子，只算小箱子
+*   指令：
+*     非盒模式：/containerCapacityCalculator <from> <to> ?<stack_size> -> 计算当前范围容器内能装多少散装物品
+*     潜影盒模式：/containerCapacityCalculator <from> <to> ?<stack_size> shulker-> 计算当前范围容器内能装多少盒装物品
+*     无stack_size则默认64堆叠的物品
+* */
+public class containerCapacityCalculatorCommands implements CommandRegistrar
+{
+    public void register(CommandDispatcher<CommandSourceStack> dispatcher)
+    {
+        LiteralArgumentBuilder<CommandSourceStack> containerCapacityCalculatorCommand = literal("containerCapacityCalculator")
+                .requires
+                        (c
+                                -> RegistrationRules.containerCapacityCalculator//需要规则开启
+                                && Requires.canUse(c)//有作弊权限的玩家和命令方块以及命令方块、控制台能用
+                        );
+        //散货模式
+        containerCapacityCalculatorCommand
+                .then(
+                        argument("from", BlockPosArgument.blockPos())//角点1
+                                .then(
+                                        argument("to", BlockPosArgument.blockPos())//角点2
+                                                .then(argument("stack_size", IntegerArgumentType.integer())//堆叠数量
+                                                           .suggests((_, suggestionsBuilder)
+                                                                    -> suggest(Arrays.stream(new String[]{"1", "16", "64"}), suggestionsBuilder)//只建议，验证得在execute中
+                                                                    ).executes(
+                                                                        c
+                                                                                -> getCapacity(
+                                                                                         c.getSource(),//命令源，用于播报和获取维度
+                                                                                         BlockPosArgument.getLoadedBlockPos(c, "from"), //角点1
+                                                                                         BlockPosArgument.getLoadedBlockPos(c, "to"), //角点2
+                                                                                         c.getArgument("stack_size", Integer.class),//物品是不可堆叠，16还是64堆叠
+                                                                                         false //潜影盒模式为否
+                                                                                         )
+                                                                             ).then(literal("shulker").executes
+                                                                        (c
+                                                                        -> getCapacity(
+                                                                        c.getSource(),
+                                                                        BlockPosArgument.getLoadedBlockPos(c, "from"),
+                                                                        BlockPosArgument.getLoadedBlockPos(c, "to"),
+                                                                        c.getArgument("stack_size", Integer.class),
+                                                                        true //潜影盒模式为是
+                                                                        )
+                                                                ))
+                                                    )
+                                                //没输入堆叠数量，默认64堆叠
+                                                .executes(c
+                                                        -> getCapacity
+                                                                (
+                                                                c.getSource(),
+                                                                BlockPosArgument.getLoadedBlockPos(c, "from"),
+                                                                BlockPosArgument.getLoadedBlockPos(c, "to"),
+                                                                64,
+                                                                false
+                                                                )
+                                                          )
+                                                .then(literal("shulker").executes(c
+                                                                -> getCapacity(
+                                                                c.getSource(),
+                                                                BlockPosArgument.getLoadedBlockPos(c, "from"),
+                                                                BlockPosArgument.getLoadedBlockPos(c, "to"),
+                                                                64,
+                                                                true //潜影盒模式为是
+                                                        )
+                                                ))
+                                )
+                );
+
+        dispatcher.register(containerCapacityCalculatorCommand);
+    }
+
+    private static final Set<Integer> legalStackSize = Set.of(1, 16, 64);//合法的堆叠数量
+    private static final SimpleCommandExceptionType illegalStackSizeException = new SimpleCommandExceptionType(Component.literal("堆叠数量只能是1、16、64！"));
+
+    //只统计当前方块的槽位数量，不统计实体的槽位，并且让大箱子只返回27而不是54，避免重复计算
+    public int getBlockInventorySize(CommandSourceStack source, BlockPos pos, boolean Shulker)
+    {
+//        if(Shulker)return 0;     woc我在写什么？？？？？？？应该是shulker模式下不统计shulker的槽位，因为盒子没法套盒子
+        BlockEntity be = source.getLevel().getBlockEntity(pos);
+        if(Shulker && be instanceof ShulkerBoxBlockEntity)
+        {
+            return 0;
+        }
+        if (be instanceof Container container)
+        {
+            return container.getContainerSize();
+        }
+        return 0;//都不是就不统计，都为0
+    }
+
+    //统计范围内所有容器的槽位数量
+    public int getTotalInventorySize(CommandSourceStack source, BlockPos posFrom, BlockPos posTo, boolean Shulker)
+    {
+        //将角点转化成矩形区域，给两个角点的xyz分别取大和取小，得到顺序固定的两个坐标，pos1为小，pos2为大
+        //方便从小到大遍历
+        int[] pos1 = new int[]
+                {
+                        Math.min(posFrom.getX(),posTo.getX()),
+                        Math.min(posFrom.getY(), posTo.getY()),
+                        Math.min(posFrom.getZ(), posTo.getZ())
+                };
+        int[] pos2 = new int[]
+                {
+                        Math.max(posFrom.getX(), posTo.getX()),
+                        Math.max(posFrom.getY(), posTo.getY()),
+                        Math.max(posFrom.getZ(), posTo.getZ())
+                };
+        //遍历矩形区域，判断每个坐标是否为容器，是则取其槽位数量，否则取0
+        int totalInventorySize = 0;
+        for (int x = pos1[0]; x <= pos2[0]; x++)//三个for循环，分别遍历x、y、z轴，获取槽位数
+        {
+            for (int y = pos1[1]; y <= pos2[1]; y++)
+            {
+                for (int z = pos1[2]; z <= pos2[2]; z++)
+                {
+                    totalInventorySize += getBlockInventorySize(source, new BlockPos(x, y, z), Shulker);
+                }
+            }
+        }
+        return totalInventorySize;
+    }
+
+    //指令方法，计算范围内所有容器的容量总和，考虑堆叠数量和是否为潜影盒模式
+    public int getCapacity(CommandSourceStack source, BlockPos posFrom, BlockPos posTo, int stackSize, boolean shulker)
+    {
+        if (!legalStackSize.contains(stackSize))
+            try //验证输入的堆叠数量是否合法
+        {
+                throw illegalStackSizeException.create();//这里不需要return 0
+        }
+            catch (CommandSyntaxException e)
+        {
+                throw new IllegalArgumentException(e);
+        }
+        int totalCapacity = getTotalInventorySize(source, posFrom, posTo, shulker)
+                            * stackSize
+                            * (shulker ? ShulkerBoxBlockEntity.CONTAINER_SIZE : 1);//三元表达式true在前false在后
+        source.sendSuccess(() ->
+                (
+                        totalCapacity > 0  //为0则说明范围内没有容器
+                        ?
+                        Component.literal("范围内所有容器的容量总和为").withStyle(ChatFormatting.WHITE)
+                        .append(Component.literal(String.valueOf(totalCapacity)).withStyle(ChatFormatting.GOLD))
+                        .append(Component.literal("（" + stackSize + "）").withStyle(ChatFormatting.GOLD))
+                        :
+                        Component.literal("范围内没有可用容器！")
+                        .withStyle(ChatFormatting.RED)
+                )
+                ,false);//false表示不给所有的op播报，只给命令源和控制台播报
+        return 1;
+    }
+}
+
