@@ -18,10 +18,17 @@ public class ExplainPermissionLevelCommands implements CommandRegistrar //注册
                                 .requires(Requires::opCanUse)
                                 .executes(context ->
                                 {
-                                    context.getSource().sendSuccess(() -> Component.translatable("Carpet29Addition.command.ExplainPermissionLevel.success"),//打印翻译键"carpet29Addition.command.explainPermissionLevel.success"对应的文本
-                                            false);
+                                    //打印翻译键"carpet29Addition.command.explainPermissionLevel.success"对应的文本
+                                    context.getSource().sendSuccess
+                                            (
+                                                    ()
+                                                            -> Component.translatable
+                                                            ("Carpet29Addition.command.ExplainPermissionLevel.success")
+                                                    , false
+                                            );
                                     return 1;
-                                }        )
+                                }
+                                )
                 );
     }
 

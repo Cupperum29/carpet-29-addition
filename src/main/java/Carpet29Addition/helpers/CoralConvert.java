@@ -94,7 +94,7 @@ public class CoralConvert
                         Map.entry(Blocks.DEAD_HORN_CORAL_WALL_FAN, Blocks.HORN_CORAL_WALL_FAN)
                 );
         Block newBlock = coralDeadAlive.get(block);
-        if(newBlock == null){return false;} //没这句其余所有的空手右键功能都会失效
+        if(newBlock == null){return false;} //没这句其余所有的空手右键功能都会失效，因为没有对应的转换方块
         //以新方块的默认状态为底，把原状态里的属性（WATERLOGGED、FACING等）尽量拿过来
         BlockState newState = newBlock.defaultBlockState().withPropertiesOf(state);
         level.setBlock(pos, newState, Block.UPDATE_CLIENTS); //只同步客户端，不引发邻居更新

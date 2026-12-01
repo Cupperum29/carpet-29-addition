@@ -92,4 +92,10 @@ public class RegistrationRules
             categories = {"29", FEATURE}
          )
     public static boolean snowGolemImmuneMelting = false; // 默认关闭
+
+    //容器容量计算器
+    @Rule(
+            categories = {"29", STORAGE_TECH, CALCULATOR}
+         )
+    public static boolean containerCapacityCalculator = true; // 默认开启
 }
