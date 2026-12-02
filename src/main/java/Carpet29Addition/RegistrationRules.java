@@ -98,4 +98,16 @@ public class RegistrationRules
             categories = {"29", STORAGE_TECH, CALCULATOR}
          )
     public static boolean containerCapacityCalculator = true; // 默认开启
+
+    //TNT不会其他TNT引燃
+    @Rule(
+            categories = {"29", FEATURE}
+         )
+    public static boolean tntImmuneToOtherTntIgnition = false; // 默认关闭
+
+    //幻翼忽略玩家
+    @Rule(
+            categories = {"29", FEATURE}
+    )
+    public static boolean phantomIgnorePlayer = false; // 默认关闭
 }

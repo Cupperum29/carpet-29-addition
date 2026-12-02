@@ -52,6 +52,12 @@
   "carpet.rule.containerCapacityCalculator.name": "Container Capacity Calculator",
   "carpet.rule.containerCapacityCalculator.desc": "Two corner points define a region, and then calculate the total capacity of containers within the region",
   "carpet.rule.containerCapacityCalculator.extra.0": "Usage:\n/container_capacity_calculator <from> <to> ?<stack_size> ?shulker -> Calculates the total container capacity within the specified region\n/container_capacity_calculator litematica ?<stack_size> ?shulker -> Calculates the total container capacity within the litematica selection\nIf stack_size is specified, items are calculated using the given stack size; the default stack size is 64\nIf shulker is specified, calculates how many boxed items can fit (since shulker boxes cannot contain other shulker boxes, boxed items inside boxes are not considered); otherwise, calculates how many loose items can fit",
+  //TNT cannot be ignited by other TNT
+  "carpet.rule.tntImmuneToOtherTntIgnition.name": "TNT Not Ignited by Other TNT",
+  "carpet.rule.tntImmuneToOtherTntIgnition.desc": "TNT can't ignite other TNT, but still can be destroyed by other TNT",
+  //Phantoms ignore players
+  "carpet.rule.phantomIgnorePlayer.name": "Phantoms Ignore Players",
+  "carpet.rule.phantomIgnorePlayer.desc": "Phantoms only attack fake players and do not attack real players",
 //Commands
   // /explainPermissionLevel
   "Carpet29Addition.command.ExplainPermissionLevel.success": "§l=============================================§r\nPermission level\n§7§l·§r§aLevel 0§r: Normal player, no cheat permissions, restricted by spawn protection, no cheat permissions, can only use basic information commands such as /tell and /me\n§7§l·§r§bLevel 1§r: Moderator, not restricted by spawn protection, otherwise the same as a normal player\n§7§l·§r§eLevel 2§r: Game master, not restricted by worldspawnpoiont protection, allowed to use cheat commands such as /tp and /give\n§7§l·§r§6Level 3§r: Server admin, allowed to use multiplayer management commands such as /kick and /ban\n§7§l·§r§cLevel 4§r: Server owner, allowed to use all commands, such as /stop and /save-all\n§l=============================================§r",
