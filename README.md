@@ -5,7 +5,7 @@
 ## 内容
 ### 指令
 - `/explainPermissionLevel` \
-  解释了四种权限等级的意义，用于玩家让玩家看到规则的`0`、`1`、`2`、`3`、`4`等级时迅速了解其区别
+  解释了5种权限等级的意义，用于玩家让玩家看到规则的`0`、`1`、`2`、`3`、`4`等级时迅速了解其区别
 <img width="1322" height="361" alt="image" src="https://github.com/user-attachments/assets/02778cb9-1810-4439-a507-b628e680be1e" />
 
 ### 地毯规则（Ctrl+F可在网页内搜索）
@@ -103,7 +103,7 @@
 - **输入间隔遍历器（inputIntervalIterator）**
   - 分类：`29`、`特性`、`储电`
   - 默认值：`关闭（false）`
-  - 功能：遍历[n,m]gt所有的间隔p次，可随时查询遍历进度和终止遍历
+  - 功能：遍历假人右键[n,m]gt所有的间隔p次，可随时查询遍历进度和终止遍历
   - 指令：
     - `/inputIntervalIterator fakePlayerUse <fakePlayer> <beginInterval> <endInterval> <useTimes>` -> 假人右键间隔遍历[beginInterval,endInterval]，共useTimes次
     - `/inputIntervalIterator fakePlayerUse stop ?<fakePlayer>` -> 停止所有假人右键间隔遍历，有假人名则只停止该假人的遍历进度
@@ -117,5 +117,13 @@
     - `/container_capacity_calculator litematica ?<stack_size> ?shulker` -> 计算投影选框范围内容器容量总和\
       有stack_size则按照指定堆叠数量的物品计算，默认堆叠数量为64\
       有shulker则计算能装多少盒装物品（由于无法盒套盒，因此不考虑盒子中的盒装物品），无则计算能装多少散货
+- **TNT不会其他TNT引燃**
+  - 分类：`29`、`特性`
+  - 默认值：`关闭（false）`
+  - 功能：开启规则后，TNT不会引燃其他TNT，但是仍然会被炸没
+- **幻翼忽略玩家**
+  - 分类：`29`、`特性`
+  - 默认值：`关闭（false）`
+  - 功能：开启规则后，幻翼不会攻击玩家，只会攻击生存模式的假人
 ### 闪烁标语
 添加了150+条梗闪烁标语，涵盖动漫梗、古诗词经典、游戏梗、影视名场面、网络热梗等诸多领域
