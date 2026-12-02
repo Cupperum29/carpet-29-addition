@@ -14,7 +14,7 @@
 - `29`
 - `储电`
 - `计算器`
-#### 规则（划入`实验性`分类的规则表示代码不完整，可能功能不全或完全无法使用）
+#### 规则（本模组中划入`实验性`分类的规则表示代码不完整，可能功能不全、完全无法使用或导致性能问题）
 - **金锭效率计算器（goldAmountCalculatorForPiglin）**
   - 分类：`29`、`储电`、`计算器`、`Scarpet脚本语言`
   - 默认值：`开启（true）`
@@ -109,5 +109,13 @@
     - `/inputIntervalIterator fakePlayerUse stop ?<fakePlayer>` -> 停止所有假人右键间隔遍历，有假人名则只停止该假人的遍历进度
     - `/inputIntervalIterator fakePlayerUse status ?<fakePlayer>` -> 查询所有假人右键间隔遍历进度，有假人名则只查询该假人的遍历进度\
   *命令方块仅可使用stop和status指令，创建遍历需要op玩家权限*
+- **容器容量计算器**
+  - 分类：`29`、`储电`、`计算器`
+  - 默认值：`开启（true）`
+  - 功能：计算指定范围内所有容器的容量总和
+    - `/container_capacity_calculator <from> <to> ?<stack_size> ?shulker` -> 计算指定范围内的容器容量总和
+    - `/container_capacity_calculator litematica ?<stack_size> ?shulker` -> 计算投影选框范围内容器容量总和\
+      有stack_size则按照指定堆叠数量的物品计算，默认堆叠数量为64\
+      有shulker则计算能装多少盒装物品（由于无法盒套盒，因此不考虑盒子中的盒装物品），无则计算能装多少散货
 ### 闪烁标语
 添加了150+条梗闪烁标语，涵盖动漫梗、古诗词经典、游戏梗、影视名场面、网络热梗等诸多领域

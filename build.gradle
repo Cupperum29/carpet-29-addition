@@ -36,6 +36,28 @@ repositories {
     maven {url = 'https://maven.fabricmc.net/'}
     maven {url = 'https://maven.aliyun.com/repository/central'}
     maven { url = "https://masa.dy.fi/maven" } // carpet 发布仓库（以官方模板为准）
+    exclusiveContent {
+        forRepository {
+            maven { // conditional-mixin-fabric required by Litematica
+                name = "FallenBreath Maven"
+                url = "https://maven.fallenbreath.me/releases"
+            }
+        }
+        filter {
+            includeGroup "me.fallenbreath"
+        }
+    }
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = "Masa-Sakura Maven"
+                url = "https://masa.dy.fi/maven/sakura-ryoko"
+            }
+        }
+        filter {
+            includeGroupAndSubgroups "fi.dy.masa"
+        }
+    }
 
 }
 
@@ -47,6 +69,8 @@ dependencies {
     implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
 
     implementation "carpet:fabric-carpet:${project.carpet_version}"
+    compileOnly "fi.dy.masa.litematica:litematica-fabric-${project.litematica_version}"
+    compileOnly "fi.dy.masa.malilib:malilib-fabric-${project.malilib_version}"
 }
 
 processResources {
