@@ -52,8 +52,8 @@
   "carpet.rule.containerCapacityCalculator.name": "容器容量计算器",
   "carpet.rule.containerCapacityCalculator.desc": "两个角点确定范围，计算范围内容器的容量总和",
   "carpet.rule.containerCapacityCalculator.extra.0": "用法：\n/container_capacity_calculator <from> <to> ?<stack_size> ?shulker -> 计算指定范围内的容器容量总和\n/container_capacity_calculator litematica ?<stack_size> ?shulker -> 计算投影选框范围内容器容量总和\n有stack_size则按照指定堆叠数量的物品计算，默认堆叠数量为64\n有shulker则计算能装多少盒装物品（由于无法盒套盒，因此不考虑盒子中的盒装物品），无则计算能装多少散货",
-  //TNT不会其他TNT引燃
-  "carpet.rule.tntImmuneToOtherTntIgnition.name": "TNT不会其他TNT引燃",
+  //TNT不会被其他TNT引燃
+  "carpet.rule.tntImmuneToOtherTntIgnition.name": "TNT不会被其他TNT引燃",
   "carpet.rule.tntImmuneToOtherTntIgnition.desc": "TNT不会引燃其他TNT,但是仍然会被炸没",
   //幻翼忽略玩家
   "carpet.rule.phantomIgnorePlayer.name": "幻翼忽略玩家",
