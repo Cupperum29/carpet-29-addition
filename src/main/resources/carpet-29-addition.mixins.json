@@ -9,6 +9,7 @@
     "inputIntervalIteratorServerPlayerMixin",
     "NCUpdateDetectorMixin",
     "phantomIgnorePlayerMixin",
+    "SafeTntSulfurCubeMixin",
     "ShovelRightClickToDirtMixin",
     "SnowGolemImmuneMeltingMixin",
     "SwitchBetweenLiveAndDeadCoralsMixin",

@@ -116,4 +116,10 @@ public class RegistrationRules
             categories = {"29", FEATURE, STORAGE_TECH}
          )
     public static boolean hopperCounterParseBoxType = false; // 默认关闭
+
+    //安全的TNT硫方怪
+    @Rule(
+            categories = {"29", FEATURE}
+         )
+    public static boolean safeTntSulfurCube = false; // 默认关闭
 }
