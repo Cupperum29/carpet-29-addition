@@ -99,7 +99,7 @@ public class RegistrationRules
          )
     public static boolean containerCapacityCalculator = true; // 默认开启
 
-    //TNT不会其他TNT引燃
+    //TNT不会被其他TNT引燃
     @Rule(
             categories = {"29", FEATURE}
          )

@@ -42,13 +42,13 @@
   - *注意事项：当前脚本代码不完整，没有关闭警报的功能，因此使用结束后一定要手动触发警报，否则不会关闭！*
   - 功能：容器中的某个物品达到特定条件即触发报警
   - 指令：
-    - 黑名单模式：`/item_alarm_for_container blacklist <坐标> <物品>` -> 容器进入指定的物品即报警
-    - 白名单模式：`/item_alarm_for_container whitelist <坐标> <物品>` -> 容器进入非指定的物品即报警
+    - 黑名单模式：`/item_alarm_for_container blacklist <方块坐标> <物品>` -> 容器进入指定的物品即报警
+    - 白名单模式：`/item_alarm_for_container whitelist <方块坐标> <物品>` -> 容器进入非指定的物品即报警
     - 数量检测模式：容器中某个物品数量达到特定条件即报警
-      - 大于： `/item_alarm_for_container capacity <坐标> <物品> greater <数量>` -> 容器内指定物品总数大于指定数量即报警
-      - 小于：`/item_alarm_for_container capacity <坐标> <物品> less <数量>` -> 小于指定数量即报警
-      - 等于：`/item_alarm_for_container capacity <坐标> <物品> is <数量> ->` 等于指定数量即报警
-      - 不等于：`/item_alarm_for_container capacity <坐标> <物品> not <数量>` -> 不等于指定数量即报警
+      - 大于： `/item_alarm_for_container capacity <方块坐标> <物品> greater <数量>` -> 容器内指定物品总数大于指定数量即报警
+      - 小于：`/item_alarm_for_container capacity <方块坐标> <物品> less <数量>` -> 小于指定数量即报警
+      - 等于：`/item_alarm_for_container capacity <方块坐标> <物品> is <数量> ->` 等于指定数量即报警
+      - 不等于：`/item_alarm_for_container capacity <方块坐标> <物品> not <数量>` -> 不等于指定数量即报警
     - 检测周期
       - 修改周期：`/item_alarm_for_container cycle <tick>` -> 将检测周期修改为指定值，单位gt
       - 获取当前周期：`/item_alarm_for_container cycle` -> 获取当前检测周期
@@ -68,7 +68,7 @@
   - 功能：为漏斗计数器每种物品的效率后添加需要多少个指定倍速的打包机
   - 指令：
     - `/counter <打包机倍速>` -> 列出所有颜色羊毛的漏斗计数器的效率列表和每种物品所需的指定的打包机数量
-    - `/counter <羊毛颜色> <打包机倍速>` -> 列出指定颜色羊毛的漏斗计数器的效率列表和每种巫婆所需的指定的打包机数量
+    - `/counter <羊毛颜色> <打包机倍速>` -> 列出指定颜色羊毛的漏斗计数器的效率列表和每种物品所需的指定的打包机数量
    <img width="1204" height="720" alt="image" src="https://github.com/user-attachments/assets/e6160e24-96ca-469d-a489-08e7e17e479f" />
    
 - **铲子右键土径变成泥土（shovelRightClickToDirt）**
@@ -105,19 +105,20 @@
   - 默认值：`关闭（false）`
   - 功能：遍历假人右键[n,m]gt所有的间隔p次，可随时查询遍历进度和终止遍历
   - 指令：
-    - `/inputIntervalIterator fakePlayerUse <fakePlayer> <beginInterval> <endInterval> <useTimes>` -> 假人右键间隔遍历[beginInterval,endInterval]，共useTimes次
-    - `/inputIntervalIterator fakePlayerUse stop ?<fakePlayer>` -> 停止所有假人右键间隔遍历，有假人名则只停止该假人的遍历进度
-    - `/inputIntervalIterator fakePlayerUse status ?<fakePlayer>` -> 查询所有假人右键间隔遍历进度，有假人名则只查询该假人的遍历进度\
+    - `/inputIntervalIterator fakePlayerUse <假人名> <beginInterval> <endInterval> <useTimes>` -> 假人右键间隔遍历[beginInterval,endInterval]，共useTimes次
+    - `/inputIntervalIterator fakePlayerUse stop ?<假人名>` -> 停止所有假人右键间隔遍历，有假人名则只停止该假人的遍历进度
+    - `/inputIntervalIterator fakePlayerUse status ?<假人名>` -> 查询所有假人右键间隔遍历进度，有假人名则只查询该假人的遍历进度\
   *命令方块仅可使用stop和status指令，创建遍历需要op玩家权限*
 - **容器容量计算器**
   - 分类：`29`、`储电`、`计算器`
   - 默认值：`开启（true）`
   - 功能：计算指定范围内所有容器的容量总和
-    - `/container_capacity_calculator <from> <to> ?<stack_size> ?shulker` -> 计算指定范围内的容器容量总和
-    - `/container_capacity_calculator litematica ?<stack_size> ?shulker` -> 计算投影选框范围内容器容量总和\
+  - 指令：
+    - `/container_capacity_calculator <角点1> <角点2> ?<堆叠数量> ?shulker` -> 计算指定范围内的容器容量总和
+    - `/container_capacity_calculator litematica ?<堆叠数量> ?shulker` -> 计算投影选框范围内容器容量总和\
       有stack_size则按照指定堆叠数量的物品计算，默认堆叠数量为64\
       有shulker则计算能装多少盒装物品（由于无法盒套盒，因此不考虑盒子中的盒装物品），无则计算能装多少散货
-- **TNT不会其他TNT引燃**
+- **TNT不会被其他TNT引燃**
   - 分类：`29`、`特性`
   - 默认值：`关闭（false）`
   - 功能：开启规则后，TNT不会引燃其他TNT，但是仍然会被炸没
@@ -125,5 +126,15 @@
   - 分类：`29`、`特性`
   - 默认值：`关闭（false）`
   - 功能：开启规则后，幻翼不会攻击玩家，只会攻击生存模式的假人
+- **漏斗计数器统计潜影盒类型**
+  - 分类：`29`、`特性`、`储电`
+  - 默认值：`关闭（false）`
+  - 功能：开启规则后，漏斗计数器会统计空盒、不满盒、满盒、纯盒、杂盒的数量以及盒子的总数
+  - 指令：
+    - `/counterBox` -> 列出所有颜色的漏斗计数器里的盒子类型以及数量
+    - `/counterBox <羊毛颜色>` -> 列出指定颜色的漏斗计数器里的盒子类型以及数量
+    - `/counterBox reset` -> 重置所有漏斗计数器的盒子类型数量
+    - `/counterBox reset <羊毛颜色>` -> 重置指定颜色的漏斗计数器的盒子类型数量\
+  注意：/counter reset并不能重置盒子类型解析的计数，它只能由/counterBox reset来重置
 ### 闪烁标语
 添加了150+条梗闪烁标语，涵盖动漫梗、古诗词经典、游戏梗、影视名场面、网络热梗等诸多领域
