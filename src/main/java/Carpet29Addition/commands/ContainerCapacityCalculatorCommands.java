@@ -51,7 +51,7 @@ import static net.minecraft.commands.SharedSuggestionProvider.suggest;
 *     无stack_size则默认64堆叠的物品
 *     输入litematica自动将两个角点构成的区域替换成投影的选区
 * */
-public class containerCapacityCalculatorCommands implements CommandRegistrar
+public class ContainerCapacityCalculatorCommands implements CommandRegistrar
 {
     public void register(CommandDispatcher<CommandSourceStack> dispatcher)
     {
