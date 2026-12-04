@@ -111,7 +111,7 @@ public class RegistrationRules
          )
     public static boolean phantomIgnorePlayer = false; // 默认关闭
 
-    //漏斗计数器统计潜影盒类型（不考虑非盒（为何不直接/counter呢），只统计空盒、不满盒、满盒和纯盒）
+    //漏斗计数器统计潜影盒类型
     @Rule(
             categories = {"29", FEATURE, STORAGE_TECH}
          )
