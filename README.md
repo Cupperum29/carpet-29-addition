@@ -109,7 +109,7 @@
     - `/inputIntervalIterator fakePlayerUse stop ?<假人名>` -> 停止所有假人右键间隔遍历，有假人名则只停止该假人的遍历进度
     - `/inputIntervalIterator fakePlayerUse status ?<假人名>` -> 查询所有假人右键间隔遍历进度，有假人名则只查询该假人的遍历进度\
   *命令方块仅可使用stop和status指令，创建遍历需要op玩家权限*
-- **容器容量计算器**
+- **容器容量计算器（containerCapacityCalculator）**
   - 分类：`29`、`储电`、`计算器`
   - 默认值：`开启（true）`
   - 功能：计算指定范围内所有容器的容量总和
@@ -118,15 +118,15 @@
     - `/container_capacity_calculator litematica ?<堆叠数量> ?shulker` -> 计算投影选框范围内容器容量总和（仅单人游戏可用）\
       有stack_size则按照指定堆叠数量的物品计算，默认堆叠数量为64\
       有shulker则计算能装多少盒装物品（由于无法盒套盒，因此不考虑盒子中的盒装物品），无则计算能装多少散货
-- **TNT不会被其他TNT引燃**
+- **TNT不会被其他TNT引燃（tntImmuneToOtherTntIgnition）**
   - 分类：`29`、`特性`
   - 默认值：`关闭（false）`
   - 功能：开启规则后，TNT不会引燃其他TNT，但是仍然会被炸没
-- **幻翼忽略玩家**
+- **幻翼忽略玩家（phantomIgnorePlayer）**
   - 分类：`29`、`特性`
   - 默认值：`关闭（false）`
   - 功能：开启规则后，幻翼不会攻击玩家，只会攻击生存模式的假人
-- **漏斗计数器统计潜影盒类型**
+- **漏斗计数器统计潜影盒类型（hopperCounterParseBoxType）**
   - 分类：`29`、`特性`、`储电`
   - 默认值：`关闭（false）`
   - 功能：开启规则后，漏斗计数器会统计空盒、不满盒、满盒、纯盒、杂盒的数量以及盒子的总数
@@ -136,5 +136,9 @@
     - `/counterBox reset` -> 重置所有漏斗计数器的盒子类型数量
     - `/counterBox reset <羊毛颜色>` -> 重置指定颜色的漏斗计数器的盒子类型数量\
   注意：/counter reset并不能重置盒子类型解析的计数，它只能由/counterBox reset来重置
+- **安全的TNT硫方怪（safeTntSulfurCube）**
+  - 分类：`29`、`特性`
+  - 默认值：`关闭（false）`
+  - 功能：TNT硫方怪不会被岩浆块、带岩浆块的硫方怪、火焰引爆，但仍然会被打火石直接点燃
 ### 闪烁标语
 添加了150+条梗闪烁标语，涵盖动漫梗、古诗词经典、游戏梗、影视名场面、网络热梗等诸多领域
