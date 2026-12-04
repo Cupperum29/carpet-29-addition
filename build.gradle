@@ -69,8 +69,8 @@ dependencies {
     implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
 
     implementation "carpet:fabric-carpet:${project.carpet_version}"
-    compileOnly "fi.dy.masa.litematica:litematica-fabric-${project.litematica_version}"
-    compileOnly "fi.dy.masa.malilib:malilib-fabric-${project.malilib_version}"
+    //Litematica / malilib 是可选模组，代码里全部通过反射访问（见 LitematicaSelectionHelper），
+    //不需要编译期依赖，否则很容易又写出直接引用导致“类缺失”
 }
 
 processResources {

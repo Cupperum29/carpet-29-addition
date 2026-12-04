@@ -115,7 +115,7 @@
   - 功能：计算指定范围内所有容器的容量总和
   - 指令：
     - `/container_capacity_calculator <角点1> <角点2> ?<堆叠数量> ?shulker` -> 计算指定范围内的容器容量总和
-    - `/container_capacity_calculator litematica ?<堆叠数量> ?shulker` -> 计算投影选框范围内容器容量总和\
+    - `/container_capacity_calculator litematica ?<堆叠数量> ?shulker` -> 计算投影选框范围内容器容量总和（仅单人游戏可用）\
       有stack_size则按照指定堆叠数量的物品计算，默认堆叠数量为64\
       有shulker则计算能装多少盒装物品（由于无法盒套盒，因此不考虑盒子中的盒装物品），无则计算能装多少散货
 - **TNT不会被其他TNT引燃**
