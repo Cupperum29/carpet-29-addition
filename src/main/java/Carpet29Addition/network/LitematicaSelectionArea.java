@@ -1,0 +1,71 @@
+package Carpet29Addition.network;
+
+import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.Identifier;
+import org.jspecify.annotations.NonNull;
+
+//注册客户端给服务端传投影选区角点的网络包
+public class LitematicaSelectionArea
+{
+    public static final String MOD_ID ="carpet-29-addition";//引入模组名，用于下面和包名拼一起防止包名重名
+
+    public record PosPairPayload(BlockPos pos1,BlockPos pos2) implements CustomPacketPayload
+    {
+        //编解码规则
+        public static final StreamCodec<RegistryFriendlyByteBuf, PosPairPayload> CODEC =
+                StreamCodec.composite
+                        (     //编码器类型            , 取的内容
+                                BlockPos.STREAM_CODEC, PosPairPayload::pos1,
+                                BlockPos.STREAM_CODEC, PosPairPayload::pos2,
+                                PosPairPayload::new
+                        );//注意这里坐标数量少所以可以这么写，如果坐标数量多需要用List
+        //例如：
+        /*
+        public static final StreamCodec<RegistryFriendlyByteBuf, PosListPayload> CODEC =
+            StreamCodec.composite
+            (
+                    ByteBufCodecs.collection(ArrayList::new, BlockPos.STREAM_CODEC),
+                    PosListPayload::positions,
+                    PosListPayload::new
+            );
+        */
+        //记得把包名改成POS_LIST，这样看着更加简洁明
+        @Override
+        //发包时调用，获取传两个角点的包名和code
+        public CustomPacketPayload.@NonNull Type<? extends CustomPacketPayload> type() {return POS_PAIR;}
+    }
+
+    //客户端→服务端的网络包，传投影选区的两个角点坐标，名字叫carpet-29-addition:pos_pair
+    public static final CustomPacketPayload.Type<PosPairPayload> POS_PAIR
+            = new CustomPacketPayload.Type<>(Identifier.fromNamespaceAndPath(MOD_ID, "pos_pair"));
+
+    //服务端→客户端的网络包，请求客户端上报选区，名字叫carpet-29-addition:request_pos
+    public static final CustomPacketPayload.Type<RequestPosPayload> REQUEST_POS
+            = new CustomPacketPayload.Type<>(Identifier.fromNamespaceAndPath(MOD_ID, "request_pos"));
+
+    //空包
+    //通知客户端把坐标发过来
+    public record RequestPosPayload() implements CustomPacketPayload //
+    {
+        public static final StreamCodec<RegistryFriendlyByteBuf, RequestPosPayload> CODEC =
+                StreamCodec.unit(new RequestPosPayload());//写入滚木
+        @Override
+        //跟上面一样，也是发包时调用，获取这个通知客户端的包的包名和code
+        public CustomPacketPayload.@NonNull Type<? extends CustomPacketPayload> type() {return REQUEST_POS;}
+
+    }
+
+    //两个包写完就该注册了
+    public static void register()
+    {
+        PayloadTypeRegistry.serverboundPlay().register(POS_PAIR, PosPairPayload.CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(REQUEST_POS, RequestPosPayload.CODEC);
+    }
+
+    //让外部无法新建实例，占位用
+    private LitematicaSelectionArea(){}
+}
