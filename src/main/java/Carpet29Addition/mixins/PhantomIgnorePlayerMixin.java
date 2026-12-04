@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import static Carpet29Addition.RegistrationRules.phantomIgnorePlayer;
 
 @Mixin(targets = "net.minecraft.world.entity.monster.Phantom$PhantomSweepAttackGoal")
-public class phantomIgnorePlayerMixin
+public class PhantomIgnorePlayerMixin
 {
     @WrapOperation
             (
