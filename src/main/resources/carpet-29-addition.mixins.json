@@ -9,6 +9,7 @@
     "HopperCounterParseBoxTypeMixin",
     "inputIntervalIteratorServerPlayerMixin",
     "NCUpdateDetectorMixin",
+    "NoKeyConsumptionMixin",
     "PhantomIgnorePlayerMixin",
     "SafeTntSulfurCubeMixin",
     "ShovelRightClickToDirtMixin",

@@ -134,4 +134,10 @@ public class RegistrationRules
             categories = {"29", FEATURE}
          )
     public static boolean vaultNoCooldown = false; // 默认关闭
+
+    //开启宝库不消耗钥匙
+    @Rule(
+            categories = {"29", FEATURE}
+         )
+    public static boolean noKeyConsumption = false; // 默认关闭
 }
