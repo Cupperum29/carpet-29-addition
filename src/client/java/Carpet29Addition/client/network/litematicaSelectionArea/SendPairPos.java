@@ -3,16 +3,19 @@ package Carpet29Addition.client.network.litematicaSelectionArea;
 import Carpet29Addition.client.network.ClientNetworkRegistrar;
 import Carpet29Addition.helpers.LitematicaSelectionHelper;
 import Carpet29Addition.network.registration.LitematicaSelectionArea;
-//import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
+
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+
 import fi.dy.masa.litematica.data.DataManager;
 import fi.dy.masa.litematica.selection.AreaSelection;
 import fi.dy.masa.litematica.selection.Box;
+
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
