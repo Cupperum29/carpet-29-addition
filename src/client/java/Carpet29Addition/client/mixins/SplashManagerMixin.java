@@ -175,7 +175,9 @@ public class SplashManagerMixin
             Component.literal("宫廷玉液酒，一百八一杯").withStyle(ChatFormatting.YELLOW),
             Component.literal("田文镜，我操你妈！").withStyle(ChatFormatting.YELLOW),
             Component.literal("数风流人物，还看今朝！").withStyle(ChatFormatting.YELLOW),
-            Component.literal("叮咚鸡").withStyle(ChatFormatting.YELLOW)
+            Component.literal("叮咚鸡").withStyle(ChatFormatting.YELLOW),
+            Component.literal("一直烦，串不串").withStyle(ChatFormatting.YELLOW),
+            Component.literal("你是来拉屎的吧").withStyle(ChatFormatting.YELLOW)
     );
 
     @Inject(
