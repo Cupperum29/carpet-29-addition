@@ -2,7 +2,7 @@ package Carpet29Addition.commands;
 
 import Carpet29Addition.RegistrationRules;
 import Carpet29Addition.commands.validators.Requires;
-import Carpet29Addition.helpers.LitematicaSelectionHelper;
+import Carpet29Addition.network.registration.LitematicaSelectionArea;
 import Carpet29Addition.utils.CommandRegistrar;
 
 import com.mojang.brigadier.CommandDispatcher;
@@ -10,17 +10,19 @@ import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.ShulkerBoxBlockEntity;
 
-import java.util.Arrays;
-import java.util.Set;
+import java.util.*;
 
 import static net.minecraft.commands.Commands.argument;
 import static net.minecraft.commands.Commands.literal;
@@ -51,6 +53,7 @@ import static net.minecraft.commands.SharedSuggestionProvider.suggest;
 * */
 public class ContainerCapacityCalculatorCommands implements CommandRegistrar
 {
+    @Override
     public void register(CommandDispatcher<CommandSourceStack> dispatcher)
     {
         LiteralArgumentBuilder<CommandSourceStack> containerCapacityCalculatorCommand = literal("containerCapacityCalculator")
@@ -110,13 +113,11 @@ public class ContainerCapacityCalculatorCommands implements CommandRegistrar
                                                 ))
                                 )
                 );
-        //投影选框：只有装了 Litematica 才注册，没装的玩家根本看不到这个分支，也不会触发类缺失错误
-        if (LitematicaSelectionHelper.isAvailable())
-        {
             containerCapacityCalculatorCommand
                     .then
                             (
                                     literal("litematica")
+                                            .requires(Requires::opCanUse)
                                             .executes(c
                                                     -> getCapacityLitematicaArea(c.getSource(), 64, false) //潜影盒模式为否
                                             )
@@ -135,7 +136,6 @@ public class ContainerCapacityCalculatorCommands implements CommandRegistrar
                                                     ))
                                             )
                             );
-        }
         dispatcher.register(containerCapacityCalculatorCommand);
     }
 
@@ -156,11 +156,11 @@ public class ContainerCapacityCalculatorCommands implements CommandRegistrar
     }
 
     //只统计当前方块的槽位数量，不统计实体的槽位，并且让大箱子只返回27而不是54，避免重复计算
-    public int getBlockInventorySize(CommandSourceStack source, BlockPos pos, boolean Shulker)
+    public int getBlockInventorySize(CommandSourceStack source, BlockPos pos, boolean shulker)
     {
 //        if(Shulker)return 0;     woc我在写什么？？？？？？？应该是shulker模式下不统计shulker的槽位，因为盒子没法套盒子
         BlockEntity be = source.getLevel().getBlockEntity(pos);
-        if(Shulker && be instanceof ShulkerBoxBlockEntity)
+        if(shulker && be instanceof ShulkerBoxBlockEntity)
         {
             return 0;
         }
@@ -172,7 +172,7 @@ public class ContainerCapacityCalculatorCommands implements CommandRegistrar
     }
 
     //统计范围内所有容器的槽位数量
-    public int getTotalInventorySize(CommandSourceStack source, BlockPos posFrom, BlockPos posTo, boolean Shulker)
+    public int getTotalInventorySize(CommandSourceStack source, BlockPos posFrom, BlockPos posTo, boolean shulker)
     {
         //将角点转化成矩形区域，给两个角点的xyz分别取大和取小，得到顺序固定的两个坐标，pos1为小，pos2为大
         //方便从小到大遍历
@@ -196,7 +196,7 @@ public class ContainerCapacityCalculatorCommands implements CommandRegistrar
             {
                 for (int z = pos1[2]; z <= pos2[2]; z++)
                 {
-                    totalInventorySize += getBlockInventorySize(source, new BlockPos(x, y, z), Shulker);
+                    totalInventorySize += getBlockInventorySize(source, new BlockPos(x, y, z), shulker);
                 }
             }
         }
@@ -223,24 +223,36 @@ public class ContainerCapacityCalculatorCommands implements CommandRegistrar
                 ,false);//false表示不给所有的op播报，只给命令源和控制台播报
         return 1;
     }
-    public int getCapacityLitematicaArea(CommandSourceStack source, int stackSize, boolean Shulker)
+    public int getCapacityLitematicaArea(CommandSourceStack source, int stackSize, boolean shulker) throws CommandSyntaxException
     {
         stackSizeValidator(stackSize);
-        LitematicaSelectionHelper.SelectionArea area = LitematicaSelectionHelper.getCurrentSelectionArea();
-        //先把状态码翻译成提示，OK 时不需要提示（为 null）
-        Component error = switch (area.status())
+        ServerPlayer player = source.getPlayerOrException();//这里不用管异常，因为指令的litematica字段已经限制了只有玩家能用
+        if(!ServerPlayNetworking.canSend(player, LitematicaSelectionArea.REQUEST_POS))
         {
-            case NOT_LOADED -> Component.literal("客户端没有安装 Litematica，无法使用投影模式！").withStyle(ChatFormatting.RED);
-            case NO_SELECTION -> Component.literal("当前没有选区！").withStyle(ChatFormatting.RED);//投影无选区
-            case INVALID_BOX -> Component.literal("选区无效！").withStyle(ChatFormatting.RED);//投影选区无效
-            case ERROR -> Component.literal("读取投影选区失败！").withStyle(ChatFormatting.RED);
-            case OK -> null;
-        };
-        if (error != null)
-        {
-            source.sendSuccess(() -> error, false);
+            source.sendFailure(Component.literal("安装投影模组后方可使用该指令！").withStyle(ChatFormatting.RED));
             return 0;
         }
-        return getCapacity(source, area.pos1(), area.pos2(), stackSize, Shulker);
+        ServerPlayNetworking.send(player, new LitematicaSelectionArea.RequestPosPayload());//发包告诉客户端我要你投影选区的两个角点
+        //把指令的参数存好，等客户端发回来再计算
+        PENDING.put(player.getUUID(), new Pending(stackSize, shulker));//.put()是直接替换value
+        return 1;
+        //这里只发包不进行计算，不然会只会计算第一个发包的玩家给的数据
+//        //从网络包中获取选区角点
+//        BlockPos pos1 = box.getPos1();
+//        BlockPos pos2 = box.getPos2();
+//        return getCapacity(source, area.pos1(), area.pos2(), stackSize, Shulker);
+    }
+    //把指令的参数存好，等客户端发回来再计算
+    private record Pending(int stackSize, boolean shulker) {}
+    //指令的参数区分玩家
+    private static final Map<UUID, Pending> PENDING = new HashMap<>();
+    //由 LitematicaSelectionArea#registerServerReceivers 回调：客户端把投影选区的角点发回来了，
+    //取出指令发包时暂存在 PENDING 里的参数（stackSize 和 shulker），完成容量计算
+    public static void finishCapacityCalc(ServerPlayer player, BlockPos pos1, BlockPos pos2)
+    {
+        Pending pending = PENDING.remove(player.getUUID());
+        if (pending == null) return;
+        //这里的player是SeverPlayer类，方法需要CommandSourceStack类，要用createCommandSourceStack()把SeverPlayer类转换为CommandSourceStack类
+        new ContainerCapacityCalculatorCommands().getCapacity(player.createCommandSourceStack(), pos1, pos2, pending.stackSize(), pending.shulker());
     }
 }

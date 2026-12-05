@@ -1,15 +1,20 @@
-package Carpet29Addition.network;
+package Carpet29Addition.network.registration;
 
+import Carpet29Addition.commands.ContainerCapacityCalculatorCommands;
+import Carpet29Addition.network.NetworkRegistrar;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerPlayer;
 import org.jspecify.annotations.NonNull;
 
 //注册客户端给服务端传投影选区角点的网络包
-public class LitematicaSelectionArea
+//实现 NetworkRegistrar 后由 NetworkLoader 自动扫描注册，不用再手动调用 register()
+public class LitematicaSelectionArea implements NetworkRegistrar
 {
     public static final String MOD_ID ="carpet-29-addition";//引入模组名，用于下面和包名拼一起防止包名重名
 
@@ -49,7 +54,7 @@ public class LitematicaSelectionArea
 
     //空包
     //通知客户端把坐标发过来
-    public record RequestPosPayload() implements CustomPacketPayload //
+    public record RequestPosPayload() implements CustomPacketPayload
     {
         public static final StreamCodec<RegistryFriendlyByteBuf, RequestPosPayload> CODEC =
                 StreamCodec.unit(new RequestPosPayload());//写入滚木
@@ -60,12 +65,38 @@ public class LitematicaSelectionArea
     }
 
     //两个包写完就该注册了
-    public static void register()
+    @Override
+    public void registerPayloads()
     {
         PayloadTypeRegistry.serverboundPlay().register(POS_PAIR, PosPairPayload.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(REQUEST_POS, RequestPosPayload.CODEC);
     }
 
-    //让外部无法新建实例，占位用
-    private LitematicaSelectionArea(){}
+    //服务端接收器：客户端把投影选区的两个角点发回来后，交给指令类继续算容量
+    //（计算的逻辑和指令暂存的参数都在 ContainerCapacityCalculatorCommands 里，这里只做转发）
+    @Override
+    public void registerServerReceivers()
+    {
+        ServerPlayNetworking.registerGlobalReceiver
+                (
+                        POS_PAIR,
+                        (payload, context) ->
+                        {
+                            ServerPlayer player = context.player();
+
+                            context.server().execute
+                                    (()
+                                            -> ContainerCapacityCalculatorCommands.finishCapacityCalc
+                                            (
+                                                    player,
+                                                    payload.pos1(),
+                                                    payload.pos2()
+                                            )
+                                    );
+                        }
+                );
+    }
+
+    //公开无参构造器，供 NetworkLoader 反射实例化
+    public LitematicaSelectionArea(){}
 }
