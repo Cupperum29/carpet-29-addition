@@ -1,5 +1,6 @@
 package Carpet29Addition;
 
+import Carpet29Addition.network.NetworkLoader;
 import Carpet29Addition.utils.CommandLoader;
 import carpet.CarpetExtension;
 import carpet.CarpetServer;
@@ -62,18 +63,26 @@ public class Carpet29AdditionServer implements CarpetExtension, ModInitializer
     public void onInitialize()//初始化时调用
     {
         CarpetServer.manageExtension(this);// 把自己注册进 CarpetServer.extensions
+
         // 注册列表中的脚本：.sc 注册为规则脚本，.scl 注册为内置库文件
-        MODULES.forEach(module ->
-        {
-            if (module.library())
-            {
-                CarpetScriptServer.registerBuiltInApp(module);//库文件
-            }
-            else
-            {
-                CarpetScriptServer.registerSettingsApp(module);//脚本文件
-            }
-        });
+        MODULES.forEach
+                (module ->
+                {
+                    if (module.library())
+                    {
+                        CarpetScriptServer.registerBuiltInApp(module);//库文件
+                        }
+                    else
+                    {
+                        CarpetScriptServer.registerSettingsApp(module);//脚本文件
+                    }
+                }
+                );
+
+        //自动扫描并注册所有网络包（Carpet29Addition.network 包及其子包下实现了 NetworkRegistrar 的类）
+        //ModInitializer 在客户端和服务端都会跑，所以 payload 类型和服务端接收器在两端、
+        //包括单人世界的内置服务端上都能注册上，以后加网络包不用再改这里
+        NetworkLoader.registerAll();
     }
 
     public void onGameStarted()//游戏启动时调用

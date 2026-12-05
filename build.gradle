@@ -65,12 +65,11 @@ dependencies {
     // To change the versions see the gradle.properties file
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
     implementation "net.fabricmc:fabric-loader:${project.loader_version}"
-
     implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
-
     implementation "carpet:fabric-carpet:${project.carpet_version}"
-    //Litematica / malilib 是可选模组，代码里全部通过反射访问（见 LitematicaSelectionHelper），
-    //不需要编译期依赖，否则很容易又写出直接引用导致“类缺失”
+
+    compileOnly "fi.dy.masa.litematica:litematica-fabric-${project.litematica_version}"
+    compileOnly "fi.dy.masa.malilib:malilib-fabric-${project.malilib_version}"
 }
 
 processResources {
@@ -78,7 +77,6 @@ processResources {
     inputs.property "minecraft_version", project.minecraft_version
     inputs.property "loader_version", project.loader_version
     filteringCharset "UTF-8"
-
     filesMatching("fabric.mod.json") {
         expand "version": project.version,
                 "minecraft_version": project.minecraft_version,
