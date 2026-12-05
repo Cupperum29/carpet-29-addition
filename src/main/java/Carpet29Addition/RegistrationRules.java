@@ -128,4 +128,10 @@ public class RegistrationRules
             categories = {"29", FEATURE}
          )
     public static boolean ZhugeCrossbow = false; // 默认关闭
+
+    //宝库无冷却
+    @Rule(
+            categories = {"29", FEATURE}
+         )
+    public static boolean vaultNoCooldown = false; // 默认关闭
 }

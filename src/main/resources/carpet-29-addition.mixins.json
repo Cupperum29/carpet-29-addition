@@ -15,7 +15,9 @@
     "SnowGolemImmuneMeltingMixin",
     "SwitchBetweenLiveAndDeadCoralsMixin",
     "tntImmuneToOtherTntIgnitionMixin",
-    "ZhugeCrossbowMixin"
+    "ZhugeCrossbowMixin",
+    "vaultNoCooldown.VaultNoCooldownVaultBlockMixin",
+    "vaultNoCooldown.VaultNoCooldownVaultServerDataMixin"
   ],
   "injectors": {
     "defaultRequire": 1

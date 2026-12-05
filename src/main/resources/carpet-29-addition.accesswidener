@@ -1,0 +1,6 @@
+accessWidener v1 official
+accessible method net/minecraft/world/level/block/entity/vault/VaultServerData pauseStateUpdatingUntil (J)V
+
+accessible field net/minecraft/world/level/block/entity/vault/VaultServerData rewardedPlayers Ljava/util/Set;
+
+
