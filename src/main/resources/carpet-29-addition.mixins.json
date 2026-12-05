@@ -14,7 +14,8 @@
     "ShovelRightClickToDirtMixin",
     "SnowGolemImmuneMeltingMixin",
     "SwitchBetweenLiveAndDeadCoralsMixin",
-    "tntImmuneToOtherTntIgnitionMixin"
+    "tntImmuneToOtherTntIgnitionMixin",
+    "ZhugeCrossbowMixin"
   ],
   "injectors": {
     "defaultRequire": 1

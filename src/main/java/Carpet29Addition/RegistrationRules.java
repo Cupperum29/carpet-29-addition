@@ -122,4 +122,10 @@ public class RegistrationRules
             categories = {"29", FEATURE}
          )
     public static boolean safeTntSulfurCube = false; // 默认关闭
+
+    //诸葛连弩
+    @Rule(
+            categories = {"29", FEATURE}
+         )
+    public static boolean ZhugeCrossbow = false; // 默认关闭
 }
