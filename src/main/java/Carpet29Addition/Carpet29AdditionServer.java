@@ -2,33 +2,34 @@ package Carpet29Addition;
 
 import Carpet29Addition.network.NetworkLoader;
 import Carpet29Addition.utils.CommandLoader;
+import Carpet29Addition.utils.Carpet29AdditionTranslation;
+
 import carpet.CarpetExtension;
 import carpet.CarpetServer;
 import carpet.api.settings.SettingsManager;
 import carpet.script.CarpetScriptServer;
 import carpet.script.Module;
 
-import Carpet29Addition.utils.Carpet29AdditionTranslation;
-
 import com.mojang.brigadier.CommandDispatcher;
 
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.loader.api.ModContainer;
+
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 
-
 import java.io.IOException;
+
 import java.nio.file.Files;
 import java.nio.file.Path;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Stream;
-
 
 public class Carpet29AdditionServer implements CarpetExtension, ModInitializer
 {
@@ -139,7 +140,6 @@ public class Carpet29AdditionServer implements CarpetExtension, ModInitializer
     public void registerCommands(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext commandBuildContext)//注册命令调用
     {
         CommandLoader.registerAll(dispatcher);
-
     }
 
 
