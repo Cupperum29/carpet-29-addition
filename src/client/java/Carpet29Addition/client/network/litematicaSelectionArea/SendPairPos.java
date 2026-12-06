@@ -3,7 +3,7 @@ package Carpet29Addition.client.network.litematicaSelectionArea;
 import Carpet29Addition.client.network.ClientNetworkRegistrar;
 import Carpet29Addition.helpers.LitematicaSelectionHelper;
 import Carpet29Addition.network.registration.LitematicaSelectionArea;
-
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 
 import fi.dy.masa.litematica.data.DataManager;
@@ -74,10 +74,5 @@ public class SendPairPos implements ClientNetworkRegistrar
                                             );
                         }
                 );
-//        //断开连接时清除选区，避免把进入下一个服务器的时候把之前服务器的选区数据带过去
-//        ClientPlayConnectionEvents.DISCONNECT.register((handler, client) ->
-//        {
-//
-//        });
     }
 }
