@@ -26,7 +26,58 @@ import static Carpet29Addition.RegistrationRules.switchBetweenLiveAndDeadCoralsA
 
 public class CoralConvert
 {
-//死活转换
+    //珊瑚死活转换表（Map.of最多10个参数，也就是5对键值对，下面不能直接一直写下去，得用Map.entry()）
+    private static final Map<Block, Block> coralDeadAlive = Map.ofEntries
+            (
+                    //活珊瑚块转死珊瑚块
+                    Map.entry(Blocks.TUBE_CORAL_BLOCK, Blocks.DEAD_TUBE_CORAL_BLOCK),
+                    Map.entry(Blocks.BRAIN_CORAL_BLOCK, Blocks.DEAD_BRAIN_CORAL_BLOCK),
+                    Map.entry(Blocks.BUBBLE_CORAL_BLOCK, Blocks.DEAD_BUBBLE_CORAL_BLOCK),
+                    Map.entry(Blocks.FIRE_CORAL_BLOCK, Blocks.DEAD_FIRE_CORAL_BLOCK),
+                    Map.entry(Blocks.HORN_CORAL_BLOCK, Blocks.DEAD_HORN_CORAL_BLOCK),
+                    //死珊瑚块转活珊瑚块
+                    Map.entry(Blocks.DEAD_FIRE_CORAL_BLOCK, Blocks.FIRE_CORAL_BLOCK),
+                    Map.entry(Blocks.DEAD_BUBBLE_CORAL_BLOCK, Blocks.BUBBLE_CORAL_BLOCK),
+                    Map.entry(Blocks.DEAD_BRAIN_CORAL_BLOCK, Blocks.BRAIN_CORAL_BLOCK),
+                    Map.entry(Blocks.DEAD_TUBE_CORAL_BLOCK, Blocks.TUBE_CORAL_BLOCK),
+                    Map.entry(Blocks.DEAD_HORN_CORAL_BLOCK, Blocks.HORN_CORAL_BLOCK),
+                    //活珊瑚转死珊瑚
+                    Map.entry(Blocks.TUBE_CORAL, Blocks.DEAD_TUBE_CORAL),
+                    Map.entry(Blocks.BRAIN_CORAL, Blocks.DEAD_BRAIN_CORAL),
+                    Map.entry(Blocks.BUBBLE_CORAL, Blocks.DEAD_BUBBLE_CORAL),
+                    Map.entry(Blocks.FIRE_CORAL, Blocks.DEAD_FIRE_CORAL),
+                    Map.entry(Blocks.HORN_CORAL, Blocks.DEAD_HORN_CORAL),
+                    //死珊瑚转活珊瑚
+                    Map.entry(Blocks.DEAD_FIRE_CORAL, Blocks.FIRE_CORAL),
+                    Map.entry(Blocks.DEAD_BUBBLE_CORAL, Blocks.BUBBLE_CORAL),
+                    Map.entry(Blocks.DEAD_BRAIN_CORAL, Blocks.BRAIN_CORAL),
+                    Map.entry(Blocks.DEAD_TUBE_CORAL, Blocks.TUBE_CORAL),
+                    Map.entry(Blocks.DEAD_HORN_CORAL, Blocks.HORN_CORAL),
+                    //活珊瑚扇转死珊瑚扇
+                    Map.entry(Blocks.TUBE_CORAL_FAN, Blocks.DEAD_TUBE_CORAL_FAN),
+                    Map.entry(Blocks.BRAIN_CORAL_FAN, Blocks.DEAD_BRAIN_CORAL_FAN),
+                    Map.entry(Blocks.BUBBLE_CORAL_FAN, Blocks.DEAD_BUBBLE_CORAL_FAN),
+                    Map.entry(Blocks.FIRE_CORAL_FAN, Blocks.DEAD_FIRE_CORAL_FAN),
+                    Map.entry(Blocks.HORN_CORAL_FAN, Blocks.DEAD_HORN_CORAL_FAN),
+                    //死珊瑚扇转活珊瑚扇
+                    Map.entry(Blocks.DEAD_FIRE_CORAL_FAN, Blocks.FIRE_CORAL_FAN),
+                    Map.entry(Blocks.DEAD_BUBBLE_CORAL_FAN, Blocks.BUBBLE_CORAL_FAN),
+                    Map.entry(Blocks.DEAD_BRAIN_CORAL_FAN, Blocks.BRAIN_CORAL_FAN),
+                    Map.entry(Blocks.DEAD_TUBE_CORAL_FAN, Blocks.TUBE_CORAL_FAN),
+                    Map.entry(Blocks.DEAD_HORN_CORAL_FAN, Blocks.HORN_CORAL_FAN),
+                    //活珊瑚墙扇转死珊瑚墙扇
+                    Map.entry(Blocks.TUBE_CORAL_WALL_FAN, Blocks.DEAD_TUBE_CORAL_WALL_FAN),
+                    Map.entry(Blocks.BRAIN_CORAL_WALL_FAN, Blocks.DEAD_BRAIN_CORAL_WALL_FAN),
+                    Map.entry(Blocks.BUBBLE_CORAL_WALL_FAN, Blocks.DEAD_BUBBLE_CORAL_WALL_FAN),
+                    Map.entry(Blocks.FIRE_CORAL_WALL_FAN, Blocks.DEAD_FIRE_CORAL_WALL_FAN),
+                    Map.entry(Blocks.HORN_CORAL_WALL_FAN, Blocks.DEAD_HORN_CORAL_WALL_FAN),
+                    //死珊瑚墙扇转活珊瑚墙扇
+                    Map.entry(Blocks.DEAD_FIRE_CORAL_WALL_FAN, Blocks.FIRE_CORAL_WALL_FAN),
+                    Map.entry(Blocks.DEAD_BUBBLE_CORAL_WALL_FAN, Blocks.BUBBLE_CORAL_WALL_FAN),
+                    Map.entry(Blocks.DEAD_BRAIN_CORAL_WALL_FAN, Blocks.BRAIN_CORAL_WALL_FAN),
+                    Map.entry(Blocks.DEAD_TUBE_CORAL_WALL_FAN, Blocks.TUBE_CORAL_WALL_FAN),
+                    Map.entry(Blocks.DEAD_HORN_CORAL_WALL_FAN, Blocks.HORN_CORAL_WALL_FAN)
+            );
     public static boolean DeadAliveConvertCreative(BlockState instance, Level level, Player player, BlockHitResult blockHitResult)
     {
         //排除非创造玩家、非空手的玩家和规则未开启的情况
@@ -41,58 +92,7 @@ public class CoralConvert
     {
         Block block = state.getBlock();
         BlockPos pos = hit.getBlockPos();
-        //珊瑚死活转换表（Map.of最多10个参数，也就是5对键值对，下面不能直接一直写下去，得用Map.entry()）
-        final Map<Block, Block> coralDeadAlive = Map.ofEntries
-                (
-                        //活珊瑚块转死珊瑚块
-                        Map.entry(Blocks.TUBE_CORAL_BLOCK, Blocks.DEAD_TUBE_CORAL_BLOCK),
-                        Map.entry(Blocks.BRAIN_CORAL_BLOCK, Blocks.DEAD_BRAIN_CORAL_BLOCK),
-                        Map.entry(Blocks.BUBBLE_CORAL_BLOCK, Blocks.DEAD_BUBBLE_CORAL_BLOCK),
-                        Map.entry(Blocks.FIRE_CORAL_BLOCK, Blocks.DEAD_FIRE_CORAL_BLOCK),
-                        Map.entry(Blocks.HORN_CORAL_BLOCK, Blocks.DEAD_HORN_CORAL_BLOCK),
-                        //死珊瑚块转活珊瑚块
-                        Map.entry(Blocks.DEAD_FIRE_CORAL_BLOCK, Blocks.FIRE_CORAL_BLOCK),
-                        Map.entry(Blocks.DEAD_BUBBLE_CORAL_BLOCK, Blocks.BUBBLE_CORAL_BLOCK),
-                        Map.entry(Blocks.DEAD_BRAIN_CORAL_BLOCK, Blocks.BRAIN_CORAL_BLOCK),
-                        Map.entry(Blocks.DEAD_TUBE_CORAL_BLOCK, Blocks.TUBE_CORAL_BLOCK),
-                        Map.entry(Blocks.DEAD_HORN_CORAL_BLOCK, Blocks.HORN_CORAL_BLOCK),
-                        //活珊瑚转死珊瑚
-                        Map.entry(Blocks.TUBE_CORAL, Blocks.DEAD_TUBE_CORAL),
-                        Map.entry(Blocks.BRAIN_CORAL, Blocks.DEAD_BRAIN_CORAL),
-                        Map.entry(Blocks.BUBBLE_CORAL, Blocks.DEAD_BUBBLE_CORAL),
-                        Map.entry(Blocks.FIRE_CORAL, Blocks.DEAD_FIRE_CORAL),
-                        Map.entry(Blocks.HORN_CORAL, Blocks.DEAD_HORN_CORAL),
-                        //死珊瑚转活珊瑚
-                        Map.entry(Blocks.DEAD_FIRE_CORAL, Blocks.FIRE_CORAL),
-                        Map.entry(Blocks.DEAD_BUBBLE_CORAL, Blocks.BUBBLE_CORAL),
-                        Map.entry(Blocks.DEAD_BRAIN_CORAL, Blocks.BRAIN_CORAL),
-                        Map.entry(Blocks.DEAD_TUBE_CORAL, Blocks.TUBE_CORAL),
-                        Map.entry(Blocks.DEAD_HORN_CORAL, Blocks.HORN_CORAL),
-                        //活珊瑚扇转死珊瑚扇
-                        Map.entry(Blocks.TUBE_CORAL_FAN, Blocks.DEAD_TUBE_CORAL_FAN),
-                        Map.entry(Blocks.BRAIN_CORAL_FAN, Blocks.DEAD_BRAIN_CORAL_FAN),
-                        Map.entry(Blocks.BUBBLE_CORAL_FAN, Blocks.DEAD_BUBBLE_CORAL_FAN),
-                        Map.entry(Blocks.FIRE_CORAL_FAN, Blocks.DEAD_FIRE_CORAL_FAN),
-                        Map.entry(Blocks.HORN_CORAL_FAN, Blocks.DEAD_HORN_CORAL_FAN),
-                        //死珊瑚扇转活珊瑚扇
-                        Map.entry(Blocks.DEAD_FIRE_CORAL_FAN, Blocks.FIRE_CORAL_FAN),
-                        Map.entry(Blocks.DEAD_BUBBLE_CORAL_FAN, Blocks.BUBBLE_CORAL_FAN),
-                        Map.entry(Blocks.DEAD_BRAIN_CORAL_FAN, Blocks.BRAIN_CORAL_FAN),
-                        Map.entry(Blocks.DEAD_TUBE_CORAL_FAN, Blocks.TUBE_CORAL_FAN),
-                        Map.entry(Blocks.DEAD_HORN_CORAL_FAN, Blocks.HORN_CORAL_FAN),
-                        //活珊瑚墙扇转死珊瑚墙扇
-                        Map.entry(Blocks.TUBE_CORAL_WALL_FAN, Blocks.DEAD_TUBE_CORAL_WALL_FAN),
-                        Map.entry(Blocks.BRAIN_CORAL_WALL_FAN, Blocks.DEAD_BRAIN_CORAL_WALL_FAN),
-                        Map.entry(Blocks.BUBBLE_CORAL_WALL_FAN, Blocks.DEAD_BUBBLE_CORAL_WALL_FAN),
-                        Map.entry(Blocks.FIRE_CORAL_WALL_FAN, Blocks.DEAD_FIRE_CORAL_WALL_FAN),
-                        Map.entry(Blocks.HORN_CORAL_WALL_FAN, Blocks.DEAD_HORN_CORAL_WALL_FAN),
-                        //死珊瑚墙扇转活珊瑚墙扇
-                        Map.entry(Blocks.DEAD_FIRE_CORAL_WALL_FAN, Blocks.FIRE_CORAL_WALL_FAN),
-                        Map.entry(Blocks.DEAD_BUBBLE_CORAL_WALL_FAN, Blocks.BUBBLE_CORAL_WALL_FAN),
-                        Map.entry(Blocks.DEAD_BRAIN_CORAL_WALL_FAN, Blocks.BRAIN_CORAL_WALL_FAN),
-                        Map.entry(Blocks.DEAD_TUBE_CORAL_WALL_FAN, Blocks.TUBE_CORAL_WALL_FAN),
-                        Map.entry(Blocks.DEAD_HORN_CORAL_WALL_FAN, Blocks.HORN_CORAL_WALL_FAN)
-                );
+
         Block newBlock = coralDeadAlive.get(block);
         if(newBlock == null){return false;} //没这句其余所有的空手右键功能都会失效，因为没有对应的转换方块
         //以新方块的默认状态为底，把原状态里的属性（WATERLOGGED、FACING等）尽量拿过来
