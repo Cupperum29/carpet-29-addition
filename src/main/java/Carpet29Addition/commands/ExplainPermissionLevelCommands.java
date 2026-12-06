@@ -15,7 +15,6 @@ public class ExplainPermissionLevelCommands implements CommandRegistrar //注册
         dispatcher.register
                 (
                         Commands.literal("explainPermissionLevel")//指令：/explainPermissionLevel
-                                .requires(Requires::opCanUse)
                                 .executes(context ->
                                 {
                                     //打印翻译键"carpet29Addition.command.explainPermissionLevel.success"对应的文本
