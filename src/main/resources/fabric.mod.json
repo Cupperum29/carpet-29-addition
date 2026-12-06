@@ -16,7 +16,6 @@
   "environment": "*",
   "entrypoints":
   {
-    "fabric-datagen": ["Carpet29Addition.client.Carpet29AdditionDataGenerator"],
     "client": ["Carpet29Addition.client.Carpet29AdditionClient"],
     "main": ["Carpet29Addition.Carpet29AdditionServer"]
   },
