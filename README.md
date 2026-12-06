@@ -105,7 +105,7 @@
   - 默认值：`关闭（false）`
   - 功能：遍历假人右键[n,m]gt所有的间隔p次，可随时查询遍历进度和终止遍历
   - 指令：
-    - `/inputIntervalIterator fakePlayerUse <假人名> <beginInterval> <endInterval> <useTimes>` -> 假人右键间隔遍历[beginInterval,endInterval]，共useTimes次
+    - `/inputIntervalIterator fakePlayerUse <假人名> <beginInterval> <endInterval> <useTimes>` -> 假人右键间隔遍历[beginInterval,endInterval]，每个间隔遍历useTimes次
     - `/inputIntervalIterator fakePlayerUse stop ?<假人名>` -> 停止所有假人右键间隔遍历，有假人名则只停止该假人的遍历进度
     - `/inputIntervalIterator fakePlayerUse status ?<假人名>` -> 查询所有假人右键间隔遍历进度，有假人名则只查询该假人的遍历进度\
   *命令方块仅可使用stop和status指令，创建遍历需要op玩家权限*
@@ -140,5 +140,19 @@
   - 分类：`29`、`特性`
   - 默认值：`关闭（false）`
   - 功能：TNT硫方怪不会被岩浆块、带岩浆块的硫方怪、火焰引爆，但仍然会被打火石直接点燃
+- **诸葛连弩（ZhugeCrossbow）**
+  - 分类：`29`、`特性`
+  - 默认值：`关闭（false）`
+  - 功能：弩的蓄力时间缩短为0
+- **宝库无冷却（vaultNoCooldown）**
+  - 分类：`29`、`特性`
+  - 默认值：`关闭（false）`
+  - 功能：删去宝库的对玩家的冷却和自身的动画冷却\
+  弹出物品分为5波，每波都至少需要1gt，因此仍然有5gt的冷却，再加上unlocking阶段的1gt，总共6gt\
+  搭配IGNY拓展的”瞬间宝库生成战利品规则“,可真正实现无冷却
+- **开启宝库不消耗钥匙（noTrialKeyConsumption）**
+  - 分类：`29`、`特性`
+  - 默认值：`关闭（false）`
+  - 功能：开启宝库不会消耗钥匙
 ### 闪烁标语
 添加了150+条梗闪烁标语，涵盖动漫梗、古诗词经典、游戏梗、影视名场面、网络热梗等诸多领域
