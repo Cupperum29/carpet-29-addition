@@ -155,4 +155,10 @@ public class RegistrationRules
             //默认严格模式，strict = false时才是建议项
          )
     public static String botGameMode = "false"; // 默认关闭
+
+    //大宗物品计数器
+    @Rule(
+            categories = {"29", FEATURE, STORAGE_TECH}
+         )
+    public static boolean bulkItemCounter = true; // 默认开启
 }
