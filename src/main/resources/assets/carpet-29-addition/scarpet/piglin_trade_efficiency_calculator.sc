@@ -249,7 +249,7 @@ __config() ->
                              print(player(), format('w ' + count + '猪的', global_color:item + ' ' + global_name:item, 'w 的理论平均效率为' + str('%.1f', eff) +'/h'));
                             ),
                           (
-                           if(item == dried_ghast),(print(player(), format('w ‼️1.21.6以下没有',global_color:item + ' 失水恶魂', 'w ‼️'))),
+                           if(item == 'dried_ghast'),(print(player(), format('w ‼️1.21.6以下没有',global_color:item + ' 失水恶魂', 'w ‼️'))),
                            //谁会在没有失水恶魂的版本算失水恶魂的效率啊
                            ( 
                            print(player(), format('w 当前的游戏版本为1.16.2~1.21.5'));
