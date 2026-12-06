@@ -5,11 +5,12 @@
   "compatibilityLevel": "JAVA_25",
   "mixins": [
     "GamemodeCommandSyncMixin",
+    "HarmlessPillagersMixin",
     "HopperCounterCalculateBoxLoaderMixin",
     "HopperCounterParseBoxTypeMixin",
     "inputIntervalIteratorServerPlayerMixin",
     "NCUpdateDetectorMixin",
-    "NoKeyConsumptionMixin",
+    "NoTrialKeyConsumptionMixin",
     "PhantomIgnorePlayerMixin",
     "SafeTntSulfurCubeMixin",
     "ShovelRightClickToDirtMixin",

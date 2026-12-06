@@ -25,7 +25,7 @@
   "carpet.rule.hopperCounterCalculateBoxLoader.desc": "漏斗计数器输出结果的同时计算打包机的数量",
   "carpet.rule.hopperCounterCalculateBoxLoader.extra.0": "需要启用规则漏斗计数器\n/counter <box_loader_rate> -> （所有漏斗计数器）在物品条目的后面加上打包机的数量\n/counter <color> <box_loader_rate> -> （指定颜色的漏斗计数器）在物品条目的后面加上打包机的数量",
   //铲子右键点击土块变成泥土
-  "carpet.rule.shovelRightClickToDirt.name": "铲子右击土径变成泥土",
+  "carpet.rule.shovelRightClickToDirt.name": "铲子右键土径变成泥土",
   "carpet.rule.shovelRightClickToDirt.desc": "生存模式下，铲子右键点击土径方块，把土径变成泥土",
   //空手右键切换珊瑚类死活
   "carpet.rule.switchBetweenLiveAndDeadCorals.name": "右键切换珊瑚类死活",
@@ -75,6 +75,9 @@
   //开启宝库不消耗钥匙
   "carpet.rule.noTrialKeyConsumption.name": "开启宝库不消耗钥匙",
   "carpet.rule.noTrialKeyConsumption.desc": "开启宝库不会消耗钥匙",
+  //无害的掠夺者
+  "carpet.rule.harmlessPillagers.name": "无害的掠夺者",
+  "carpet.rule.harmlessPillagers.desc": "掠夺者生成时不会携带弩",
   //命令
   // /explainPermissionLevel
   "Carpet29Addition.command.ExplainPermissionLevel.success": "§l=============================================§r\n权限等级\n§7§l·§r§a等级0§r：普通玩家，无作弊权限，受出生点保护限制，无作弊权限，只能用/tell、/me等基础信息类命令\n§7§l·§r§b等级1§r：主持人，不受世界出生点保护的限制，其余与普通玩家无异\n§7§l·§r§e等级2§r：游戏管理员，不受世界出生点保护的限制，允许使用/tp、/give等作弊命令\n§7§l·§r§6等级3§r：服务器管理员，允许使用/kick、/ban等多人游戏管理相关命令\n§7§l·§r§c等级4§r：服主，允许使用所有命令，如/stop、/save-all\n§l=============================================§r",

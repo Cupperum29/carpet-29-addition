@@ -24,11 +24,11 @@ public abstract class NoTrialKeyConsumptionMixin
                                     target = "Lnet/minecraft/world/item/ItemStack;consume(ILnet/minecraft/world/entity/LivingEntity;)V"
                             )
             )
-    private static void noKeyConsumption(ItemStack stack, int amount, LivingEntity entity, Operation<Void> original)
+    private static void noKeyConsumption(ItemStack stack, int amount, LivingEntity owner, Operation<Void> original)
     {
         if (!RegistrationRules.noTrialKeyConsumption)
         {
-            original.call();
+            original.call(stack, amount, owner);
         }
     }
 

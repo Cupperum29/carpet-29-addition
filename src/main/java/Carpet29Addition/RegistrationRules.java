@@ -33,7 +33,7 @@ public class RegistrationRules
 
     //容器进脏报警器
     @Rule(
-            categories = {"29", STORAGE_TECH, CALCULATOR, SCARPET,CREATIVE,EXPERIMENTAL},
+            categories = {"29", STORAGE_TECH, CALCULATOR, SCARPET, CREATIVE, EXPERIMENTAL},
             appSource = "item_alarm_for_container"
          )
     public static boolean itemAlarmForContainer = false; // 默认关闭
@@ -47,7 +47,7 @@ public class RegistrationRules
 
     //漏斗计数器计算打包机数量
     @Rule(
-            categories = {"29", STORAGE_TECH, CREATIVE,FEATURE}
+            categories = {"29", STORAGE_TECH, CREATIVE, FEATURE}
          )
     public static boolean hopperCounterCalculateBoxLoader = false; // 默认关闭
 
@@ -141,4 +141,10 @@ public class RegistrationRules
             categories = {"29", FEATURE}
          )
     public static boolean noTrialKeyConsumption = false; // 默认关闭
+
+    //无害的掠夺者
+    @Rule(
+            categories = {"29", FEATURE}
+         )
+    public static boolean harmlessPillagers = false; // 默认关闭
 }
