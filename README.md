@@ -54,7 +54,7 @@
       - 获取当前周期：`/item_alarm_for_container cycle` -> 获取当前检测周期
 - **打包机数量计算器（boxLoaderAmountCalculator）**
   - 分类：`29`、`储电`、`计算器`、`Scarpet脚本语言`
-  - 默认值：`关闭（false）`
+  - 默认值：`开启（true）`
   - 脚本名：`box_loader_amount_calculator.sc`
   - 功能：
     - 根据物品的效率（单位：个/h）算出所需的打包机的倍速（尽量取大）和打包机数量
@@ -115,7 +115,7 @@
   - 功能：计算指定范围内所有容器的容量总和
   - 指令：
     - `/containerCapacityCalculator <角点1> <角点2> ?<堆叠数量> ?shulker` -> 计算指定范围内的容器容量总和
-    - `/containerCapacityCalculator litematica ?<堆叠数量> ?shulker` -> 计算投影选框范围内容器容量总和（仅单人游戏可用）\
+    - `/containerCapacityCalculator litematica ?<堆叠数量> ?shulker` -> 计算投影选框范围内容器容量总和\
       有stack_size则按照指定堆叠数量的物品计算，默认堆叠数量为64\
       有shulker则计算能装多少盒装物品（由于无法盒套盒，因此不考虑盒子中的盒装物品），无则计算能装多少散货
 - **TNT不会被其他TNT引燃（tntImmuneToOtherTntIgnition）**
