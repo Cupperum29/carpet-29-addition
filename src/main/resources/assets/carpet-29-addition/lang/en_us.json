@@ -73,8 +73,8 @@
   "carpet.rule.vaultNoCooldown.extra.0": "The drops are ejected in 5 waves, and each wave requires at least 1gt, so there is still a 5gt cooldown; together with the 1gt of the unlocking phase, that makes 6gt in total",
   "carpet.rule.vaultNoCooldown.extra.1": "Combined with the instant vault loot generation rule from the igny extension, a true zero cooldown can be achieved",
   //Opening a vault does not consume a key
-  "carpet.rule.noKeyConsumption.name": "Opening Vaults Does Not Consume Keys",
-  "carpet.rule.noKeyConsumption.desc": "Opening a vault does not consume a key",
+  "carpet.rule.noTrialKeyConsumption.name": "Opening Vaults Does Not Consume Keys",
+  "carpet.rule.noTrialKeyConsumption.desc": "Opening a vault does not consume a key",
 //Commands
   // /explainPermissionLevel
   "Carpet29Addition.command.ExplainPermissionLevel.success": "§l=============================================§r\nPermission level\n§7§l·§r§aLevel 0§r: Normal player, no cheat permissions, restricted by spawn protection, no cheat permissions, can only use basic information commands such as /tell and /me\n§7§l·§r§bLevel 1§r: Moderator, not restricted by spawn protection, otherwise the same as a normal player\n§7§l·§r§eLevel 2§r: Game master, not restricted by worldspawnpoiont protection, allowed to use cheat commands such as /tp and /give\n§7§l·§r§6Level 3§r: Server admin, allowed to use multiplayer management commands such as /kick and /ban\n§7§l·§r§cLevel 4§r: Server owner, allowed to use all commands, such as /stop and /save-all\n§l=============================================§r",

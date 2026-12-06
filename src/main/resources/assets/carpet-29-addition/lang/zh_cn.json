@@ -73,8 +73,8 @@
   "carpet.rule.vaultNoCooldown.extra.0": "弹出物品分为5波，每波都至少需要1gt，因此仍然有5gt的冷却，再加上unlocking阶段的1gt，总共6gt",
   "carpet.rule.vaultNoCooldown.extra.1": "搭配IGNY拓展的”瞬间宝库生成战利品规则“,可真正实现无冷却",
   //开启宝库不消耗钥匙
-  "carpet.rule.noKeyConsumption.name": "开启宝库不消耗钥匙",
-  "carpet.rule.noKeyConsumption.desc": "开启宝库不会消耗钥匙",
+  "carpet.rule.noTrialKeyConsumption.name": "开启宝库不消耗钥匙",
+  "carpet.rule.noTrialKeyConsumption.desc": "开启宝库不会消耗钥匙",
   //命令
   // /explainPermissionLevel
   "Carpet29Addition.command.ExplainPermissionLevel.success": "§l=============================================§r\n权限等级\n§7§l·§r§a等级0§r：普通玩家，无作弊权限，受出生点保护限制，无作弊权限，只能用/tell、/me等基础信息类命令\n§7§l·§r§b等级1§r：主持人，不受世界出生点保护的限制，其余与普通玩家无异\n§7§l·§r§e等级2§r：游戏管理员，不受世界出生点保护的限制，允许使用/tp、/give等作弊命令\n§7§l·§r§6等级3§r：服务器管理员，允许使用/kick、/ban等多人游戏管理相关命令\n§7§l·§r§c等级4§r：服主，允许使用所有命令，如/stop、/save-all\n§l=============================================§r",

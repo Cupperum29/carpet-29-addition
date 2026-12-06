@@ -1,6 +1,7 @@
 package Carpet29Addition;
 
 import Carpet29Addition.validators.NCUpdateDetectorBroadcastRadiusValidator;
+
 import carpet.api.settings.*;
 
 import static carpet.api.settings.RuleCategory.*;
@@ -139,5 +140,5 @@ public class RegistrationRules
     @Rule(
             categories = {"29", FEATURE}
          )
-    public static boolean noKeyConsumption = false; // 默认关闭
+    public static boolean noTrialKeyConsumption = false; // 默认关闭
 }
