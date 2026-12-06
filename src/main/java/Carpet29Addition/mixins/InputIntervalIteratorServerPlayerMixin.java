@@ -27,7 +27,7 @@ import java.util.Locale;
 // 但是schedule不能终止计划中的遍历，想要停下只能把假人下了，重新上线他仍然会继续遍历
 //因此换一种方法
 @Mixin(ServerPlayer.class)
-public abstract class inputIntervalIteratorServerPlayerMixin implements InputIntervalIteratorInterface
+public abstract class InputIntervalIteratorServerPlayerMixin implements InputIntervalIteratorInterface
 {
     @Unique
     private int totalTime = 0;//遍历所需的总时长，用于后面输出遍历进度
