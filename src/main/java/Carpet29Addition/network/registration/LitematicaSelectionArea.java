@@ -2,6 +2,7 @@ package Carpet29Addition.network.registration;
 
 import Carpet29Addition.commands.ContainerCapacityCalculatorCommands;
 import Carpet29Addition.network.NetworkRegistrar;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.BlockPos;
@@ -86,12 +87,18 @@ public class LitematicaSelectionArea implements NetworkRegistrar
 
                             context.server().execute
                                     (()
-                                            -> ContainerCapacityCalculatorCommands.finishCapacityCalc
-                                            (
-                                                    player,
-                                                    payload.pos1(),
-                                                    payload.pos2()
-                                            )
+                                            -> {
+                                                try {
+                                                    ContainerCapacityCalculatorCommands.finishCapacityCalc
+                                                    (
+                                                            player,
+                                                            payload.pos1(),
+                                                            payload.pos2()
+                                                    );
+                                                } catch (CommandSyntaxException e) {
+                                                    throw new RuntimeException(e);
+                                                }
+                                            }
                                     );
                         }
                 );
