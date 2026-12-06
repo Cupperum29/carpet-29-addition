@@ -9,7 +9,7 @@
     "HarmlessPillagersMixin",
     "HopperCounterCalculateBoxLoaderMixin",
     "HopperCounterParseBoxTypeMixin",
-    "inputIntervalIteratorServerPlayerMixin",
+    "InputIntervalIteratorServerPlayerMixin",
     "NCUpdateDetectorMixin",
     "NoTrialKeyConsumptionMixin",
     "PhantomIgnorePlayerMixin",
@@ -17,10 +17,9 @@
     "ShovelRightClickToDirtMixin",
     "SnowGolemImmuneMeltingMixin",
     "SwitchBetweenLiveAndDeadCoralsMixin",
-    "tntImmuneToOtherTntIgnitionMixin",
+    "TntImmuneToOtherTntIgnitionMixin",
     "ZhugeCrossbowMixin",
-    "vaultNoCooldown.VaultNoCooldownVaultBlockMixin",
-    "vaultNoCooldown.VaultNoCooldownVaultServerDataMixin"
+    "VaultNoCooldownVaultServerDataMixin"
   ],
   "injectors": {
     "defaultRequire": 1
