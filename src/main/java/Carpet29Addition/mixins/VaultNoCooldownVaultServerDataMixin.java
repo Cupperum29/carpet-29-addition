@@ -1,4 +1,4 @@
-package Carpet29Addition.mixins.vaultNoCooldown;
+package Carpet29Addition.mixins;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 
@@ -33,7 +33,6 @@ public class VaultNoCooldownVaultServerDataMixin
         {
             //暂停所有动画冷却
             //弹出物品分为5波，每波都至少需要1gt，因此仍然有5gt的冷却，再加上unlocking阶段的1gt，总共6gt，搭配igny的‘瞬间宝库生成战利品规则’，可真正实现无冷却
-            long stateUpdatingResumesAt = 0;
             ci.cancel();
         }
     }
