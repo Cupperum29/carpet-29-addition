@@ -78,6 +78,9 @@
   //Harmless pillager
   "carpet.rule.harmlessPillagers.name": "Harmless Pillagers",
   "carpet.rule.harmlessPillagers.desc": "Pillagers spawn without crossbow",
+  //Default game mode of fake players
+  "carpet.rule.botGameMode.name": "Fake Player Default Game Mode",
+  "carpet.rule.botGameMode.desc": "When this rule is enabled, the default game mode of fake players is specified by this rule",
 //Commands
   // /explainPermissionLevel
   "Carpet29Addition.command.ExplainPermissionLevel.success": "§l=============================================§r\nPermission level\n§7§l·§r§aLevel 0§r: Normal player, no cheat permissions, restricted by spawn protection, no cheat permissions, can only use basic information commands such as /tell and /me\n§7§l·§r§bLevel 1§r: Moderator, not restricted by spawn protection, otherwise the same as a normal player\n§7§l·§r§eLevel 2§r: Game master, not restricted by worldspawnpoiont protection, allowed to use cheat commands such as /tp and /give\n§7§l·§r§6Level 3§r: Server admin, allowed to use multiplayer management commands such as /kick and /ban\n§7§l·§r§cLevel 4§r: Server owner, allowed to use all commands, such as /stop and /save-all\n§l=============================================§r",

@@ -147,4 +147,12 @@ public class RegistrationRules
             categories = {"29", FEATURE}
          )
     public static boolean harmlessPillagers = false; // 默认关闭
+
+    //假人默认游戏模式
+    @Rule(
+            categories = {"29", FEATURE},
+            options ={"false","survival","creative","adventure","spectator"}
+            //默认严格模式，strict = false时才是建议项
+         )
+    public static String botGameMode = "false"; // 默认关闭
 }
