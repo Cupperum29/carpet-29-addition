@@ -71,7 +71,7 @@
   "carpet.rule.vaultNoCooldown.name": "宝库无冷却",
   "carpet.rule.vaultNoCooldown.desc": "删去宝库的对玩家的冷却和自身的动画冷却",
   "carpet.rule.vaultNoCooldown.extra.0": "弹出物品分为5波，每波都至少需要1gt，因此仍然有5gt的冷却，再加上unlocking阶段的1gt，总共6gt",
-  "carpet.rule.vaultNoCooldown.extra.1": "搭配IGNY拓展的”瞬间宝库生成战利品规则“,可真正实现无冷却",
+  "carpet.rule.vaultNoCooldown.extra.1": "搭配IGNY拓展的”瞬间宝库生成战利品“规则,可真正实现无冷却",
   //开启宝库不消耗钥匙
   "carpet.rule.noTrialKeyConsumption.name": "开启宝库不消耗钥匙",
   "carpet.rule.noTrialKeyConsumption.desc": "开启宝库不会消耗钥匙",
