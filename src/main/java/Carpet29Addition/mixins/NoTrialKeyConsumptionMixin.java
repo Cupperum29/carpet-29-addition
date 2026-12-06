@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(VaultBlockEntity.Server.class)
-public abstract class NoKeyConsumptionMixin
+public abstract class NoTrialKeyConsumptionMixin
 {
     @WrapOperation
             (

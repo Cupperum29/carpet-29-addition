@@ -36,7 +36,7 @@ public abstract class GamemodeCommandSyncMixin
     private void carpet_29_addition$resyncCommandsOnGameModeChange(GameType mode, CallbackInfoReturnable<Boolean> cir)
     {
         if (!cir.getReturnValueZ()) return;//游戏模式没有真的变化，不用重发
-        ServerPlayer self = (ServerPlayer)(Object)this;
+        ServerPlayer self = (ServerPlayer)(Object)this;//这里的报错不用管
         if (self.connection == null) return;//登录读档阶段玩家还没挂上连接，登录流程自己会下发指令树
         this.server.getCommands().sendCommands(self);//重发指令树，让取决于创造模式的指令即时显隐
     }

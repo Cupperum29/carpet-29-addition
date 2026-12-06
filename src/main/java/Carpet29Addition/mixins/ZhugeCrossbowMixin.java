@@ -16,8 +16,5 @@ public abstract class ZhugeCrossbowMixin extends ProjectileWeaponItem
     public ZhugeCrossbowMixin(Properties properties) {super(properties);}
 
     @ModifyReturnValue(method = "getChargeDuration", at = @At("RETURN"))
-    private static int modifyChargeDuration(int original)
-    {
-        return ZhugeCrossbow ? 0 : original;
-    }
+    private static int modifyChargeDuration(int original) {return ZhugeCrossbow ? 0 : original;}
 }
