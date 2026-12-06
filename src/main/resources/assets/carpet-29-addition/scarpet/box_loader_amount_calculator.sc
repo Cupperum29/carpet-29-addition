@@ -92,11 +92,11 @@ calc_box_loader(item_efficiency) ->
          (
            print_box_loader_amount(item_efficiency, global_box_loader_rate:(_));
            break();
-         ),
-         print_box_loader_amount(item_efficiency, global_box_loader_rate:(4))
+         )
        );
      )
     );
+    print_box_loader_amount(item_efficiency, global_box_loader_rate:(5));
 );
 //根据物品的效率和打包机的倍速算出所需的打包机数量
 print_box_loader_amount(item_efficiency, box_loader_rate) ->
