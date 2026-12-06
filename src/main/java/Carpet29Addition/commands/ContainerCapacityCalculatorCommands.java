@@ -142,17 +142,17 @@ public class ContainerCapacityCalculatorCommands implements CommandRegistrar
     private static final Set<Integer> legalStackSize = Set.of(1, 16, 64);//合法的堆叠数量
     private static final SimpleCommandExceptionType illegalStackSizeException = new SimpleCommandExceptionType(Component.literal("堆叠数量只能是1、16、64！"));
 
-    public void stackSizeValidator(int stackSize)
+    public void stackSizeValidator (int stackSize) throws CommandSyntaxException
     {
-        if (!legalStackSize.contains(stackSize))
-            try //验证输入的堆叠数量是否合法
-            {
-                throw illegalStackSizeException.create();//这里不需要return 0
-            }
-            catch (CommandSyntaxException e)
-            {
-                throw new IllegalArgumentException(e);
-            }
+        if (!legalStackSize.contains(stackSize))throw illegalStackSizeException.create();
+//            try //验证输入的堆叠数量是否合法
+//            {
+//                throw illegalStackSizeException.create();//这里不需要return 0
+//            }
+//            catch (CommandSyntaxException e)
+//            {
+//                throw new IllegalArgumentException(e);
+//            }
     }
 
     //只统计当前方块的槽位数量，不统计实体的槽位，并且让大箱子只返回27而不是54，避免重复计算
@@ -203,10 +203,9 @@ public class ContainerCapacityCalculatorCommands implements CommandRegistrar
         return totalInventorySize;
     }
     //指令方法，计算范围内所有容器的容量总和，考虑堆叠数量和是否为潜影盒模式
-    public int getCapacity(CommandSourceStack source, BlockPos posFrom, BlockPos posTo, int stackSize, boolean shulker)
-    {
+    public int getCapacity(CommandSourceStack source, BlockPos posFrom, BlockPos posTo, int stackSize, boolean shulker) throws CommandSyntaxException {
         stackSizeValidator(stackSize);
-        int totalCapacity = getTotalInventorySize(source, posFrom, posTo, shulker)
+        long totalCapacity = (long) getTotalInventorySize(source, posFrom, posTo, shulker)
                             * stackSize
                             * (shulker ? ShulkerBoxBlockEntity.CONTAINER_SIZE : 1);//三元表达式true在前false在后
         source.sendSuccess(() ->
@@ -235,21 +234,16 @@ public class ContainerCapacityCalculatorCommands implements CommandRegistrar
         ServerPlayNetworking.send(player, new LitematicaSelectionArea.RequestPosPayload());//发包告诉客户端我要你投影选区的两个角点
         //把指令的参数存好，等客户端发回来再计算
         PENDING.put(player.getUUID(), new Pending(stackSize, shulker));//.put()是直接替换value
-        return 1;
         //这里只发包不进行计算，不然会只会计算第一个发包的玩家给的数据
-//        //从网络包中获取选区角点
-//        BlockPos pos1 = box.getPos1();
-//        BlockPos pos2 = box.getPos2();
-//        return getCapacity(source, area.pos1(), area.pos2(), stackSize, Shulker);
+        return 1;
     }
     //把指令的参数存好，等客户端发回来再计算
-    private record Pending(int stackSize, boolean shulker) {}
+    public record Pending(int stackSize, boolean shulker) {}
     //指令的参数区分玩家
-    private static final Map<UUID, Pending> PENDING = new HashMap<>();
-    //由 LitematicaSelectionArea#registerServerReceivers 回调：客户端把投影选区的角点发回来了，
+    public static final Map<UUID, Pending> PENDING = new HashMap<>();
+    //由LitematicaSelectionArea#registerServerReceivers回调：客户端把投影选区的角点发回来了，
     //取出指令发包时暂存在 PENDING 里的参数（stackSize 和 shulker），完成容量计算
-    public static void finishCapacityCalc(ServerPlayer player, BlockPos pos1, BlockPos pos2)
-    {
+    public static void finishCapacityCalc(ServerPlayer player, BlockPos pos1, BlockPos pos2) throws CommandSyntaxException {
         Pending pending = PENDING.remove(player.getUUID());
         if (pending == null) return;
         //这里的player是SeverPlayer类，方法需要CommandSourceStack类，要用createCommandSourceStack()把SeverPlayer类转换为CommandSourceStack类
