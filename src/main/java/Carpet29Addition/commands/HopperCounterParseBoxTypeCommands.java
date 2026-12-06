@@ -1,6 +1,7 @@
 package Carpet29Addition.commands;
 
 import Carpet29Addition.RegistrationRules;
+import Carpet29Addition.commands.validators.Requires;
 import Carpet29Addition.utils.CommandRegistrar;
 import Carpet29Addition.utils.rules.HopperCounterParseBoxTypeInterface;
 
@@ -31,6 +32,7 @@ public class HopperCounterParseBoxTypeCommands implements CommandRegistrar
                 .requires(c
                 -> RegistrationRules.hopperCounterParseBoxType //需要规则和前置规则开启
                 && CarpetSettings.hopperCounters
+                && Requires.canUse(c) //仅限能作弊的玩家使用
         ).executes(c-> listAll(c.getSource()));
         for(DyeColor color : DyeColor.values())
         {
