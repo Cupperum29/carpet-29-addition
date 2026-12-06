@@ -135,7 +135,7 @@ global_is_less = false;
       inventory_size(pos), //限制循环次数防止死循环
       if
       (
-        inventory_get(pos, slot) != null && inventory_get(pos, slot) != item,  //判断是否为非空非白名单物品
+        inventory_get(pos, slot) != null && inventory_get(pos, slot):0 != item:0,  //判断是否为非空非白名单物品
         (
           print(player(),format('#fff98b 在第'+tick_time()+'游戏刻,位于'+ pos +'的容器中进入'+ item_display_name(inventory_get(pos, slot):0) + '！'));
           print(player(),format('w 容器进脏警报器（白名单）已停止。'));
