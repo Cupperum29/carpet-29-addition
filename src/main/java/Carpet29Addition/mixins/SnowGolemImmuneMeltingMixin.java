@@ -40,6 +40,6 @@ public abstract class SnowGolemImmuneMeltingMixin extends AbstractGolem
     @ModifyReturnValue(method = "isSensitiveToWater", at = @At("RETURN"),require = 1)
     private boolean water(boolean original)
     {
-        return !snowGolemImmuneMelting; //免疫水true -> 对水敏感false，因此要取反
+        return !snowGolemImmuneMelting && original; //免疫水true -> 对水敏感false，因此要取反
     }
 }
