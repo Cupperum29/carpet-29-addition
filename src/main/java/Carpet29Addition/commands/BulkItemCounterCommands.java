@@ -2,6 +2,7 @@ package Carpet29Addition.commands;
 
 import Carpet29Addition.RegistrationRules;
 import Carpet29Addition.commands.validators.Requires;
+import Carpet29Addition.network.registration.LitematicaSelectionArea;
 import Carpet29Addition.utils.CommandRegistrar;
 
 import carpet.utils.Messenger;
@@ -14,6 +15,9 @@ import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
 import it.unimi.dsi.fastutil.objects.Object2LongLinkedOpenHashMap;
 import it.unimi.dsi.fastutil.objects.Object2LongMap;
 
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+
+import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
 import net.minecraft.core.BlockPos;
@@ -21,6 +25,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
 import net.minecraft.network.chat.TextColor;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
@@ -29,8 +34,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.ShulkerBoxBlockEntity;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
 import static Carpet29Addition.helpers.ContainerCounterHelper.getContainerFromBoxItem;
 import static carpet.helpers.HopperCounter.guessColor;
@@ -49,22 +53,21 @@ public class BulkItemCounterCommands implements CommandRegistrar
     {
         LiteralArgumentBuilder<CommandSourceStack> bulkItemCounterCommands = literal("counterContainers")
                 .requires(c -> RegistrationRules.bulkItemCounter && Requires.opCanUse(c));
-        //盒模式
+        //坐标模式
         bulkItemCounterCommands
                 .then(argument("from", BlockPosArgument.blockPos())
                                 .then(argument("to", BlockPosArgument.blockPos())
-                                        .executes
-                                                (c -> countTotalItem
-                                                                (
-                                                                        c.getSource(),
-                                                                        BlockPosArgument.getLoadedBlockPos(c, "from"),
-                                                                        BlockPosArgument.getLoadedBlockPos(c, "to"),
-                                                                        false,
-                                                                        false
-                                                                )
+                                        .executes(c -> countTotalItemPos
+                                                        (
+                                                                c.getSource(),
+                                                                BlockPosArgument.getLoadedBlockPos(c, "from"),
+                                                                BlockPosArgument.getLoadedBlockPos(c, "to"),
+                                                                false,
+                                                                false
+                                                        )
                                                 )
                                         .then(literal("listAll")
-                                                .executes(c ->countTotalItem
+                                                .executes(c -> countTotalItemPos
                                                         (
                                                                 c.getSource(),
                                                                 BlockPosArgument.getLoadedBlockPos(c, "from"),
@@ -75,7 +78,7 @@ public class BulkItemCounterCommands implements CommandRegistrar
                                                          )
                                              )
                                         .then(literal("shulker")
-                                                        .executes(c -> countTotalItem
+                                                        .executes(c -> countTotalItemPos
                                                                 (
                                                                         c.getSource(),
                                                                         BlockPosArgument.getLoadedBlockPos(c, "from"),
@@ -85,7 +88,7 @@ public class BulkItemCounterCommands implements CommandRegistrar
                                                                 )
                                                                  )
                                                 .then(literal("listAll")
-                                                        .executes(c ->countTotalItem
+                                                        .executes(c -> countTotalItemPos
                                                                 (
                                                                         c.getSource(),
                                                                         BlockPosArgument.getLoadedBlockPos(c, "from"),
@@ -93,23 +96,66 @@ public class BulkItemCounterCommands implements CommandRegistrar
                                                                         true,
                                                                         true
                                                                 )
-                                                             )
+                                                                 )
                                                     )
                                              )
-                        )
+                                     )
                     );
+        //投影选框模式
+        bulkItemCounterCommands
+                .then(
+                        literal("litematica")
+                                .executes(c -> countTotalItemLitematica
+                                        (
+                                                c.getSource(),
+                                                false,
+                                                false
+                                        )
+                                         )
+                                .then(literal("listAll")
+                                        .executes(c -> countTotalItemLitematica
+                                                (
+                                                        c.getSource(),
+                                                        false,
+                                                        true
+                                                )
+                                                 )
+                                     )
+                                .then(literal("shulker")
+                                        .executes(c -> countTotalItemLitematica
+                                                (
+                                                        c.getSource(),
+                                                        true,
+                                                        false
+                                                )
+                                                 )
+                                        .then(literal("listAll")
+                                                .executes(c -> countTotalItemLitematica
+                                                        (
+                                                                c.getSource(),
+                                                                true,
+                                                                true
+                                                        )
+                                                         )
+                                             )
+                                     )
+                        );
         dispatcher.register(bulkItemCounterCommands);
     }
     //容器里的盒子内的各物品的数量，照搬地毯的漏斗计数器存储物品和对应数量的写法
-    private final Object2LongMap<Item> counter = new Object2LongLinkedOpenHashMap<>();
+    public final Object2LongMap<Item> counter = new Object2LongLinkedOpenHashMap<>();
     //brigadier格式的无物品提示
-    private static final SimpleCommandExceptionType noItemExceptionType
+    public static final SimpleCommandExceptionType noItemExceptionType
             = new SimpleCommandExceptionType(Component.literal("范围内的容器中没有物品！"));
     //无容器提示
-    private static final SimpleCommandExceptionType noContainerExceptionType
+    public static final SimpleCommandExceptionType noContainerExceptionType
             = new SimpleCommandExceptionType(Component.literal("范围内的没有容器！"));
-    //盒模式执行的方法
-    private int countTotalItem
+    //发包后保存的参数
+    public record Pending(boolean shulker, boolean listAll) {}
+    //指令的参数区分玩家
+    public static final Map<UUID, BulkItemCounterCommands.Pending> PENDING = new HashMap<>();
+    //坐标模式执行的方法
+    public int countTotalItemPos
     (CommandSourceStack source, BlockPos posFrom, BlockPos posTo,boolean shulker,boolean listAll)
             throws CommandSyntaxException
     {
@@ -149,7 +195,17 @@ public class BulkItemCounterCommands implements CommandRegistrar
         if(counter.isEmpty()) throw noItemExceptionType.create();
         //输出列表也参考漏斗计数器，先列出总数，然后给value降序排序，再给每个物品添加颜色，最后按一样的格式输出
         List<Component> items = new ArrayList<>();
-        items.add(Messenger.c("w 范围内物品的总数","g : " , "w " + counter.values().longStream().sum(),"g ,","w 物品类型数量","g : ","w " + counter.size()));
+        items.add
+                (
+                        Messenger.c
+                                (
+                                        "w 范围内物品的总数","g : " ,
+                                        "w " + counter.values().longStream().sum(),
+                                        "g ,",
+                                        "w 物品类型数量","g : ",
+                                        "w " + counter.size()
+                                )
+                );
         if(listAll)
         {
             items.addAll
@@ -170,17 +226,32 @@ public class BulkItemCounterCommands implements CommandRegistrar
         {
             Component message = items.get(i);
             source.sendSuccess(() -> message, false);
-            if(i == 19)
+            if(i == 31)
             {
-                source.sendSuccess(() -> Messenger.c("w 剩余","b " + (items.size()-20)), false);
+                source.sendSuccess(() -> Messenger.c("w 剩余","b " + (items.size()-32)), false);
                 break;
             }
         }
         counter.clear();
         return 1;
     }
-
-    private void countItemInBoxItem(ItemStack stack)
+    //投影模式执行的方法
+    public int countTotalItemLitematica(CommandSourceStack source,boolean shulker,boolean listAll)
+            throws CommandSyntaxException
+    {
+        ServerPlayer player = source.getPlayerOrException();//这里不用管异常，因为指令的litematica字段已经限制了只有玩家能用
+        if(!ServerPlayNetworking.canSend(player, LitematicaSelectionArea.REQUEST_POS))
+        {
+            source.sendFailure(Component.literal("安装投影模组后方可使用该指令！").withStyle(ChatFormatting.RED));
+            return 0;
+        }
+        ServerPlayNetworking.send(player, new LitematicaSelectionArea.RequestPosPayload(BulkItemCounterCommands.class.getSimpleName()));//发包告诉客户端我要你投影选区的两个角点
+        //把指令的参数存好，等客户端发回来再计算
+        PENDING.put(player.getUUID(), new Pending(shulker, listAll));//.put()是直接替换value
+        //这里只发包不进行计算，不然只会计算第一个发包的玩家给的数据
+        return 1;
+    }
+    public void countItemInBoxItem(ItemStack stack)
     {
         if(!stack.is(ItemTags.SHULKER_BOXES)) {return;}
         //是盒子就把盒子内的物品数量和物品种类加到counter里
@@ -195,7 +266,7 @@ public class BulkItemCounterCommands implements CommandRegistrar
             counter.put(item, counter.getLong(item) + slot.getCount());
         }
     }
-    private void countItemInContainer(Container container,boolean shulker)
+    public void countItemInContainer(Container container,boolean shulker)
     {
         for(ItemStack slot : container)
         {
@@ -207,5 +278,18 @@ public class BulkItemCounterCommands implements CommandRegistrar
             }
             countItemInBoxItem(slot);
         }
+    }
+    public static void finishCount(ServerPlayer player, BlockPos pos1, BlockPos pos2) throws CommandSyntaxException
+    {
+        Pending pending = PENDING.remove(player.getUUID());
+        if (pending == null) return;
+        new BulkItemCounterCommands().countTotalItemPos
+                (
+                        player.createCommandSourceStack(),
+                        pos1,
+                        pos2,
+                        pending.shulker(),
+                        pending.listAll()
+                );
     }
 }
