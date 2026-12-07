@@ -20,6 +20,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import static Carpet29Addition.helpers.ContainerCounterHelper.getContainerFromBoxItem;
+
 @Mixin(HopperCounter.class)
 public class HopperCounterParseBoxTypeMixin implements HopperCounterParseBoxTypeInterface
 {
@@ -42,7 +44,7 @@ public class HopperCounterParseBoxTypeMixin implements HopperCounterParseBoxType
             }
             //1.先找第一个有物品的槽位，将其设置为key，然后判断后面的非空槽位的物品是否跟key的物品类型相同
             //2.若任意一个槽位有与key不同的物品，说明是杂盒
-            //3.如果遍历了所有槽位都与key相等，说明纯盒
+            //3.如果遍历了所有非空槽位，其物品类型都与key相等，说明纯盒
             ItemStack key = null;
             boolean pure = true;
             for(int i =0;i<ShulkerBoxBlockEntity.CONTAINER_SIZE;i++)
@@ -77,14 +79,6 @@ public class HopperCounterParseBoxTypeMixin implements HopperCounterParseBoxType
             if(key != null && pure) boxType[4]+=stack.getCount();//第三步判断纯盒
         }
     }
-    @Unique
-    private static SimpleContainer getContainerFromBoxItem(ItemStack stack)
-    {
-        SimpleContainer container = new SimpleContainer(ShulkerBoxBlockEntity.CONTAINER_SIZE);//新建一个与潜影盒槽位数量相同的容器
-        stack.getOrDefault(DataComponents.CONTAINER,ItemContainerContents.EMPTY).copyInto(container.items);//把物品形式的盒子里的物品都“复制”到容器里
-        return container;
-    }
-
     @Override
     public int[] Carpet29Addition$boxType() {
         return this.boxType;
