@@ -75,6 +75,7 @@ public class ContainerCapacityCalculatorCommands implements CommandRegistrar
                                                                         c
                                                                                 -> getCapacity(
                                                                                          c.getSource(),//命令源，用于播报和获取维度
+                                                                                                        //用getLoadedBlockPos方法可以检查坐标所在的区块是否被加载
                                                                                          BlockPosArgument.getLoadedBlockPos(c, "from"), //角点1
                                                                                          BlockPosArgument.getLoadedBlockPos(c, "to"), //角点2
                                                                                          c.getArgument("stack_size", Integer.class),//物品是不可堆叠，16还是64堆叠
@@ -143,17 +144,7 @@ public class ContainerCapacityCalculatorCommands implements CommandRegistrar
     private static final SimpleCommandExceptionType illegalStackSizeException = new SimpleCommandExceptionType(Component.literal("堆叠数量只能是1、16、64！"));
 
     public void stackSizeValidator (int stackSize) throws CommandSyntaxException
-    {
-        if (!legalStackSize.contains(stackSize))throw illegalStackSizeException.create();
-//            try //验证输入的堆叠数量是否合法
-//            {
-//                throw illegalStackSizeException.create();//这里不需要return 0
-//            }
-//            catch (CommandSyntaxException e)
-//            {
-//                throw new IllegalArgumentException(e);
-//            }
-    }
+    {if (!legalStackSize.contains(stackSize))throw illegalStackSizeException.create();}
 
     //只统计当前方块的槽位数量，不统计实体的槽位，并且让大箱子只返回27而不是54，避免重复计算
     public int getBlockInventorySize(CommandSourceStack source, BlockPos pos, boolean shulker)
@@ -242,7 +233,7 @@ public class ContainerCapacityCalculatorCommands implements CommandRegistrar
     //指令的参数区分玩家
     public static final Map<UUID, Pending> PENDING = new HashMap<>();
     //由LitematicaSelectionArea#registerServerReceivers回调：客户端把投影选区的角点发回来了，
-    //取出指令发包时暂存在 PENDING 里的参数（stackSize 和 shulker），完成容量计算
+    //取出指令发包时暂存在PENDING里的参数（stackSize和shulker），完成容量计算
     public static void finishCapacityCalc(ServerPlayer player, BlockPos pos1, BlockPos pos2) throws CommandSyntaxException {
         Pending pending = PENDING.remove(player.getUUID());
         if (pending == null) return;
