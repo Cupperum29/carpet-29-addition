@@ -3,12 +3,12 @@ package Carpet29Addition.client.network.litematicaSelectionArea;
 import Carpet29Addition.client.network.ClientNetworkRegistrar;
 import Carpet29Addition.helpers.LitematicaSelectionHelper;
 import Carpet29Addition.network.registration.LitematicaSelectionArea;
-import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
-import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 
 import fi.dy.masa.litematica.data.DataManager;
 import fi.dy.masa.litematica.selection.AreaSelection;
 import fi.dy.masa.litematica.selection.Box;
+
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
@@ -24,7 +24,6 @@ import org.slf4j.LoggerFactory;
 public class SendPairPos implements ClientNetworkRegistrar
 {
     private static final Logger LOGGER = LoggerFactory.getLogger("carpet-29-addition");
-
     @Override
     public void registerClientReceivers()
     {
@@ -69,7 +68,7 @@ public class SendPairPos implements ClientNetworkRegistrar
                                                             player.sendSystemMessage(Component.literal("当前选区无效！").withStyle(ChatFormatting.RED));
                                                             return;
                                                         }
-                                                        ClientPlayNetworking.send(new LitematicaSelectionArea.PosPairPayload(pos1, pos2));
+                                                        ClientPlayNetworking.send(new LitematicaSelectionArea.PosPairPayload(payload.action(), pos1, pos2));
                                                     }
                                             );
                         }
