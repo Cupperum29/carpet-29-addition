@@ -10,6 +10,7 @@ import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
+
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 
 import net.minecraft.ChatFormatting;
@@ -222,10 +223,10 @@ public class ContainerCapacityCalculatorCommands implements CommandRegistrar
             source.sendFailure(Component.literal("安装投影模组后方可使用该指令！").withStyle(ChatFormatting.RED));
             return 0;
         }
-        ServerPlayNetworking.send(player, new LitematicaSelectionArea.RequestPosPayload());//发包告诉客户端我要你投影选区的两个角点
+        ServerPlayNetworking.send(player, new LitematicaSelectionArea.RequestPosPayload(ContainerCapacityCalculatorCommands.class.getSimpleName()));//发包告诉客户端我要你投影选区的两个角点
         //把指令的参数存好，等客户端发回来再计算
         PENDING.put(player.getUUID(), new Pending(stackSize, shulker));//.put()是直接替换value
-        //这里只发包不进行计算，不然会只会计算第一个发包的玩家给的数据
+        //这里只发包不进行计算，不然只会计算第一个发包的玩家给的数据
         return 1;
     }
     //把指令的参数存好，等客户端发回来再计算
@@ -234,10 +235,18 @@ public class ContainerCapacityCalculatorCommands implements CommandRegistrar
     public static final Map<UUID, Pending> PENDING = new HashMap<>();
     //由LitematicaSelectionArea#registerServerReceivers回调：客户端把投影选区的角点发回来了，
     //取出指令发包时暂存在PENDING里的参数（stackSize和shulker），完成容量计算
-    public static void finishCapacityCalc(ServerPlayer player, BlockPos pos1, BlockPos pos2) throws CommandSyntaxException {
+    public static void finishCapacityCalc(ServerPlayer player, BlockPos pos1, BlockPos pos2) throws CommandSyntaxException
+    {
         Pending pending = PENDING.remove(player.getUUID());
         if (pending == null) return;
         //这里的player是SeverPlayer类，方法需要CommandSourceStack类，要用createCommandSourceStack()把SeverPlayer类转换为CommandSourceStack类
-        new ContainerCapacityCalculatorCommands().getCapacity(player.createCommandSourceStack(), pos1, pos2, pending.stackSize(), pending.shulker());
+        new ContainerCapacityCalculatorCommands().getCapacity
+                (
+                        player.createCommandSourceStack(),
+                        pos1,
+                        pos2,
+                        pending.stackSize(),
+                        pending.shulker()
+                );
     }
 }
