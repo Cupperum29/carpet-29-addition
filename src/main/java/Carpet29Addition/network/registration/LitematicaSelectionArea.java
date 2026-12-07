@@ -1,30 +1,36 @@
 package Carpet29Addition.network.registration;
 
+import Carpet29Addition.commands.BulkItemCounterCommands;
 import Carpet29Addition.commands.ContainerCapacityCalculatorCommands;
 import Carpet29Addition.network.NetworkRegistrar;
+
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
+
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
+
 import org.jspecify.annotations.NonNull;
 
 //注册客户端给服务端传投影选区角点的网络包
-//实现 NetworkRegistrar 后由 NetworkLoader 自动扫描注册，不用再手动调用 register()
+//实现 NetworkRegistrar后由NetworkLoader自动扫描注册，不用再手动调用 register()
 public class LitematicaSelectionArea implements NetworkRegistrar
 {
     public static final String MOD_ID ="carpet-29-addition";//引入模组名，用于下面和包名拼一起防止包名重名
-
-    public record PosPairPayload(BlockPos pos1,BlockPos pos2) implements CustomPacketPayload
+    public record PosPairPayload(String action, BlockPos pos1, BlockPos pos2) implements CustomPacketPayload
     {
         //编解码规则
         public static final StreamCodec<RegistryFriendlyByteBuf, PosPairPayload> CODEC =
                 StreamCodec.composite
                         (     //编码器类型            , 取的内容
+                                ByteBufCodecs.STRING_UTF8, PosPairPayload::action,
                                 BlockPos.STREAM_CODEC, PosPairPayload::pos1,
                                 BlockPos.STREAM_CODEC, PosPairPayload::pos2,
                                 PosPairPayload::new
@@ -55,10 +61,14 @@ public class LitematicaSelectionArea implements NetworkRegistrar
 
     //空包
     //通知客户端把坐标发过来
-    public record RequestPosPayload() implements CustomPacketPayload
+    public record RequestPosPayload(String action) implements CustomPacketPayload
     {
         public static final StreamCodec<RegistryFriendlyByteBuf, RequestPosPayload> CODEC =
-                StreamCodec.unit(new RequestPosPayload());//写入滚木
+                StreamCodec.composite
+                        (
+                                ByteBufCodecs.STRING_UTF8, RequestPosPayload::action,
+                                RequestPosPayload::new
+                        );
         @Override
         //跟上面一样，也是发包时调用，获取这个通知客户端的包的包名和code
         public CustomPacketPayload.@NonNull Type<? extends CustomPacketPayload> type() {return REQUEST_POS;}
@@ -84,26 +94,27 @@ public class LitematicaSelectionArea implements NetworkRegistrar
                         (payload, context) ->
                         {
                             ServerPlayer player = context.player();
-
                             context.server().execute
-                                    (()
-                                            -> {
-                                                try {
-                                                    ContainerCapacityCalculatorCommands.finishCapacityCalc
-                                                    (
-                                                            player,
-                                                            payload.pos1(),
-                                                            payload.pos2()
-                                                    );
-                                                } catch (CommandSyntaxException e) {
-                                                    throw new RuntimeException(e);
+                                    (() ->
+                                            {
+                                                switch (payload.action())
+                                                {
+                                                    case "ContainerCapacityCalculatorCommands":
+                                                        try {ContainerCapacityCalculatorCommands.finishCapacityCalc(player, payload.pos1(), payload.pos2());}
+                                                        catch (CommandSyntaxException e) {throw new RuntimeException(e);}
+                                                        break;
+                                                    case "BulkItemCounterCommands":
+                                                        try {BulkItemCounterCommands.finishCount(player, payload.pos1(), payload.pos2());}
+                                                        catch (CommandSyntaxException e) {throw new RuntimeException(e);}
+                                                        break;
+                                                    default:
+                                                        throw new IllegalArgumentException("未知来源: " + payload.action());
                                                 }
                                             }
                                     );
                         }
                 );
     }
-
     //公开无参构造器，供 NetworkLoader 反射实例化
     public LitematicaSelectionArea(){}
 }
