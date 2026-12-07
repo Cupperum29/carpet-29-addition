@@ -24,7 +24,7 @@ import java.util.Map;
 
 import static Carpet29Addition.RegistrationRules.switchBetweenLiveAndDeadCoralsAlarm;
 
-public class CoralConvert
+public class CoralConvertHelper
 {
     //珊瑚死活转换表（Map.of最多10个参数，也就是5对键值对，下面不能直接一直写下去，得用Map.entry()）
     private static final Map<Block, Block> coralDeadAlive = Map.ofEntries

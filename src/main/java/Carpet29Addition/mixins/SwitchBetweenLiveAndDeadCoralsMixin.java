@@ -1,6 +1,6 @@
 package Carpet29Addition.mixins;
 
-import Carpet29Addition.helpers.CoralConvert;
+import Carpet29Addition.helpers.CoralConvertHelper;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayerGameMode;
@@ -38,7 +38,7 @@ public class SwitchBetweenLiveAndDeadCoralsMixin
         if (hand != InteractionHand.MAIN_HAND) {return;}//必须有这条，不然会处理副手的交互（处理右键交互的时候是循环主副手的），主手副手各一次，又切回去了
         BlockPos pos = hitResult.getBlockPos();
         BlockState state = level.getBlockState(pos);
-        if (CoralConvert.DeadAliveConvertCreative(state, level, player, hitResult)) //触发切换
+        if (CoralConvertHelper.DeadAliveConvertCreative(state, level, player, hitResult)) //触发切换
         {
             cir.setReturnValue(InteractionResult.SUCCESS);
         }

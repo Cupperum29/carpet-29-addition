@@ -2,16 +2,15 @@ package Carpet29Addition.mixins;
 
 import Carpet29Addition.RegistrationRules;
 import Carpet29Addition.utils.rules.HopperCounterParseBoxTypeInterface;
+
 import carpet.CarpetSettings;
 import carpet.helpers.HopperCounter;
 
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.level.block.entity.ShulkerBoxBlockEntity;
 
 import org.spongepowered.asm.mixin.Mixin;
