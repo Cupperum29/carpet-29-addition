@@ -161,4 +161,10 @@ public class RegistrationRules
             categories = {"29", FEATURE, STORAGE_TECH}
          )
     public static boolean bulkItemCounter = true; // 默认开启
+
+    //漏斗速测速器
+    @Rule(
+            categories = {"29", FEATURE, STORAGE_TECH}
+         )
+    public static boolean hopperSpeedSpeedometer = true; // 默认开启
 }
