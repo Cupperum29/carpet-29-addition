@@ -25,3 +25,4 @@ out/
 hs_err_pid*
 # Common working directory
 run
+/.workbuddy/memory/2026-12-05.md
