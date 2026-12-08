@@ -3,10 +3,17 @@ package Carpet29Addition.commands;
 import Carpet29Addition.RegistrationRules;
 import Carpet29Addition.commands.validators.Requires;
 import Carpet29Addition.utils.CommandRegistrar;
+
+import carpet.utils.Messenger;
+
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.world.level.block.entity.HopperBlockEntity;
+
+import java.util.Arrays;
 
 import static net.minecraft.commands.Commands.argument;
 import static net.minecraft.commands.Commands.literal;
@@ -15,7 +22,8 @@ import static net.minecraft.commands.Commands.literal;
 // 测量一个机器的平均漏斗速
 // 指令：
 //    /hopperSpeed start <capacity> ?<offset> -> 开始测量。<capacity>为测试的物品的数量，单位：个；<offset>为偏移量，单位：gt，无<offset>则默认0
-//    /hopperSpeed stop -> 停止测量，并根据前面给的<capacity>和<offset>计算出平均漏斗速并播报
+//    /hopperSpeed finish -> 完成测量，并根据前面给的<capacity>和<offset>计算出平均漏斗速并播报
+//    /hopperSpeed stop -> 强制停止测量，不计算平均漏斗速
 //    公式：平均漏斗倍速 = 物品数量 / （开始到停止经历的游戏刻数 - offset） * 漏斗冷却时间
 public class HopperSpeedSpeedometerCommands implements CommandRegistrar
 {
@@ -25,16 +33,89 @@ public class HopperSpeedSpeedometerCommands implements CommandRegistrar
         LiteralArgumentBuilder<CommandSourceStack> hopperSpeedSpeedometerCommands = literal("hopperSpeed")
                 .requires(c -> RegistrationRules.hopperSpeedSpeedometer && Requires.canUse(c));
                                                                               //开启规则并且是op或者命令方块
+        // /hopperSpeed start ~
         hopperSpeedSpeedometerCommands
                 .then
                         (
                                 literal("start")
                                         .then
-                                                (                             //限制物品数量为[1，1kw]
+                                                (                             //限制物品数量为[1，1kw]/
                                                         argument("capacity", IntegerArgumentType.integer(1, 10000000))
-                                                                .executes(c -> 0)
+                                                                .executes
+                                                                        (c ->
+                                                                                start
+                                                                                        (
+                                                                                                c.getSource(),
+                                                                                                IntegerArgumentType.getInteger(c, "capacity"),
+                                                                                                0
+                                                                                        )
+                                                                        )
+                                                                .then
+                                                                        (
+                                                                                argument("offset", IntegerArgumentType.integer())
+                                                                                        .executes(c ->
+                                                                                                start
+                                                                                                        (
+                                                                                                                c.getSource(),
+                                                                                                                IntegerArgumentType.getInteger(c, "capacity"),
+                                                                                                                IntegerArgumentType.getInteger(c, "offset")
+                                                                                                        )
+                                                                                                 )
+                                                                        )
                                                 )
                         );
+        // /hopperSpeed finish
+        hopperSpeedSpeedometerCommands
+                .then(literal("finish").executes(c -> finish(c.getSource())));
+        // /hopperSpeed stop
+        hopperSpeedSpeedometerCommands
+                .then(literal("stop").executes(c -> stop(c.getSource())));
         dispatcher.register(hopperSpeedSpeedometerCommands);
+    }
+    //用数组中分别存储{capacity,startTick,finishTick,offset}
+    final long[] measurement ={0,0,0,0};
+    //开启测量
+    public int start(CommandSourceStack c, int capacity, int offset)
+    {
+        if(Arrays.stream(measurement).anyMatch(v -> v != 0))//数组中任意一个数字不为0，说明有测量在进行
+        {
+            c.sendSuccess(() -> Messenger.c("y 当前存在未完成的测量，已自动覆盖"), false);
+        }
+        measurement[0] = capacity;
+        measurement[3] = offset;
+        measurement[1] = c.getLevel().getGameTime();
+                                       //容量为<capacity>、偏移量为<offset>的测量已开启
+        c.sendSuccess(() -> Messenger.c("y 容量为" + capacity + "、偏移量为" + offset + "的测量已开启"), false);
+        return 1;
+    }
+    //完成测量
+    public int finish(CommandSourceStack c)
+    {
+        if(measurement[0] == 0 || measurement[1] == 0 || measurement[3] == 0)
+        {
+            c.sendSuccess(() -> Messenger.c("r 请先开启测量！"), false);
+            return 0;
+        }
+        measurement[2] = c.getLevel().getGameTime();
+        long duration = measurement[2] - measurement[1];//获取经过的游戏刻数
+        if(duration < measurement[3])
+        {
+            c.sendSuccess(() -> Messenger.c("r 测量时间不足，无法计算平均漏斗倍速！"), false);
+            return 0;
+        }
+        //计算平均漏斗倍速。公式：平均漏斗倍速 = 物品数量 / （开始到停止经历的游戏刻数 - offset） * 漏斗冷却时间
+        String hopperSpeedRate = String.format
+                ("%.2f", (double) measurement[0] / (duration - measurement[3]) * HopperBlockEntity.MOVE_ITEM_SPEED);
+        c.sendSuccess(() -> Messenger.c("y 测量已完成"), false);
+        c.sendSuccess(() -> Messenger.c(" 当前机器的平均漏斗倍速","g :","c " + hopperSpeedRate), false);
+        Arrays.fill(measurement, 0);//将数组中所有元素设为0，表示测量已完成
+        return 1;
+    }
+    //强制停止测量
+    public int stop(CommandSourceStack c)
+    {
+        Arrays.fill(measurement, 0);//将数组中所有元素设为0，表示测量已停止
+        c.sendSuccess(() -> Messenger.c("y 测量已停止！"), false);
+        return 1;
     }
 }
