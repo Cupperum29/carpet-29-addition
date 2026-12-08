@@ -21,9 +21,6 @@ public abstract class HarmlessPillagersMixin extends AbstractIllager
     @Inject(method = "populateDefaultEquipmentSlots", at = @At("HEAD"), cancellable = true)
     private void populateDefaultEquipmentSlots(RandomSource random, DifficultyInstance difficulty, CallbackInfo ci)
     {
-        if (RegistrationRules.harmlessPillagers)
-        {
-            ci.cancel();
-        }
+        if (RegistrationRules.harmlessPillagers) ci.cancel();
     }
 }

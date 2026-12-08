@@ -20,5 +20,5 @@ public class SafeTntSulfurCubeMixin
                             target = "Lnet/minecraft/world/damagesource/DamageSource;is(Lnet/minecraft/tags/TagKey;)Z"
                             )
             )
-    private boolean safeHurtServer(boolean original){return !safeTntSulfurCube && original;}
+    private boolean safeHurtServer(boolean original) {return !safeTntSulfurCube && original;}
 }

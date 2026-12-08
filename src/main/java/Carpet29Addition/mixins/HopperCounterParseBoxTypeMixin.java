@@ -51,10 +51,7 @@ public class HopperCounterParseBoxTypeMixin implements HopperCounterParseBoxType
                 ItemStack slot = box.getItem(i);
                 if(key == null)//第一步
                 {
-                    if(!(slot.isEmpty()))
-                    {
-                        key = slot;
-                    }
+                    if(!(slot.isEmpty())) {key = slot;}
                 }
                 else
                 {
@@ -79,7 +76,5 @@ public class HopperCounterParseBoxTypeMixin implements HopperCounterParseBoxType
         }
     }
     @Override
-    public int[] Carpet29Addition$boxType() {
-        return this.boxType;
-    }
+    public int[] Carpet29Addition$boxType() {return this.boxType;}
 }

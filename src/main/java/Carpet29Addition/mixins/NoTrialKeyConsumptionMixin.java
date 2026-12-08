@@ -26,10 +26,7 @@ public abstract class NoTrialKeyConsumptionMixin
             )
     private static void noKeyConsumption(ItemStack stack, int amount, LivingEntity owner, Operation<Void> original)
     {
-        if (!RegistrationRules.noTrialKeyConsumption)
-        {
-            original.call(stack, amount, owner);
-        }
+        if (!RegistrationRules.noTrialKeyConsumption) original.call(stack, amount, owner);
     }
 
 }

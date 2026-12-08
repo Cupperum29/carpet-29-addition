@@ -29,10 +29,7 @@ public abstract class SnowGolemImmuneMeltingMixin extends AbstractGolem
             )
     private Object BiomeAndNether(Object original)
     {
-        if(snowGolemImmuneMelting)
-        {
-            return Boolean.FALSE;
-        }
+        if(snowGolemImmuneMelting) return Boolean.FALSE;
         return original;
     }
 

@@ -35,7 +35,7 @@ public class SwitchBetweenLiveAndDeadCoralsMixin
     @Inject(method = "useItemOn", at = @At("HEAD"), cancellable = true)
     private void switchBetweenLiveAndDeadCorals(ServerPlayer player, Level level, ItemStack itemStack, InteractionHand hand, BlockHitResult hitResult, CallbackInfoReturnable<InteractionResult> cir)
     {
-        if (hand != InteractionHand.MAIN_HAND) {return;}//必须有这条，不然会处理副手的交互（处理右键交互的时候是循环主副手的），主手副手各一次，又切回去了
+        if (hand != InteractionHand.MAIN_HAND) return;//必须有这条，不然会处理副手的交互（处理右键交互的时候是循环主副手的），主手副手各一次，又切回去了
         BlockPos pos = hitResult.getBlockPos();
         BlockState state = level.getBlockState(pos);
         if (CoralConvertHelper.DeadAliveConvertCreative(state, level, player, hitResult)) //触发切换

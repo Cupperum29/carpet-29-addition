@@ -21,9 +21,6 @@ public class TntImmuneToOtherTntIgnitionMixin extends Block
     @Inject(method = "wasExploded", at = @At("HEAD"), cancellable = true)
     public void immuneTNT(ServerLevel level, BlockPos pos, Explosion explosion, CallbackInfo ci)
     {
-        if (RegistrationRules.tntImmuneToOtherTntIgnition)
-        {
-            ci.cancel();
-        }
+        if (RegistrationRules.tntImmuneToOtherTntIgnition) ci.cancel();
     }
 }

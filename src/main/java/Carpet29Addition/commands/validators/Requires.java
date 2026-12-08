@@ -2,6 +2,7 @@ package Carpet29Addition.commands.validators;
 
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+
 import net.minecraft.server.level.ServerPlayer;
 
 public class Requires
@@ -21,5 +22,11 @@ public class Requires
         ServerPlayer player = source.getPlayer();
         if(player != null) return player.isCreative() && Commands.LEVEL_GAMEMASTERS.check(source.permissions());
         return Commands.LEVEL_GAMEMASTERS.check(source.permissions());
+    }
+
+    //要求不能是玩家，这个写法只能把玩家排除在外，控制台仍然能停止测量
+    public static boolean notPlayer(CommandSourceStack source)
+    {
+        return source.getPlayer() == null;
     }
 }

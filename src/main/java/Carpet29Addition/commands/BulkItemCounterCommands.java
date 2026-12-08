@@ -43,9 +43,10 @@ import static net.minecraft.commands.Commands.literal;
 
 //计算指定范围内容器内的物品总数和各物品的数量
 //模式：非盒模式和盒模式
-// 盒模式：只计算盒子中装的物品的数量，不计算非盒物品的数量——/bulkItemCounter <from> <to> shulker
-// 默认模式：同时计算容器内盒子里的物品和容器内物品的数量——/bulkItemCounter <from> <to>
-// /bulkItemCounter litematica ?shulker ——使用投影选区计算物品数量
+// 盒模式：只计算盒子中装的物品的数量，不计算非盒物品的数量——/counterContainers <from> <to> shulker
+// 默认模式：同时计算容器内盒子里的物品和容器内物品的数量——/counterContainers <from> <to>
+// /counterContainers litematica ?shulker ——使用投影选区计算物品数量
+// 尾部加listAll表示列出前32种物品的，没有则只计算总量
 public class BulkItemCounterCommands implements CommandRegistrar
 {
     @Override
@@ -228,7 +229,7 @@ public class BulkItemCounterCommands implements CommandRegistrar
             source.sendSuccess(() -> message, false);
             if(i == 31)
             {
-                source.sendSuccess(() -> Messenger.c("w 剩余","b " + (items.size()-32)), false);
+                source.sendSuccess(() -> Messenger.c("w 剩余","b " + (items.size()-32),"w 种物品已隐藏"), false);
                 break;
             }
         }
