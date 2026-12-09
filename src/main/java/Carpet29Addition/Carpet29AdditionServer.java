@@ -1,5 +1,6 @@
 package Carpet29Addition;
 
+import Carpet29Addition.loggers.LoggerLoader;
 import Carpet29Addition.network.NetworkLoader;
 import Carpet29Addition.utils.CommandLoader;
 import Carpet29Addition.utils.Carpet29AdditionTranslation;
@@ -140,6 +141,12 @@ public class Carpet29AdditionServer implements CarpetExtension, ModInitializer
     public void registerCommands(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext commandBuildContext)//注册命令调用
     {
         CommandLoader.registerAll(dispatcher);
+    }
+
+    @Override
+    public void registerLoggers()//注册 /log 时调用
+    {
+        LoggerLoader.registerAll();
     }
 
 
