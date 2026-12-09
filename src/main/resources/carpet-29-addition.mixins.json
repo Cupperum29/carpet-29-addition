@@ -8,7 +8,6 @@
     "GamemodeCommandSyncMixin",
     "HarmlessPillagersMixin",
     "HopperCounterCalculateBoxLoaderMixin",
-    "HopperCounterParseBoxTypeMixin",
     "InputIntervalIteratorServerPlayerMixin",
     "NCUpdateDetectorMixin",
     "NoTrialKeyConsumptionMixin",
@@ -18,8 +17,11 @@
     "SnowGolemImmuneMeltingMixin",
     "SwitchBetweenLiveAndDeadCoralsMixin",
     "TntImmuneToOtherTntIgnitionMixin",
+    "VaultNoCooldownVaultServerDataMixin",
     "ZhugeCrossbowMixin",
-    "VaultNoCooldownVaultServerDataMixin"
+    "HopperCounterParseBoxTypeMixin.HopperCounterParseBoxTypeMixinHopperCounter",
+    "HopperCounterParseBoxTypeMixin.HopperCounterParseBoxTypeMixinLoggerRegistry",
+    "HopperCounterParseBoxTypeMixin.HopperCounterParseBoxTypeMixinLoggerRegistry$stardardHUDLoggerInterface"
   ],
   "injectors": {
     "defaultRequire": 1

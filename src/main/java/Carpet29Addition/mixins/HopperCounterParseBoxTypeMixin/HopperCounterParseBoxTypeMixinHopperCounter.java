@@ -1,4 +1,4 @@
-package Carpet29Addition.mixins;
+package Carpet29Addition.mixins.HopperCounterParseBoxTypeMixin;
 
 import Carpet29Addition.RegistrationRules;
 import Carpet29Addition.utils.rules.HopperCounterParseBoxTypeInterface;
@@ -22,7 +22,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import static Carpet29Addition.helpers.ContainerCounterHelper.getContainerFromBoxItem;
 
 @Mixin(HopperCounter.class)
-public class HopperCounterParseBoxTypeMixin implements HopperCounterParseBoxTypeInterface
+public class HopperCounterParseBoxTypeMixinHopperCounter implements HopperCounterParseBoxTypeInterface
 {
     @Unique
     int[] boxType = {0, 0, 0, 0, 0, 0};//{盒子总数（0）、空盒（1）、不满盒（2）、满盒（3）、纯盒（4）、杂盒（5）}总共6个数据
