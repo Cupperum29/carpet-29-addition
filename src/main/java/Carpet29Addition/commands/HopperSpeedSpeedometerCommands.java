@@ -25,6 +25,9 @@ import static net.minecraft.commands.Commands.literal;
 //    /hopperSpeed finish -> 完成测量，并根据前面给的<capacity>和<offset>计算出平均漏斗速并播报
 //    /hopperSpeed stop -> 强制停止测量，不计算平均漏斗速
 //    公式：平均漏斗倍速 = 物品数量 / （开始到停止经历的游戏刻数 - offset） * 漏斗冷却时间
+
+// 这个东西一般也没好几个机器同时测吧，我就直接全服共用了一个数据了
+// 真有需求就到时候再说
 public class HopperSpeedSpeedometerCommands implements CommandRegistrar
 {
     @Override
@@ -39,7 +42,7 @@ public class HopperSpeedSpeedometerCommands implements CommandRegistrar
                         (
                                 literal("start")
                                         .then
-                                                (                             //限制物品数量为[1，1kw]/
+                                                (                             //限制物品数量为[1，1kw]
                                                         argument("capacity", IntegerArgumentType.integer(1, 10000000))
                                                                 .executes
                                                                         (c ->
@@ -79,13 +82,14 @@ public class HopperSpeedSpeedometerCommands implements CommandRegistrar
     {
         if(Arrays.stream(measurement).anyMatch(v -> v != 0))//数组中任意一个数字不为0，说明有测量在进行
         {
-            c.sendSuccess(() -> Messenger.c("y 当前存在未完成的测量，已自动覆盖"), false);
+            c.sendSuccess(() -> Messenger.c("y 当前有正在进行的测量，请询问管理员！"), false);
+            return 0;
         }
         measurement[0] = capacity;
         measurement[3] = offset;
         measurement[1] = c.getLevel().getGameTime();
-                                       //容量为<capacity>、偏移量为<offset>的测量已开启
-        c.sendSuccess(() -> Messenger.c("y 容量为" + capacity + "、偏移量为" + offset + "的测量已开启"), false);
+                                        //容量为<capacity>、偏移量为<offset>的测量已开启
+        c.sendSuccess(() -> Messenger.c("y 物品数量为" + capacity + "、游戏刻偏移量为" + offset + "的测量已开启"), false);
         return 1;
     }
     //完成测量
@@ -93,7 +97,7 @@ public class HopperSpeedSpeedometerCommands implements CommandRegistrar
     {
         if(measurement[0] == 0 || measurement[1] == 0 || measurement[3] == 0)
         {
-            c.sendSuccess(() -> Messenger.c("r 请先开启测量！"), false);
+            c.sendSuccess(() -> Messenger.c("r 当前无正在进行中的测量！"), false);
             return 0;
         }
         measurement[2] = c.getLevel().getGameTime();
@@ -114,6 +118,11 @@ public class HopperSpeedSpeedometerCommands implements CommandRegistrar
     //强制停止测量
     public int stop(CommandSourceStack c)
     {
+        if(measurement[0] == 0 || measurement[1] == 0 || measurement[3] == 0)
+        {
+            c.sendSuccess(() -> Messenger.c("r 当前无正在进行中的测量！"), false);
+            return 0;
+        }
         Arrays.fill(measurement, 0);//将数组中所有元素设为0，表示测量已停止
         c.sendSuccess(() -> Messenger.c("y 测量已停止！"), false);
         return 1;
