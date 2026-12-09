@@ -43,16 +43,16 @@ public class HopperCounterParseBoxTypeCommands implements CommandRegistrar
         dispatcher.register(parseBoxTypeCommand);
     }
 
-    private final String[] boxTypeNames = {"总数", "空盒", "不满盒", "满盒", "纯盒", "杂盒"};
+    public final String[] boxTypeNames = {"总数", "空盒", "不满盒", "满盒", "纯盒", "杂盒"};
     //从接口获取每种颜色的盒子类型数量数组
-    private static int[] boxTypeOf(DyeColor color)
+    public static int[] boxTypeOf(DyeColor color)
     {
         HopperCounter counter = HopperCounter.getCounter(color);
         return ((HopperCounterParseBoxTypeInterface) counter).Carpet29Addition$boxType();
     }
 
     //  /counterBox
-    private int listAll(CommandSourceStack sourceStack)
+    public int listAll(CommandSourceStack sourceStack)
     {
         int i = 0;
         for (DyeColor color : DyeColor.values())
@@ -66,7 +66,7 @@ public class HopperCounterParseBoxTypeCommands implements CommandRegistrar
         return 1;
     }
     //  /counterBox <color>
-    private int listColor(CommandSourceStack sourceStack, DyeColor color,boolean all)
+    public int listColor(CommandSourceStack sourceStack, DyeColor color,boolean all)
     {
         //空一行
         //第二行：Boxes for <color>,total:<total> [x] 清空按钮
@@ -88,7 +88,7 @@ public class HopperCounterParseBoxTypeCommands implements CommandRegistrar
     }
 
     //  /counterBox reset
-    private int resetAll(CommandSourceStack sourceStack)
+    public int resetAll(CommandSourceStack sourceStack)
     {
         for (DyeColor color : DyeColor.values())
         {
@@ -99,7 +99,7 @@ public class HopperCounterParseBoxTypeCommands implements CommandRegistrar
     }
 
     //  /counterBox reset <color>
-    private int resetColor(CommandSourceStack sourceStack, DyeColor color)
+    public int resetColor(CommandSourceStack sourceStack, DyeColor color)
     {
         Arrays.fill(boxTypeOf(color), 0);
         sourceStack.sendSuccess(() -> Messenger.c("y 当前漏斗计数器中的盒子解析已重置！"), false);
