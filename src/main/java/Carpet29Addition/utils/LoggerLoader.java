@@ -1,6 +1,4 @@
-package Carpet29Addition.loggers;
-
-import Carpet29Addition.utils.PackageScanner;
+package Carpet29Addition.utils;
 
 import carpet.logging.HUDController;
 import carpet.logging.Logger;
@@ -46,7 +44,6 @@ public final class LoggerLoader
     public static void registerAll()
     {
         registered.clear();
-
         for (LoggerRegistrar registrar : registrars())
         {
             Class<?> type = registrar.getClass();

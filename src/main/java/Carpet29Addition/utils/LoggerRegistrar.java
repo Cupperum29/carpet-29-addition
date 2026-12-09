@@ -1,4 +1,4 @@
-package Carpet29Addition.loggers;
+package Carpet29Addition.utils;
 
 import carpet.logging.Logger;
 

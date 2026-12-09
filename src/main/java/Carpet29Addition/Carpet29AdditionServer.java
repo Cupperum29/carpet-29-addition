@@ -1,6 +1,6 @@
 package Carpet29Addition;
 
-import Carpet29Addition.loggers.LoggerLoader;
+import Carpet29Addition.utils.LoggerLoader;
 import Carpet29Addition.network.NetworkLoader;
 import Carpet29Addition.utils.CommandLoader;
 import Carpet29Addition.utils.Carpet29AdditionTranslation;
