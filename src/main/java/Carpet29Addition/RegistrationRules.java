@@ -158,13 +158,13 @@ public class RegistrationRules
 
     //大宗物品计数器
     @Rule(
-            categories = {"29", FEATURE, STORAGE_TECH}
+            categories = {"29", STORAGE_TECH}
          )
     public static boolean bulkItemCounter = true; // 默认开启
 
     //漏斗速测速器
     @Rule(
-            categories = {"29", FEATURE, STORAGE_TECH}
+            categories = {"29", STORAGE_TECH}
          )
     public static boolean hopperSpeedSpeedometer = true; // 默认开启
 }
