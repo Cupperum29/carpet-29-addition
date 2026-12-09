@@ -6,24 +6,20 @@
   //Gold ingot amount calculator
   "carpet.rule.goldAmountCalculatorForPiglin.name": "Gold Ingot Efficiency Calculator",
   "carpet.rule.goldAmountCalculatorForPiglin.desc": "Calculate how many piglins the given number of droppers/crafters can supply, and calculate how many droppers/crafters are needed based on the number of piglins",
-  "carpet.rule.goldAmountCalculatorForPiglin.extra.0": "Commands:\n/gold_amount_calculator_for_piglin dropper <dropper amount> -> calculate how many piglins the given number of droppers can supply\n/gold_amount_calculator_for_piglin crafter <crafter amount> -> calculate how many piglins the given number of crafters can supply\n/gold_amount_calculator_for_piglin piglin <piglin amount> -> calculate how many droppers/crafters are needed based on the number of piglins\nWhen calculating the number of crafters/droppers from the number of piglins, note whether the efficiency of the droppers/crafters overflows, otherwise it will cause waste",
   //Piglin trade efficiency calculator
   "carpet.rule.piglinTradeEfficiencyCalculator.name": "Piglin Trade Efficiency Calculator",
   "carpet.rule.piglinTradeEfficiencyCalculator.desc": "Calculate the total efficiency and the transaction efficiency of various items based on the number of piglins",
-  "carpet.rule.piglinTradeEfficiencyCalculator.extra.0": "/piglin_trade_efficiency_calculator\nusage: \n/piglin_trade_efficiency_calculator <piglin number> -> print the list of trade efficiency\n/piglin_trade_efficiency_calculator <piglin number> <item> -> print the trade efficiency of item you want",
   //Container item alarm
   "carpet.rule.itemAlarmForContainer.name": "Item Alarm for Container",
   "carpet.rule.itemAlarmForContainer.desc": "Alarm when items that should not be put in the container or the number of items reaches a certain condition",
-  "carpet.rule.itemAlarmForContainer.extra.0": "/item_alarm_for_container\nusage:\n/item_alarm_for_container blacklist <pos> <item> -> alarm when the item you set is in the container at position <pos>\n/item_alarm_for_container whitelist <pos> <item> -> alarm when the item except for what you set is in the container at position <pos>\n/item_alarm_for_container capacity <pos> <item> is <capacity> -> alarm when the capacity of item you set reach <capacity> in the container at position <pos>\n/item_alarm_for_container capacity <pos> <item> not <capacity>-> alarm when the capacity of item you set is not <capacity> in the container at position <pos>\n/item_alarm_for_container capacity <pos> <item> greater <capacity> -> alarm when the capacity of item you set is greater than <capacity> in the container at position <pos>\n/item_alarm_for_container capacity <pos> <item> less <capacity> -> alarm when the capacity of item you set is less than <capacity> in the container at position <pos>\n/item_alarm_for_container cycle -> get the current cycle of detection,default:1gt\n/item_alarm_for_container cycle <tick> -> change the current cycle of detection to <tick>",
-  "carpet.rule.itemAlarmForContainer.extra.1": "The code is incomplete, use with caution",
+  "carpet.rule.itemAlarmForContainer.extra.0": "The code is incomplete, use with caution",
   //Box loader amount calculator
   "carpet.rule.boxLoaderAmountCalculator.name": "Box Loader Amount Calculator",
   "carpet.rule.boxLoaderAmountCalculator.desc": "Calculate the number of (full-speed) box loaders based on the input efficiency",
-  "carpet.rule.boxLoaderAmountCalculator.extra.0": "/box_loader_amount_calculator\nusage:\n/box_loader_amount_calculator <item efficiency> -> calculate the required box loader speed and the number of box loaders based on the item efficiency\n/box_loader_amount_calculator <item efficiency> <box loader speed> -> calculate the required number of box loaders based on the item efficiency and box loader speed",
   //Hopper counter calculates box loader amount
   "carpet.rule.hopperCounterCalculateBoxLoader.name": "Hopper Counter Calculates Box Loader Amount",
   "carpet.rule.hopperCounterCalculateBoxLoader.desc": "Calculate the number of box loaders at the same time as the hopper counter outputs its results",
-  "carpet.rule.hopperCounterCalculateBoxLoader.extra.0": "Requires the hopperCounters rule to be enabled\n/counter <box_loader_rate> -> (all hopper counters) append the number of box loaders to each item entry\n/counter <color> <box_loader_rate> -> (hopper counter of the specified color) append the number of box loaders to each item entry",
+  "carpet.rule.hopperCounterCalculateBoxLoader.extra.0": "Requires the hopperCounters rule to be enabled",
   //Shovel right click dirt path to dirt
   "carpet.rule.shovelRightClickToDirt.name": "Shovel Right Click Dirt Path to Dirt",
   "carpet.rule.shovelRightClickToDirt.desc": "In survival mode, right-click a dirt path block with a shovel to turn it into dirt",
@@ -51,7 +47,6 @@
   //Container capacity calculator
   "carpet.rule.containerCapacityCalculator.name": "Container Capacity Calculator",
   "carpet.rule.containerCapacityCalculator.desc": "Two corner points define a region, and then calculate the total capacity of containers within the region",
-  "carpet.rule.containerCapacityCalculator.extra.0": "Usage:\n/container_capacity_calculator <from> <to> ?<stack_size> ?shulker -> Calculates the total container capacity within the specified region\n/container_capacity_calculator litematica ?<stack_size> ?shulker -> Calculates the total container capacity within the litematica selection\nIf stack_size is specified, items are calculated using the given stack size; the default stack size is 64\nIf shulker is specified, calculates how many boxed items can fit (since shulker boxes cannot contain other shulker boxes, boxed items inside boxes are not considered); otherwise, calculates how many loose items can fit",
   //TNT cannot be ignited by other TNT
   "carpet.rule.tntImmuneToOtherTntIgnition.name": "TNT Not Ignited by Other TNT",
   "carpet.rule.tntImmuneToOtherTntIgnition.desc": "TNT can't ignite other TNT, but still can be destroyed by other TNT",
@@ -74,7 +69,7 @@
   "carpet.rule.vaultNoCooldown.extra.1": "Combined with the instant vault loot generation rule from the igny extension, a true zero cooldown can be achieved",
   //Opening a vault does not consume a key
   "carpet.rule.noTrialKeyConsumption.name": "Opening Vaults Does Not Consume Keys",
-  "carpet.rule.noTrialKeyConsumption.desc": "Opening a vault does not consume a key",
+  "carpet.rule.noTrialKeyConsumption.desc": "Opening vaults does not consume a key",
   //Harmless pillager
   "carpet.rule.harmlessPillagers.name": "Harmless Pillagers",
   "carpet.rule.harmlessPillagers.desc": "Pillagers spawn without crossbow",

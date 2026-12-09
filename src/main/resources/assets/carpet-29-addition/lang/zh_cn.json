@@ -6,24 +6,20 @@
   //金锭数量计算器
   "carpet.rule.goldAmountCalculatorForPiglin.name": "金锭效率计算器",
   "carpet.rule.goldAmountCalculatorForPiglin.desc": "根据投掷器/合成器数量计算其能供给的猪灵的数量和根据猪灵的数量计算所需的投掷器/合成器数量",
-  "carpet.rule.goldAmountCalculatorForPiglin.extra.0": "指令：\n/gold_amount_calculator_for_piglin dropper <投掷器数量> -> 根据投掷器数量计算其能供给的猪灵的数量\n/gold_amount_calculator_for_piglin crafter <合成器数量> -> 根据合成器数量计算其能供给的猪灵的数量\n/gold_amount_calculator_for_piglin piglin <猪灵数量> -> 根据猪灵的数量计算所需的投掷器/合成器数量\n根据猪灵数量计算合成器/投掷器数量时，需注意投掷器/合成器的效率是否有溢出，否则会导致浪费",
   //猪灵交易效率计算器
   "carpet.rule.piglinTradeEfficiencyCalculator.name": "猪灵交易效率计算器",
   "carpet.rule.piglinTradeEfficiencyCalculator.desc": "根据猪灵数量计算各种物品的交易效率以及总效率",
-  "carpet.rule.piglinTradeEfficiencyCalculator.extra.0": "/piglin_trade_efficiency_calculator\n用法：\n/piglin_trade_efficiency_calculator <piglin number> -> 输出猪灵交易效率列表\n/piglin_trade_efficiency_calculator <piglin number> <item> -> 输出猪灵交易中特定物品的效率",
   //容器进脏报警
   "carpet.rule.itemAlarmForContainer.name": "容器进脏报警器",
   "carpet.rule.itemAlarmForContainer.desc": "容器中进了不该进的物品或者物品的数量达到某个条件后报警",
-  "carpet.rule.itemAlarmForContainer.extra.0": "/item_alarm_for_container\n用法：\n/item_alarm_for_container blacklist <pos> <item> -> 位于<pos>容器进入指定的物品即报警\n/item_alarm_for_container whitelist <pos> <item> -> 位于<pos>容器进入非指定的物品即报警\n/item_alarm_for_container capacity <pos> <item> is <capacity> -> 位于<pos>容器物品数量达到<capacity>时报警\n/item_alarm_for_container capacity <pos> <item> not <capacity>-> 位于<pos>容器物品数量不为<capacity>时报警\n/item_alarm_for_container capacity <pos> <item> greater <capacity> -> 位于<pos>容器物品数量大于<capacity>时报警\n/item_alarm_for_container capacity <pos> <item> less <capacity> -> 位于<pos>容器物品数量小于<capacity>时报警\n/item_alarm_for_container cycle -> 获取当前检测周期，默认值:1gt\n/item_alarm_for_container cycle <tick> -> 改变当前检测周期为<tick>",
-  "carpet.rule.itemAlarmForContainer.extra.1": "代码不完整，慎用",
+  "carpet.rule.itemAlarmForContainer.extra.0": "代码不完整，慎用",
   //打包机数量计算器
   "carpet.rule.boxLoaderAmountCalculator.name": "打包机数量计算器",
   "carpet.rule.boxLoaderAmountCalculator.desc": "根据输入的效率计算（满速）打包机的数量",
-  "carpet.rule.boxLoaderAmountCalculator.extra.0": "/box_loader_amount_calculator\n用法：\n/box_loader_amount_calculator <物品效率> -> 根据物品的效率算出所需的打包机的倍速和打包机数量\n/box_loader_amount_calculator <物品效率> <打包机倍速> -> 根据物品的效率和打包机倍速算出所需的打包机数量",
   //漏斗计数器计算打包机数量
   "carpet.rule.hopperCounterCalculateBoxLoader.name": "漏斗计数器计算打包机数量",
   "carpet.rule.hopperCounterCalculateBoxLoader.desc": "漏斗计数器输出结果的同时计算打包机的数量",
-  "carpet.rule.hopperCounterCalculateBoxLoader.extra.0": "需要启用规则漏斗计数器\n/counter <box_loader_rate> -> （所有漏斗计数器）在物品条目的后面加上打包机的数量\n/counter <color> <box_loader_rate> -> （指定颜色的漏斗计数器）在物品条目的后面加上打包机的数量",
+  "carpet.rule.hopperCounterCalculateBoxLoader.extra.0": "需要启用规则漏斗计数器",
   //铲子右键点击土块变成泥土
   "carpet.rule.shovelRightClickToDirt.name": "铲子右键土径变成泥土",
   "carpet.rule.shovelRightClickToDirt.desc": "生存模式下，铲子右键点击土径方块，把土径变成泥土",
@@ -51,7 +47,6 @@
   //容器容量计算器
   "carpet.rule.containerCapacityCalculator.name": "容器容量计算器",
   "carpet.rule.containerCapacityCalculator.desc": "两个角点确定范围，计算范围内容器的容量总和",
-  "carpet.rule.containerCapacityCalculator.extra.0": "用法：\n/container_capacity_calculator <from> <to> ?<stack_size> ?shulker -> 计算指定范围内的容器容量总和\n/container_capacity_calculator litematica ?<stack_size> ?shulker -> 计算投影选框范围内容器容量总和\n有stack_size则按照指定堆叠数量的物品计算，默认堆叠数量为64\n有shulker则计算能装多少盒装物品（由于无法盒套盒，因此不考虑盒子中的盒装物品），无则计算能装多少散货",
   //TNT不会被其他TNT引燃
   "carpet.rule.tntImmuneToOtherTntIgnition.name": "TNT不会被其他TNT引燃",
   "carpet.rule.tntImmuneToOtherTntIgnition.desc": "TNT不会引燃其他TNT,但是仍然会被炸没",
