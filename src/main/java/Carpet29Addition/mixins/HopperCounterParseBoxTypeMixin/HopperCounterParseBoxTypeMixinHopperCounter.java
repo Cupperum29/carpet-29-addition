@@ -32,14 +32,14 @@ public class HopperCounterParseBoxTypeMixinHopperCounter implements HopperCounte
         if (!(RegistrationRules.hopperCounterParseBoxType && CarpetSettings.hopperCounters)) return;
         if(stack.is(ItemTags.SHULKER_BOXES))
         {
-            boxType[0]++;
+            boxType[0] += stack.getCount();
             SimpleContainer box = getContainerFromBoxItem(stack);//把物品形式的盒子转变成抽象的相同槽位数的容器，方便后面判断填充度和纯杂
             //从容器里获取红石信号[0,15]，然后判断空盒、不满盒、满盒
             switch (AbstractContainerMenu.getRedstoneSignalFromContainer(box))
             {
-                case 0: boxType[1]+=stack.getCount();break; //空盒
-                case 15: boxType[3]+=stack.getCount();break; //满盒
-                default: boxType[2]+=stack.getCount();break; //不满盒
+                case 0: boxType[1] += stack.getCount();break; //空盒
+                case 15: boxType[3] += stack.getCount();break; //满盒
+                default: boxType[2] += stack.getCount();break; //不满盒
             }
             //1.先找第一个有物品的槽位，将其设置为key，然后判断后面的非空槽位的物品是否跟key的物品类型相同
             //2.若任意一个槽位有与key不同的物品，说明是杂盒
@@ -58,7 +58,7 @@ public class HopperCounterParseBoxTypeMixinHopperCounter implements HopperCounte
                     if(slot.isEmpty()) continue;//如果是空槽位直接进入下一次循环，也就是判断下一个槽位的物品
                     if
                     (
-                            ItemStack.isSameItemSameComponents(key, slot)
+                            !ItemStack.isSameItemSameComponents(key, slot)
                             //原写法没法判断附魔书
 //                            !key.getHoverName().getString().equals//排除同物品不同名的情况
 //                                    (slot.getHoverName().getString())
