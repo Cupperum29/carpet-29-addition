@@ -19,7 +19,7 @@
     "TntImmuneToOtherTntIgnitionMixin",
     "VaultNoCooldownVaultServerDataMixin",
     "ZhugeCrossbowMixin",
-    "HopperCounterParseBoxTypeMixin.HopperCounterParseBoxTypeMixinHopperCounter"
+    "HopperCounterParseBoxTypeMixin"
   ],
   "injectors": {
     "defaultRequire": 1
