@@ -1,4 +1,4 @@
-package Carpet29Addition.mixins.HopperCounterParseBoxTypeMixin;
+package Carpet29Addition.mixins;
 
 import Carpet29Addition.RegistrationRules;
 import Carpet29Addition.utils.rules.HopperCounterParseBoxTypeInterface;
