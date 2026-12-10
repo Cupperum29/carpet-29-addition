@@ -95,7 +95,7 @@ public class HopperSpeedSpeedometerCommands implements CommandRegistrar
     //完成测量
     public int finish(CommandSourceStack c)
     {
-        if(measurement[0] == 0 || measurement[1] == 0 || measurement[3] == 0)
+        if(measurement[0] == 0 || measurement[1] == 0)
         {
             c.sendSuccess(() -> Messenger.c("r 当前无正在进行中的测量！"), false);
             return 0;
@@ -118,7 +118,7 @@ public class HopperSpeedSpeedometerCommands implements CommandRegistrar
     //强制停止测量
     public int stop(CommandSourceStack c)
     {
-        if(measurement[0] == 0 || measurement[1] == 0 || measurement[3] == 0)
+        if(measurement[0] == 0 || measurement[1] == 0)
         {
             c.sendSuccess(() -> Messenger.c("r 当前无正在进行中的测量！"), false);
             return 0;
