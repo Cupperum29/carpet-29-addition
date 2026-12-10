@@ -167,4 +167,16 @@ public class RegistrationRules
             categories = {"29", STORAGE_TECH}
          )
     public static boolean hopperSpeedSpeedometer = true; // 默认开启
+
+    //斧头告示牌去蜡
+    @Rule(
+            categories = {"29", FEATURE}
+         )
+    public static boolean axeRemoveWaxFromSign = false; // 默认关闭
+
+    //斧头告示牌去蜡消耗耐久
+    @Rule(
+            categories = {"29", FEATURE}
+         )
+    public static boolean axeRemoveWaxFromSignConsumesDurability = false; // 默认关闭
 }

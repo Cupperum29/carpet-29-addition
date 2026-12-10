@@ -4,10 +4,12 @@
   "package": "Carpet29Addition.mixins",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
+    "axeRemoveWaxFromSignMixin",
     "BotGameModeMixin",
     "GamemodeCommandSyncMixin",
     "HarmlessPillagersMixin",
     "HopperCounterCalculateBoxLoaderMixin",
+    "HopperCounterParseBoxTypeMixin",
     "InputIntervalIteratorServerPlayerMixin",
     "NCUpdateDetectorMixin",
     "NoTrialKeyConsumptionMixin",
@@ -18,8 +20,7 @@
     "SwitchBetweenLiveAndDeadCoralsMixin",
     "TntImmuneToOtherTntIgnitionMixin",
     "VaultNoCooldownVaultServerDataMixin",
-    "ZhugeCrossbowMixin",
-    "HopperCounterParseBoxTypeMixin"
+    "ZhugeCrossbowMixin"
   ],
   "injectors": {
     "defaultRequire": 1

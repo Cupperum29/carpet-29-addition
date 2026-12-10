@@ -82,6 +82,12 @@
   //漏斗速测速器
   "carpet.rule.hopperSpeedSpeedometer.name": "漏斗速测速器",
   "carpet.rule.hopperSpeedSpeedometer.desc": "测量机器的平均漏斗倍速",
+  //斧头告示牌去蜡
+  "carpet.rule.axeRemoveWaxFromSign.name": "斧头告示牌去蜡",
+  "carpet.rule.axeRemoveWaxFromSign.desc": "斧头右键可以去除告示牌上的蜡",
+  //斧头告示牌去蜡消耗耐久
+  "carpet.rule.axeRemoveWaxFromSignConsumesDurability.name": "斧头告示牌去蜡消耗耐久",
+  "carpet.rule.axeRemoveWaxFromSignConsumesDurability.desc": "斧头右键去除告示牌上的蜡时，会消耗斧头的耐久",
   //命令
   // /explainPermissionLevel
   "Carpet29Addition.command.ExplainPermissionLevel.success": "§l=============================================§r\n权限等级\n§7§l·§r§a等级0§r：普通玩家，无作弊权限，受出生点保护限制，无作弊权限，只能用/tell、/me等基础信息类命令\n§7§l·§r§b等级1§r：主持人，不受世界出生点保护的限制，其余与普通玩家无异\n§7§l·§r§e等级2§r：游戏管理员，不受世界出生点保护的限制，允许使用/tp、/give等作弊命令\n§7§l·§r§6等级3§r：服务器管理员，允许使用/kick、/ban等多人游戏管理相关命令\n§7§l·§r§c等级4§r：服主，允许使用所有命令，如/stop、/save-all\n§l=============================================§r",
