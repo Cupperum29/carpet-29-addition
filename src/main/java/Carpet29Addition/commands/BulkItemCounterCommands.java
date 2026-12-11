@@ -1,6 +1,5 @@
 package Carpet29Addition.commands;
 
-import Carpet29Addition.RegistrationRules;
 import Carpet29Addition.commands.validators.Requires;
 import Carpet29Addition.network.registration.LitematicaSelectionArea;
 import Carpet29Addition.utils.CommandRegistrar;
@@ -36,6 +35,7 @@ import net.minecraft.world.level.block.entity.ShulkerBoxBlockEntity;
 
 import java.util.*;
 
+import static Carpet29Addition.RegistrationRules.bulkItemCounter;
 import static Carpet29Addition.helpers.ContainerCounterHelper.getContainerFromBoxItem;
 import static carpet.helpers.HopperCounter.guessColor;
 import static net.minecraft.commands.Commands.argument;
@@ -53,7 +53,7 @@ public class BulkItemCounterCommands implements CommandRegistrar
     public void register(CommandDispatcher<CommandSourceStack> dispatcher)
     {
         LiteralArgumentBuilder<CommandSourceStack> bulkItemCounterCommands = literal("counterContainers")
-                .requires(c -> RegistrationRules.bulkItemCounter && Requires.opCanUse(c));
+                .requires(Requires.booleanRulesAndOps(() -> bulkItemCounter));
         //坐标模式
         bulkItemCounterCommands
                 .then(argument("from", BlockPosArgument.blockPos())
@@ -157,8 +157,7 @@ public class BulkItemCounterCommands implements CommandRegistrar
     public static final Map<UUID, BulkItemCounterCommands.Pending> PENDING = new HashMap<>();
     //坐标模式执行的方法
     public int countTotalItemPos
-    (CommandSourceStack source, BlockPos posFrom, BlockPos posTo,boolean shulker,boolean listAll)
-            throws CommandSyntaxException
+    (CommandSourceStack source, BlockPos posFrom, BlockPos posTo,boolean shulker,boolean listAll) throws CommandSyntaxException
     {
         //将角点转化成矩形区域，给两个角点的xyz分别取大和取小，得到顺序固定的两个坐标，pos1为小，pos2为大
         //方便从小到大遍历
@@ -237,10 +236,9 @@ public class BulkItemCounterCommands implements CommandRegistrar
         return 1;
     }
     //投影模式执行的方法
-    public int countTotalItemLitematica(CommandSourceStack source,boolean shulker,boolean listAll)
-            throws CommandSyntaxException
+    public int countTotalItemLitematica(CommandSourceStack source,boolean shulker,boolean listAll) throws CommandSyntaxException
     {
-        ServerPlayer player = source.getPlayerOrException();//这里不用管异常，因为指令的litematica字段已经限制了只有玩家能用
+        ServerPlayer player = source.getPlayerOrException();
         if(!ServerPlayNetworking.canSend(player, LitematicaSelectionArea.REQUEST_POS))
         {
             source.sendFailure(Component.literal("安装投影模组后方可使用该指令！").withStyle(ChatFormatting.RED));

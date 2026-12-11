@@ -17,6 +17,8 @@ import net.minecraft.world.item.DyeColor;
 
 import java.util.Arrays;
 
+import static Carpet29Addition.RegistrationRules.hopperCounterParseBoxType;
+import static carpet.CarpetSettings.hopperCounters;
 import static net.minecraft.commands.Commands.literal;
 
 //
@@ -29,11 +31,8 @@ public class HopperCounterParseBoxTypeCommands implements CommandRegistrar
     public void register(CommandDispatcher<CommandSourceStack> dispatcher)
     {
         LiteralArgumentBuilder<CommandSourceStack> parseBoxTypeCommand = literal("counterBox")
-                .requires(c
-                -> RegistrationRules.hopperCounterParseBoxType //需要规则和前置规则开启
-                && CarpetSettings.hopperCounters
-                && Requires.canUse(c) //仅限能作弊的玩家使用
-        ).executes(c-> listAll(c.getSource()));
+                .requires(Requires.booleanRulesAndOps(() -> hopperCounterParseBoxType, () -> hopperCounters))//需要规则和漏斗计数器启用
+                .executes(c-> listAll(c.getSource()));
         for(DyeColor color : DyeColor.values())
         {
             parseBoxTypeCommand.then(literal(color.getName()).executes(c-> listColor(c.getSource(), color, false)));

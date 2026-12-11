@@ -6,7 +6,11 @@ import Carpet29Addition.network.registration.LitematicaSelectionArea;
 import Carpet29Addition.utils.CommandRegistrar;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
+//? if < 26.4{
+import static com.mojang.brigadier.arguments.IntegerArgumentType.integer;
+//?}else{
+/*import static net.minecraft.commands.arguments.IntegerArgument.integer;
+*///?}
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
@@ -63,18 +67,14 @@ public class ContainerCapacityCalculatorCommands implements CommandRegistrar
     public void register(CommandDispatcher<CommandSourceStack> dispatcher)
     {
         LiteralArgumentBuilder<CommandSourceStack> containerCapacityCalculatorCommand = literal("containerCapacityCalculator")
-                .requires
-                        (c
-                                -> RegistrationRules.containerCapacityCalculator//需要规则开启
-                                && Requires.canUse(c)//有作弊权限的玩家和命令方块以及命令方块、控制台能用
-                        );
+                .requires(Requires.booleanRulesAndOps(() -> RegistrationRules.containerCapacityCalculator));
         //手动输入坐标
         containerCapacityCalculatorCommand
                 .then(
                         argument("from", BlockPosArgument.blockPos())//角点1
                                 .then(
                                         argument("to", BlockPosArgument.blockPos())//角点2
-                                                .then(argument("stack_size", IntegerArgumentType.integer())//堆叠数量
+                                                .then(argument("stack_size", integer())//堆叠数量
                                                            .suggests(
                                                                    //? if < 26.4{
                                                                    (_, suggestionsBuilder)
@@ -129,14 +129,13 @@ public class ContainerCapacityCalculatorCommands implements CommandRegistrar
                     .then
                             (
                                     literal("litematica")
-                                            .requires(Requires::opCanUse)
                                             .executes(c
                                                     -> getCapacityLitematicaArea(c.getSource(), 64, false) //潜影盒模式为否
                                             )
                                             .then(literal("shulker").executes(c
                                                             -> getCapacityLitematicaArea(c.getSource(), 64, true) //潜影盒模式为是
                                                     ))
-                                            .then(argument("stack_size", IntegerArgumentType.integer())//堆叠数量
+                                            .then(argument("stack_size", integer())//堆叠数量
                                                     .suggests(
                                                             //? if < 26.4{
                                                             (_, suggestionsBuilder)
@@ -210,7 +209,8 @@ public class ContainerCapacityCalculatorCommands implements CommandRegistrar
         return totalInventorySize;
     }
     //指令方法，计算范围内所有容器的容量总和，考虑堆叠数量和是否为潜影盒模式
-    public int getCapacity(CommandSourceStack source, BlockPos posFrom, BlockPos posTo, int stackSize, boolean shulker) throws CommandSyntaxException {
+    public int getCapacity(CommandSourceStack source, BlockPos posFrom, BlockPos posTo, int stackSize, boolean shulker) throws CommandSyntaxException
+    {
         stackSizeValidator(stackSize);
         long totalCapacity = (long) getTotalInventorySize(source, posFrom, posTo, shulker)
                             * stackSize
@@ -232,7 +232,7 @@ public class ContainerCapacityCalculatorCommands implements CommandRegistrar
     public int getCapacityLitematicaArea(CommandSourceStack source, int stackSize, boolean shulker) throws CommandSyntaxException
     {
         stackSizeValidator(stackSize);
-        ServerPlayer player = source.getPlayerOrException();//这里不用管异常，因为指令的litematica字段已经限制了只有玩家能用
+        ServerPlayer player = source.getPlayerOrException();
         if(!ServerPlayNetworking.canSend(player, LitematicaSelectionArea.REQUEST_POS))
         {
             source.sendFailure(Component.literal("安装投影模组后方可使用该指令！").withStyle(ChatFormatting.RED));

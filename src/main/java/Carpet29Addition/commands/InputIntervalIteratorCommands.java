@@ -1,6 +1,5 @@
 package Carpet29Addition.commands;
 
-import Carpet29Addition.RegistrationRules;
 import Carpet29Addition.commands.validators.PlayerEntityType;
 import Carpet29Addition.commands.validators.Requires;
 import Carpet29Addition.commands.validators.Suggestion;
@@ -11,9 +10,15 @@ import carpet.patches.EntityPlayerMPFake;
 import carpet.utils.Messenger;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
+//? if < 26.4{
+import static com.mojang.brigadier.arguments.IntegerArgumentType.integer;
+import static com.mojang.brigadier.arguments.StringArgumentType.word;
+//?}else{
+/*import static net.minecraft.commands.arguments.IntegerArgument.integer;
+import static net.minecraft.commands.arguments.StringArgument.word;
+*///?}
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import com.mojang.brigadier.suggestion.SuggestionProvider;
 
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.network.chat.Component;
@@ -26,12 +31,14 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.TreeMap;
 
+import static Carpet29Addition.RegistrationRules.inputIntervalIterator;
 import static net.minecraft.commands.Commands.argument;
 import static net.minecraft.commands.Commands.literal;
 //? if < 26.4{
 import static net.minecraft.commands.SharedSuggestionProvider.suggest;
  //?}else{
 /*import static net.minecraft.commands.suggestions.SuggestionContext.suggest;
+import static net.minecraft.commands.suggestions.SuggestionProviders.serverOnly;
 *///?}
 
 /*
@@ -50,27 +57,20 @@ public class InputIntervalIteratorCommands implements CommandRegistrar
 {
     public void register(CommandDispatcher<CommandSourceStack> dispatcher)
     {
+        //inputIntervalIterator
         LiteralArgumentBuilder<CommandSourceStack> inputIntervalIteratorCommand = literal("inputIntervalIterator")
-                .requires(
-                        c
-                                -> RegistrationRules.inputIntervalIterator//需要规则开启
-                                && Requires.canUse(c)//玩家需创造模式；命令方块/控制台等非玩家来源只校验权限等级 >= 2
-                         );
+                .requires(Requires.booleanRulesAndOps(() -> inputIntervalIterator));
         //  /inputIntervalIterator fakePlayerUse 系列指令
         inputIntervalIteratorCommand.then
                 (
                 literal("fakePlayerUse") //假人右键遍历模式（指令只负责传行为数据不负责遍历右键，因为这里没有tick方法）
 //                        .requires(Requires::opCanUse)//启动遍历只允许玩家：命令方块/控制台的 source 执行完即失效，跨刻的完成播报会丢
                         .then(
-                                argument("fakePlayer", StringArgumentType.word())
-                                .suggests(
-
-                                        (c, b)
-                                        -> suggest(Suggestion.getFakePlayerSuggestions(c.getSource().getServer()), b)//限定为非shadow假人，不要玩家
-                                         )
-                                .then(argument("beginInterval", IntegerArgumentType.integer(4))//开始间隔最小值为4gt，侦测器最小周期是4gt，小于这个周期也没用
-                                        .then(argument("endInterval", IntegerArgumentType.integer(4))//结束间隔最小值为4gt，需大于等于开始间隔
-                                                .then(argument("useTimes", IntegerArgumentType.integer(1))//点击次数最小值为1次，为0无意义
+                                argument("fakePlayer", word())
+                                .suggests(fakePlayerSuggester())//限定为非shadow假人，不要玩家
+                                .then(argument("beginInterval", integer(4))//开始间隔最小值为4gt，侦测器最小周期是4gt，小于这个周期也没用
+                                        .then(argument("endInterval", integer(4))//结束间隔最小值为4gt，需大于等于开始间隔
+                                                .then(argument("useTimes", integer(1))//点击次数最小值为1次，为0无意义
                                                         .executes(c
                                                                 -> iterateFakePlayerUse
                                                                         (
@@ -88,10 +88,8 @@ public class InputIntervalIteratorCommands implements CommandRegistrar
                             )
                              .then(literal("status")
                                      .executes(c -> listAll(c.getSource()))
-                                     .then(argument("fakePlayer", StringArgumentType.word())
-                                             .suggests((c, b)
-                                                     -> suggest(Suggestion.getFakePlayerSuggestions(c.getSource().getServer()), b)
-                                                      )
+                                     .then(argument("fakePlayer", word())
+                                            .suggests(fakePlayerSuggester())
                                              .executes(c
                                                      -> broadcastProgress(c.getSource(), c.getArgument("fakePlayer", String.class))
                                                       )
@@ -99,10 +97,8 @@ public class InputIntervalIteratorCommands implements CommandRegistrar
                                   )
                              .then(literal("stop")//无参数时停止所有假人的遍历
                                      .executes(c -> stopAll(c.getSource()))
-                                     .then(argument("fakePlayer", StringArgumentType.word())
-                                             .suggests((c, b)
-                                                     -> suggest(Suggestion.getFakePlayerSuggestions(c.getSource().getServer()), b)
-                                                      )
+                                     .then(argument("fakePlayer", word())
+                                            .suggests(fakePlayerSuggester())
                                              .executes(c
                                                      -> stopIterator(c.getSource(), c.getArgument("fakePlayer", String.class))
                                                       )
@@ -111,10 +107,23 @@ public class InputIntervalIteratorCommands implements CommandRegistrar
                 );
         dispatcher.register(inputIntervalIteratorCommand);
     }
+    //假人建议列表的 SuggestionProvider（26.4 用 serverOnly 包装成标准类型）
+    //? if < 26.4{
+    private static SuggestionProvider<CommandSourceStack> fakePlayerSuggester()
+    {
+        return (c, b) -> suggest(Suggestion.getFakePlayerSuggestions(c.getSource().getServer()), b);
+    }
+    //?}else{
+    /*private static SuggestionProvider<CommandSourceStack> fakePlayerSuggester()
+    {
+        return serverOnly((server, c, b) -> suggest(Suggestion.getFakePlayerSuggestions(server), b));
+    }
+    *///?}
     //key为fake人名，value为遍历数据，表示目前正在进行的遍历，用于status指令无指定玩家时输出所有目前正在进行的任务
     Map<String, double[]> traversedDataMap = new TreeMap<>();//数组为{beginInterval, endInterval, useTimes, progress}，progress∈[0,1]
     private int listAll(CommandSourceStack source)
     {
+        if(!Requires.checkCreative(source)) { Messenger.m(source, "r 仅创造模式可用！"); return 0; }
         List<ServerPlayer> iterating = new ArrayList<>();
         for(ServerPlayer player : source.getServer().getPlayerList().getPlayers())//遍历所有在线玩家
         {
@@ -146,6 +155,7 @@ public class InputIntervalIteratorCommands implements CommandRegistrar
 
     private int stopAll(CommandSourceStack source)
     {
+        if(!Requires.checkCreative(source)) { Messenger.m(source, "r 仅创造模式可用！"); return 0; }
         List<String> stopped = new ArrayList<>();
 
         for (ServerPlayer player : source.getServer().getPlayerList().getPlayers())  // 遍历所有在线玩家
@@ -172,6 +182,7 @@ public class InputIntervalIteratorCommands implements CommandRegistrar
 
     private int broadcastProgress(CommandSourceStack source, String fakePlayerName)
     {
+        if(!Requires.checkCreative(source)) { Messenger.m(source, "r 仅创造模式可用！"); return 0; }
         ServerPlayer player = source.getServer().getPlayerList().getPlayer(fakePlayerName);//遍历状态挂在假人身上，所以要查的是假人，不是执行指令的玩家
         if(!PlayerEntityType.isPlayerEntityExist(source, fakePlayerName))return 0;
         if(!(player instanceof EntityPlayerMPFake))
@@ -187,6 +198,7 @@ public class InputIntervalIteratorCommands implements CommandRegistrar
     //停止指定假人的遍历
     private int stopIterator(CommandSourceStack source, String fakePlayerName)
     {
+        if(!Requires.checkCreative(source)) { Messenger.m(source, "r 仅创造模式可用！"); return 0; }
         ServerPlayer player = source.getServer().getPlayerList().getPlayer(fakePlayerName);
         //判断目标是否存在
         if(!PlayerEntityType.isPlayerEntityExist(source, fakePlayerName))return 0;
@@ -223,6 +235,7 @@ public class InputIntervalIteratorCommands implements CommandRegistrar
     //假人右键模式
     public int iterateFakePlayerUse(CommandSourceStack source, String fakePlayerName, int beginInterval, int endInterval, int useTimes)
     {
+        if(!Requires.checkCreative(source)) { Messenger.m(source, "r 仅创造模式可用！"); return 0; }
         ServerPlayer fakePlayerEntity = source.getServer().getPlayerList().getPlayer(fakePlayerName);
         //限制开始间隔必须小于结束间隔，否则没有意义（先判断遍历的间隔是否合法，这样在如果不合法了可以少创建一个变量）
         if(beginInterval > endInterval)

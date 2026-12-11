@@ -4,15 +4,19 @@ import carpet.commands.CounterCommand;//不需要mixin也能实现
 import org.spongepowered.asm.mixin.Mixin;
 */
 import Carpet29Addition.commands.validators.Requires;
-import carpet.CarpetSettings;
 import carpet.helpers.HopperCounter;
 import carpet.utils.Messenger;
 import Carpet29Addition.utils.CommandRegistrar;
 import Carpet29Addition.utils.rules.HopperCounterBoxLoaderInterface;
-import Carpet29Addition.RegistrationRules;// 导入注册规则类
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
+//? if < 26.4{
+import static com.mojang.brigadier.arguments.IntegerArgumentType.integer;
+import static com.mojang.brigadier.arguments.IntegerArgumentType.getInteger;
+//?}else{
+/*import static net.minecraft.commands.arguments.IntegerArgument.integer;
+import static net.minecraft.commands.arguments.IntegerArgument.getInteger;
+*///?}
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 
 import net.minecraft.commands.CommandSourceStack;
@@ -23,6 +27,8 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+import static Carpet29Addition.RegistrationRules.hopperCounterCalculateBoxLoader;
+import static carpet.CarpetSettings.hopperCounters;
 import static net.minecraft.commands.Commands.argument;
 import static net.minecraft.commands.Commands.literal;
 //? if < 26.4{
@@ -52,8 +58,9 @@ public class HopperCounterCalculateBoxLoaderCommands implements CommandRegistrar
         //    /counter <打包机倍速>限制范围为最小值为1的正整数
         counterCommand.then
                 (
-                        argument("box_loader_rate", IntegerArgumentType.integer(1))
-                                .requires(c-> RegistrationRules.hopperCounterCalculateBoxLoader && CarpetSettings.hopperCounters && Requires.opCanUse(c))// // 需要规则和漏斗计数器启用（默认关闭），且玩家是创造模式且权限等级 >= 2
+                        argument("box_loader_rate", integer(1))
+                                // 需要规则和漏斗计数器启用（默认关闭）
+                                .requires(Requires.booleanRulesAndOps(() -> hopperCounterCalculateBoxLoader, () -> hopperCounters))
                                 .suggests(
                                         //? if < 26.4{
                                         (_, suggestionsBuilder)
@@ -63,7 +70,7 @@ public class HopperCounterCalculateBoxLoaderCommands implements CommandRegistrar
                                 *///?}
                 )
                                 .executes(c ->
-                                        addBoxLoaderAmount(c.getSource(), null, IntegerArgumentType.getInteger(c, "box_loader_rate"))
+                                        addBoxLoaderAmount(c.getSource(), null, getInteger(c, "box_loader_rate"))
                                          )
                 );
         //    /counter 羊毛颜色 <打包机倍速>
@@ -74,9 +81,15 @@ public class HopperCounterCalculateBoxLoaderCommands implements CommandRegistrar
                             literal(dyeColor.toString())
                                     .then
                                     (
-                                            argument("box_loader_rate", IntegerArgumentType.integer(1))
-                                                    .requires(c
-                                                            -> RegistrationRules.hopperCounterCalculateBoxLoader && CarpetSettings.hopperCounters && Requires.opCanUse(c))
+                                            argument("box_loader_rate", integer(1))
+                                                    .requires
+                                                            (
+                                                                    Requires.booleanRulesAndOps
+                                                                            (     // 需要规则和漏斗计数器启用（默认关闭）
+                                                                                    () -> hopperCounterCalculateBoxLoader,
+                                                                                    () -> hopperCounters
+                                                                            )
+                                                            )
                                                     .suggests(
                                                             //? if < 26.4{
                                                             (_, suggestionsBuilder)
@@ -86,22 +99,13 @@ public class HopperCounterCalculateBoxLoaderCommands implements CommandRegistrar
                                                             *///?}
                                                     )
                                                     .executes(c ->
-                                                            addBoxLoaderAmount(c.getSource(), dyeColor, IntegerArgumentType.getInteger(c, "box_loader_rate"))
+                                                            addBoxLoaderAmount(c.getSource(), dyeColor, getInteger(c, "box_loader_rate"))
                                                     )
                                     )
                     );
         }
         dispatcher.register(counterCommand);
     }
-    //执行指令的方法
-    /*
-    private static int addBoxLoaderAmountForAll(CommandContext<CommandSourceStack> context)
-    {
-
-        return 1;
-    }
-
-     */
     @SuppressWarnings("SameReturnValue")
     private static int addBoxLoaderAmount(CommandSourceStack sourceStack, DyeColor color, int box_Loader_Rate)
     {

@@ -1,13 +1,18 @@
 package Carpet29Addition.commands;
 
-import Carpet29Addition.RegistrationRules;
 import Carpet29Addition.commands.validators.Requires;
 import Carpet29Addition.utils.CommandRegistrar;
 
 import carpet.utils.Messenger;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
+//? if < 26.4{
+import static com.mojang.brigadier.arguments.IntegerArgumentType.integer;
+import static com.mojang.brigadier.arguments.IntegerArgumentType.getInteger;
+//?}else{
+/*import static net.minecraft.commands.arguments.IntegerArgument.integer;
+import static net.minecraft.commands.arguments.IntegerArgument.getInteger;
+*///?}
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 
 import net.minecraft.commands.CommandSourceStack;
@@ -15,6 +20,7 @@ import net.minecraft.world.level.block.entity.HopperBlockEntity;
 
 import java.util.Arrays;
 
+import static Carpet29Addition.RegistrationRules.hopperSpeedSpeedometer;
 import static net.minecraft.commands.Commands.argument;
 import static net.minecraft.commands.Commands.literal;
 
@@ -34,7 +40,7 @@ public class HopperSpeedSpeedometerCommands implements CommandRegistrar
     public void register(CommandDispatcher<CommandSourceStack> dispatcher)
     {
         LiteralArgumentBuilder<CommandSourceStack> hopperSpeedSpeedometerCommands = literal("hopperSpeed")
-                .requires(c -> RegistrationRules.hopperSpeedSpeedometer && Requires.canUse(c));
+                .requires(Requires.booleanRulesAndOps(() -> hopperSpeedSpeedometer));
                                                                               //开启规则并且是op或者命令方块
         // /hopperSpeed start ~
         hopperSpeedSpeedometerCommands
@@ -43,25 +49,25 @@ public class HopperSpeedSpeedometerCommands implements CommandRegistrar
                                 literal("start")
                                         .then
                                                 (                             //限制物品数量为[1，1kw]
-                                                        argument("capacity", IntegerArgumentType.integer(1, 10000000))
+                                                        argument("capacity", integer(1, 10000000))
                                                                 .executes
                                                                         (c ->
                                                                                 start
                                                                                         (
                                                                                                 c.getSource(),
-                                                                                                IntegerArgumentType.getInteger(c, "capacity"),
+                                                                                                getInteger(c, "capacity"),
                                                                                                 0
                                                                                         )
                                                                         )
                                                                 .then
                                                                         (
-                                                                                argument("offset", IntegerArgumentType.integer())
+                                                                                argument("offset", integer())
                                                                                         .executes(c ->
                                                                                                 start
                                                                                                         (
                                                                                                                 c.getSource(),
-                                                                                                                IntegerArgumentType.getInteger(c, "capacity"),
-                                                                                                                IntegerArgumentType.getInteger(c, "offset")
+                                                                                                                getInteger(c, "capacity"),
+                                                                                                                getInteger(c, "offset")
                                                                                                         )
                                                                                                  )
                                                                         )
