@@ -14,7 +14,9 @@
     "NCUpdateDetectorMixin",
     "NoTrialKeyConsumptionMixin",
     "PhantomIgnorePlayerMixin",
+    //? if >=26.2{
     "SafeTntSulfurCubeMixin",
+    //?}
     "ShovelRightClickToDirtMixin",
     "SnowGolemImmuneMeltingMixin",
     "SwitchBetweenLiveAndDeadCoralsMixin",

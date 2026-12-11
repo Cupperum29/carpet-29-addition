@@ -1,3 +1,4 @@
+//? if >=26.2{
 package Carpet29Addition.mixins;
 
 
@@ -22,3 +23,4 @@ public class SafeTntSulfurCubeMixin
             )
     private boolean safeHurtServer(boolean original) {return !safeTntSulfurCube && original;}
 }
+//?}
