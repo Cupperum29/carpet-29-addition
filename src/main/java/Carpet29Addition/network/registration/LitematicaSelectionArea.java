@@ -30,7 +30,7 @@ public class LitematicaSelectionArea implements NetworkRegistrar
         public static final StreamCodec<RegistryFriendlyByteBuf, PosPairPayload> CODEC =
                 StreamCodec.composite
                         (     //编码器类型            , 取的内容
-                                ByteBufCodecs.STRING_UTF8, PosPairPayload::action,
+                                ByteBufCodecs.STRING_UTF8, PosPairPayload::action, //需要两个角点的指令
                                 BlockPos.STREAM_CODEC, PosPairPayload::pos1,
                                 BlockPos.STREAM_CODEC, PosPairPayload::pos2,
                                 PosPairPayload::new
@@ -44,8 +44,7 @@ public class LitematicaSelectionArea implements NetworkRegistrar
                     PosListPayload::positions,
                     PosListPayload::new
             );
-        */
-        //记得把包名改成POS_LIST，这样看着更加简洁明
+        *///记得把包名改成POS_LIST，这样看着更加简洁明
         @Override
         //发包时调用，获取传两个角点的包名和code
         public CustomPacketPayload.@NonNull Type<? extends CustomPacketPayload> type() {return POS_PAIR;}
