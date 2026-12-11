@@ -84,6 +84,55 @@ processResources {
     }
 }
 
+// Stonecutter 只预处理 .java 源码，不处理 .json 资源文件
+// 手动处理 mixins.json 中的 //? 条件注释
+def mcVer = sc.current.version
+
+tasks.named('processResources').configure {
+    doLast {
+        def f = file("${buildDir}/resources/main/carpet-29-addition.mixins.json")
+        if (!f.exists()) return
+        def lines = f.readLines()
+        def result = []
+        def skip = false
+        lines.each { line ->
+            def trimmed = line.trim()
+            if (trimmed.startsWith("//? if")) {
+                def cond = trimmed.replaceAll(/^\/\/\? if\s+/, "").replaceAll(/\{.*$/, "").trim()
+                def m = (cond =~ /^([<>=!]+)(.+)$/)
+                if (m.matches()) {
+                    def op = m[0][1]
+                    def target = m[0][2].trim()
+                    def pa = mcVer.split('\\.')*.toInteger()
+                    def pb = target.split('\\.')*.toInteger()
+                    def maxLen = Math.max(pa.size(), pb.size())
+                    def cmp = 0
+                    for (int i = 0; i < maxLen; i++) {
+                        def va = i < pa.size() ? pa[i] : 0
+                        def vb = i < pb.size() ? pb[i] : 0
+                        if (va != vb) { cmp = va - vb; break }
+                    }
+                    def match = true
+                    if (op == '>=') match = cmp >= 0
+                    else if (op == '<=') match = cmp <= 0
+                    else if (op == '>') match = cmp > 0
+                    else if (op == '<') match = cmp < 0
+                    else if (op == '!=') match = cmp != 0
+                    else if (op == '==') match = cmp == 0
+                    skip = !match
+                } else {
+                    skip = false
+                }
+            } else if (trimmed.startsWith("//?}")) {
+                skip = false
+            } else if (!skip) {
+                result << line
+            }
+        }
+        f.text = result.join('\n') + '\n'
+    }
+}
+
 def ideResourceCopies = [
         ["build/resources/main", "build/classes/java/main"],
         ["build/resources/client", "build/classes/java/client"],
