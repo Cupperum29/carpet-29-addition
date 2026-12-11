@@ -1,9 +1,19 @@
-pluginManagement {
-    repositories {
-        maven {
-            name = 'Fabric'
-            url = 'https://maven.fabricmc.net/'
+pluginManagement
+        {
+    repositories
+            {
+                maven {name = 'Fabric'; url = 'https://maven.fabricmc.net/'}
+                gradlePluginPortal()
+                maven { name = 'Kikugie'; url = 'https://maven.kikugie.dev/snapshots' }// 新增：Stonecutter 仓库
+            }
         }
-        gradlePluginPortal()
-    }
-}
+plugins{id 'dev.kikugie.stonecutter' version '0.10.1'}
+stonecutter
+        {
+            //noinspection GrDeprecatedAPIUsage, GroovyAssignabilityCheck
+            create(settings.rootProject)
+                    {
+                        versions '26.1','26.1.1','26.1.2','26.2','26.3','26.4'//  兼容所有26.x版本
+                        vcsVersion = '26.3'// IDE 开发时默认打开的版本
+                    }
+        }

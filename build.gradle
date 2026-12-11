@@ -3,7 +3,7 @@ plugins {
     id 'maven-publish'
 }
 
-version = project.mod_version
+version = "${property('mod_version')}+${sc.current.version}"
 group = project.maven_group
 
 base {
@@ -12,7 +12,7 @@ base {
 
 loom {
     splitEnvironmentSourceSets()
-    accessWidenerPath = file("src/main/resources/carpet-29-addition.accesswidener")
+    accessWidenerPath = rootProject.file("src/main/resources/carpet-29-addition.accesswidener")
     mods {
         "carpet-29-addition" {
             sourceSet sourceSets.main
@@ -76,7 +76,7 @@ processResources {
     inputs.property "version", project.version
     inputs.property "minecraft_version", project.minecraft_version
     inputs.property "loader_version", project.loader_version
-    filteringCharset "UTF-8"
+    filteringCharset = "UTF-8"
     filesMatching("fabric.mod.json") {
         expand "version": project.version,
                 "minecraft_version": project.minecraft_version,
@@ -141,7 +141,7 @@ java {
 }
 
 jar {
-    from("LICENSE") {
+    from(rootProject.file("LICENSE")) {
         rename { "${it}_${project.archives_base_name}" }
     }
 }
@@ -149,7 +149,7 @@ jar {
 // configure the maven publication
 publishing {
     publications {
-        create("mavenJava", MavenPublication) {
+        mavenJava(MavenPublication) {
             artifactId = project.archives_base_name
             from components.java
         }
