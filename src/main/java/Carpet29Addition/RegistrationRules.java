@@ -118,7 +118,7 @@ public class RegistrationRules
          )
     public static boolean hopperCounterParseBoxType = false; // 默认关闭
 
-    //安全的TNT硫方怪
+    //
     //? if >=26.2{
     @Rule(
             categories = {"29", FEATURE}

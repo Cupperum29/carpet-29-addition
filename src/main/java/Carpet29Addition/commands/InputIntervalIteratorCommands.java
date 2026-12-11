@@ -28,7 +28,11 @@ import java.util.TreeMap;
 
 import static net.minecraft.commands.Commands.argument;
 import static net.minecraft.commands.Commands.literal;
+//? if < 26.4{
 import static net.minecraft.commands.SharedSuggestionProvider.suggest;
+ //?}else{
+/*import static net.minecraft.commands.suggestions.SuggestionContext.suggest;
+*///?}
 
 /*
  * 注册指令
@@ -59,7 +63,9 @@ public class InputIntervalIteratorCommands implements CommandRegistrar
 //                        .requires(Requires::opCanUse)//启动遍历只允许玩家：命令方块/控制台的 source 执行完即失效，跨刻的完成播报会丢
                         .then(
                                 argument("fakePlayer", StringArgumentType.word())
-                                .suggests((c, b)
+                                .suggests(
+
+                                        (c, b)
                                         -> suggest(Suggestion.getFakePlayerSuggestions(c.getSource().getServer()), b)//限定为非shadow假人，不要玩家
                                          )
                                 .then(argument("beginInterval", IntegerArgumentType.integer(4))//开始间隔最小值为4gt，侦测器最小周期是4gt，小于这个周期也没用

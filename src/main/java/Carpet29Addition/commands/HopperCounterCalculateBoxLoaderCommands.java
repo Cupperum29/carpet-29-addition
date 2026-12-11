@@ -25,7 +25,11 @@ import java.util.List;
 
 import static net.minecraft.commands.Commands.argument;
 import static net.minecraft.commands.Commands.literal;
+//? if < 26.4{
 import static net.minecraft.commands.SharedSuggestionProvider.suggest;
+ //?}else{
+/*import static net.minecraft.commands.suggestions.SuggestLiteralString.suggestLiteral;
+*///?}
 
 /*
 让每种物品的后面多一个打包机数量和打包机倍数，即“<数量>个<倍速>倍打包机”
@@ -50,8 +54,14 @@ public class HopperCounterCalculateBoxLoaderCommands implements CommandRegistrar
                 (
                         argument("box_loader_rate", IntegerArgumentType.integer(1))
                                 .requires(c-> RegistrationRules.hopperCounterCalculateBoxLoader && CarpetSettings.hopperCounters && Requires.opCanUse(c))// // 需要规则和漏斗计数器启用（默认关闭），且玩家是创造模式且权限等级 >= 2
-                                .suggests((_, suggestionsBuilder)
-                                        -> suggest(Arrays.stream(new String[]{"12","6"}), suggestionsBuilder))//打包机倍速建议值
+                                .suggests(
+                                        //? if < 26.4{
+                                        (_, suggestionsBuilder)
+                                        -> suggest(Arrays.stream(new String[]{"12","6"}), suggestionsBuilder)//打包机倍速建议值
+                                       //?}else{
+                                        /*suggestLiteral("12","6")
+                                *///?}
+                )
                                 .executes(c ->
                                         addBoxLoaderAmount(c.getSource(), null, IntegerArgumentType.getInteger(c, "box_loader_rate"))
                                          )
@@ -67,8 +77,14 @@ public class HopperCounterCalculateBoxLoaderCommands implements CommandRegistrar
                                             argument("box_loader_rate", IntegerArgumentType.integer(1))
                                                     .requires(c
                                                             -> RegistrationRules.hopperCounterCalculateBoxLoader && CarpetSettings.hopperCounters && Requires.opCanUse(c))
-                                                    .suggests((_, suggestionsBuilder)
-                                                            -> suggest(Arrays.stream(new String[]{"12","6"}), suggestionsBuilder))
+                                                    .suggests(
+                                                            //? if < 26.4{
+                                                            (_, suggestionsBuilder)
+                                                            -> suggest(Arrays.stream(new String[]{"12","6"}), suggestionsBuilder)
+                                                            //?}else{
+                                                            /*suggestLiteral("12","6")
+                                                            *///?}
+                                                    )
                                                     .executes(c ->
                                                             addBoxLoaderAmount(c.getSource(), dyeColor, IntegerArgumentType.getInteger(c, "box_loader_rate"))
                                                     )

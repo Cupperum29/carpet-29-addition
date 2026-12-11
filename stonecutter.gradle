@@ -10,3 +10,46 @@ stonecutter.parameters {
     swaps.put 'minecraft', "\"${active.version}\";"
     swaps.put 'loader', "\"${node.project.property('loader_version')}\";"
 }
+
+def modVer = property('mod_version')
+
+// 只收集打包（不触发构建）—— 需先手动构建各版本 jar
+tasks.register('packJars') {
+    doLast {
+        def outDir = file('build/collected')
+        outDir.deleteDir()
+        outDir.mkdirs()
+        file('versions').listFiles().findAll { it.isDirectory() }.sort().each { versionDir ->
+            def libs = new File(versionDir, 'build/libs')
+            if (libs.exists()) {
+                libs.listFiles().findAll { it.name.endsWith('.jar') && !it.name.endsWith('-sources.jar') }.each { jar ->
+                    copy {
+                        from jar
+                        into outDir
+                    }
+                    println "[packJars] ${jar.name}"
+                }
+            }
+        }
+        // 打包所有 jar 为一个 zip
+        def zipName = "carpet-29-addition-${modVer}+26.x.zip"
+        def zipFile = new File(outDir, zipName)
+        ant.zip(destfile: zipFile) {
+            outDir.listFiles().findAll { it.name.endsWith('.jar') }.each { jar ->
+                ant.fileset(file: jar)
+            }
+        }
+        def jarCount = outDir.listFiles().findAll { it.name.endsWith('.jar') }.size()
+        println "[packJars] 打包: ${zipName}"
+        println "==> 已收集 ${jarCount} 个 jar + 1 个 zip 到 ${outDir.absolutePath}"
+    }
+}
+
+// 构建所有版本 + 收集打包（一步到位）
+tasks.register('collectJars') {
+    dependsOn stonecutter.tasks.names('build')
+    dependsOn 'packJars'
+}
+tasks.named('packJars').configure {
+    mustRunAfter stonecutter.tasks.names('build')
+}

@@ -96,7 +96,12 @@ public class CoralConvertHelper
         Block newBlock = coralDeadAlive.get(block);
         if(newBlock == null){return false;} //没这句其余所有的空手右键功能都会失效，因为没有对应的转换方块
         //以新方块的默认状态为底，把原状态里的属性（WATERLOGGED、FACING等）尽量拿过来
+        //? if >=26.3{
         BlockState newState = newBlock.defaultBlockState().withPropertiesOf(state);
+        //?}
+        //? if < 26.3{
+        /*BlockState newState = newBlock.withPropertiesOf(state);
+        *///?}
         level.setBlock(pos, newState, Block.UPDATE_CLIENTS); //只同步客户端，不引发邻居更新
         level.setBlocksDirty(pos, state, newState);
         //悬浮提示要用翻译键只能用HoverEvent.ShowText(Component)

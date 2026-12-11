@@ -27,7 +27,12 @@ import java.util.*;
 
 import static net.minecraft.commands.Commands.argument;
 import static net.minecraft.commands.Commands.literal;
+//? if < 26.4{
 import static net.minecraft.commands.SharedSuggestionProvider.suggest;
+//?}else{
+/*import static net.minecraft.commands.suggestions.SuggestLiteralString.suggestLiteral;
+*///?}
+
 
 /*   实现功能：计算容器容量
 *    两个模式：潜影盒模式和非盒模式
@@ -70,8 +75,13 @@ public class ContainerCapacityCalculatorCommands implements CommandRegistrar
                                 .then(
                                         argument("to", BlockPosArgument.blockPos())//角点2
                                                 .then(argument("stack_size", IntegerArgumentType.integer())//堆叠数量
-                                                           .suggests((_, suggestionsBuilder)
+                                                           .suggests(
+                                                                   //? if < 26.4{
+                                                                   (_, suggestionsBuilder)
                                                                     -> suggest(Arrays.stream(new String[]{"1", "16", "64"}), suggestionsBuilder)//只建议，验证得在execute中
+                                                                    //?}else{
+                                                                   /*suggestLiteral("1", "16", "64")
+                                                                    /^^/*///?}
                                                                     ).executes(
                                                                         c
                                                                                 -> getCapacity(
@@ -127,8 +137,13 @@ public class ContainerCapacityCalculatorCommands implements CommandRegistrar
                                                             -> getCapacityLitematicaArea(c.getSource(), 64, true) //潜影盒模式为是
                                                     ))
                                             .then(argument("stack_size", IntegerArgumentType.integer())//堆叠数量
-                                                    .suggests((_, suggestionsBuilder)
+                                                    .suggests(
+                                                            //? if < 26.4{
+                                                            (_, suggestionsBuilder)
                                                             -> suggest(Arrays.stream(new String[]{"1", "16", "64"}), suggestionsBuilder)//只建议，验证得在execute中
+                                                            //?}else{
+                                                            /*suggestLiteral("1", "16", "64")
+                                                            *///?}
                                                     ).executes(c
                                                             -> getCapacityLitematicaArea(c.getSource(), c.getArgument("stack_size", Integer.class), false //潜影盒模式为否
                                                             )

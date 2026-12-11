@@ -1,28 +1,42 @@
 package Carpet29Addition.mixins;
 
 import java.util.List;
+import java.util.Map;
 
 import com.google.common.collect.ImmutableList;
-
+import com.google.common.collect.ImmutableMap;
+import com.google.common.collect.Maps;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
+//? if >=26.3{
 import net.minecraft.core.component.BlockTransformer;
 import net.minecraft.core.component.DataComponents;
+//?}
+
 
 import net.minecraft.sounds.SoundEvents;
 
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+//? if >=26.3{
 import net.minecraft.world.item.component.BlockTransformers;
+//?}
+//? if < 26.3{
+/*import net.minecraft.world.item.ShovelItem;
+*///?}
 import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
-
+import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import static Carpet29Addition.RegistrationRules.shovelRightClickToDirt;
@@ -31,7 +45,7 @@ import static Carpet29Addition.RegistrationRules.shovelRightClickToDirt;
 想要铲子右键土径变成泥土
 要修改的类是transformBlock方法，要往里面加一个土径变泥土的转换逻辑，并且要限制玩家拿着铲子右键
 */
-
+//? if >=26.3{
 @Mixin(BlockTransformer.class)
 public class ShovelRightClickToDirtMixin
 {
@@ -82,3 +96,19 @@ public class ShovelRightClickToDirtMixin
         cir.setReturnValue(rule.transformBlock(context)); //走原版的逻辑
     }
 }
+//?}
+//靠BlockTransformer类竟然是26.3才有的，cnm
+//? if < 26.3{
+/*@Mixin(ShovelItem.class)
+public class ShovelRightClickToDirtMixin
+{
+    @Shadow
+    @Final
+    protected static Map<Block, BlockState> FLATTENABLES;
+    @Inject(method = "<clinit>", at = @At("TAIL"))
+    private static void addCustomFlattenable(CallbackInfo ci)
+    {
+        FLATTENABLES.put(Blocks.DIRT_PATH, Blocks.DIRT.defaultBlockState());
+    }
+}
+*///?}
