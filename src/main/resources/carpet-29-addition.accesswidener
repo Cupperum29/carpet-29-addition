@@ -1,3 +1,6 @@
 accessWidener v1 official
 accessible method net/minecraft/world/level/block/entity/vault/VaultServerData pauseStateUpdatingUntil (J)V
+//? if >=26.2 <26.4{
+accessible method net/minecraft/core/dispenser/FlintAndSteelDispenseItemBehavior tryIgniteExplosiveEntities (Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;)Z
+//?}
 

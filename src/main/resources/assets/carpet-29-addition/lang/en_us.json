@@ -82,7 +82,7 @@
   "carpet.rule.axeRemoveWaxFromSignConsumesDurability.desc": "Removing wax from a sign by right-clicking with an axe consumes durability of the axe",
   //Dispenser using flint and steel failure does not consume durability
   "carpet.rule.dispenserFlintAndSteelFailKeepDurability.name": "Dispenser Using Flint and Steel Failure Does Not Consume Durability",
-  "carpet.rule.dispenserFlintAndSteelFailKeepDurability.desc": "Fixes the issue where a dispenser consumes flint and steel durability when it fails to use flint and steel in versions before 26.4 (26.4 snapshot 5)",
+  "carpet.rule.dispenserFlintAndSteelFailKeepDurability.desc": "Fixes the issue where a dispenser consumes flint and steel durability when it fails to use flint and steel in 26.2~26.3",
 //Commands
   // /explainPermissionLevel
   "Carpet29Addition.command.ExplainPermissionLevel.success": "§l=============================================§r\nPermission level\n§7§l·§r§aLevel 0§r: Normal player, no cheat permissions, restricted by spawn protection, no cheat permissions, can only use basic information commands such as /tell and /me\n§7§l·§r§bLevel 1§r: Moderator, not restricted by spawn protection, otherwise the same as a normal player\n§7§l·§r§eLevel 2§r: Game master, not restricted by worldspawnpoiont protection, allowed to use cheat commands such as /tp and /give\n§7§l·§r§6Level 3§r: Server admin, allowed to use multiplayer management commands such as /kick and /ban\n§7§l·§r§cLevel 4§r: Server owner, allowed to use all commands, such as /stop and /save-all\n§l=============================================§r",
