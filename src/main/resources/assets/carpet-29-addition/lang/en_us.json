@@ -29,15 +29,7 @@
   //Right click switches coral between live and dead alarm
   "carpet.rule.switchBetweenLiveAndDeadCoralsAlarm.name": "Right Click Switches Coral Between Live and Dead Alarm",
   "carpet.rule.switchBetweenLiveAndDeadCoralsAlarm.desc": "When dead coral and live coral convert into each other, play an alarm sound and output the coordinates of the conversion, the original block and the converted block; click tp to teleport to the conversion position or click look to look at the conversion position",
-  //NC update detector
-  "carpet.rule.NCUpdateDetector.name": "NC Update Detector",
-  "carpet.rule.NCUpdateDetector.desc": "Detect NC update on wool blocks",
-  "carpet.rule.NCUpdateDetector.extra.0": "Currently the feature is not complete, so it may cause memory leaks",
-  //NC update detector broadcast radius
-  "carpet.rule.NCUpdateDetectorBroadcastRadius.name": "NC Update Detector Broadcast Radius",
-  "carpet.rule.NCUpdateDetectorBroadcastRadius.desc": "Broadcast radius of the NC update detector, default 64; players within this range will receive the update messages",
-  "carpet.rule.NCUpdateDetectorBroadcastRadius.validator": "The NC update detector broadcast radius must be within [1,128]!",
-  //Input interval traverser
+   //Input interval traverser
   "carpet.rule.inputIntervalIterator.name": "Input Interval Traverser",
   "carpet.rule.inputIntervalIterator.desc": "Traverse the input intervals within the specified range",
   //Snow golem immune to melting

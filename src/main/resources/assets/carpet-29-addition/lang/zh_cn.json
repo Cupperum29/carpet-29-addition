@@ -29,14 +29,6 @@
   //右键切换珊瑚类死活报警器
   "carpet.rule.switchBetweenLiveAndDeadCoralsAlarm.name": "右键切换珊瑚类死活报警器",
   "carpet.rule.switchBetweenLiveAndDeadCoralsAlarm.desc": "当死珊瑚类和活珊瑚类互相转换时发出报警音，输出变换的坐标、初始方块和转换后的方块，可点击tp传送至转换位置和look看向转换位置",
-  //NC更新检测器
-  "carpet.rule.NCUpdateDetector.name": "NC更新检测器",
-  "carpet.rule.NCUpdateDetector.desc": "检测羊毛方块收到的NC更新",
-  "carpet.rule.NCUpdateDetector.extra.0": "目前功能尚未完善，可能导致内存泄漏",
-  //NC更新检测器播报半径
-  "carpet.rule.NCUpdateDetectorBroadcastRadius.name": "NC更新检测器播报半径",
-  "carpet.rule.NCUpdateDetectorBroadcastRadius.desc": "NC更新检测器的播报半径，默认64,该范围内的玩家都会收到更新信息",
-  "carpet.rule.NCUpdateDetectorBroadcastRadius.validator": "NC更新检测器播报半径为[1,128]！",
   //输入间隔遍历器
   "carpet.rule.inputIntervalIterator.name": "输入间隔遍历器",
   "carpet.rule.inputIntervalIterator.desc": "遍历指定范围的输入间隔",
