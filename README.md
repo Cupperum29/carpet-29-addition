@@ -36,7 +36,7 @@
     - /piglin_trade_efficiency_calculator <猪灵数量> <物品> -> 单独输出单独输出指定物品的交易效率
   - 注意事项：1.21.6多了个失水恶魂，导致其他物品的期望发生了变化，本计算器进行了区分，因此支持1.21.6以后的版本
 - **容器进脏报警器（itemAlarmForContainer）**
-  - 分类：`29`、`储电`、`计算器`、`Scarpet脚本语言`、`实验性`
+  - 分类：`29`、`储电`、`Scarpet脚本语言`、`实验性`
   - 默认值：`关闭（false）`
   - 脚本名：`item_alarm_for_container.sc`
   - *注意事项：当前脚本代码不完整，没有关闭警报的功能，因此使用结束后一定要手动触发警报，否则不会关闭！*
@@ -81,21 +81,10 @@
   - 功能：在创造模式中，空手右键珊瑚类（珊瑚、珊瑚扇、珊瑚块）可切换死活，并且切换过来的活珊瑚不会失活
 - **右键切换珊瑚类死活报警器（switchBetweenLiveAndDeadCoralsAlarm）**
   - 分类：`29`、`创造`、`特性`
-  - 默认值：`关闭（false）`
+  - 默认值：`开启（true）`
   - 功能：提示玩家被转换的珊瑚的坐标和转换前的珊瑚和转换后的珊瑚，并提供两个用于快速定位的按钮，并播放音效加强提醒
 <img width="948" height="335" alt="image" src="https://github.com/user-attachments/assets/6e1eb6a5-f3a1-4f06-8432-884011cb4061" />
-    
-- **NC更新检测器（NCUpdateDetector）**
-  - 分类：`29`、`创造`、`特性`、`实验性`
-  - 默认值：`关闭（false）`
-  - *注意事项：目前代码不全，除了关闭规并触发一次NC更新之外没有清空总数的方法，请谨慎使用，否则会导致内存泄漏*
-  - 功能：检测羊毛方块所处坐标收到的NC更新的次数,并向播报范围内的玩家播报当前游戏刻哪个坐标被更新，更新了多少次，累计更新了多少次，更新间隔多少gt
-<img width="999" height="511" alt="image" src="https://github.com/user-attachments/assets/eac766fe-6925-4156-9e8b-14a24ebf7d1f" />
-  
-- **NC更新检测器播报半径（NCUpdateDetectorBroadcastRadius）**
-  - 分类：`29`、`创造`、`特性`、`实验性`
-  - 默认值：`64`
-  - 功能：控制NC更新检测器播报的范围
+
 - **坚韧的雪傀儡（snowGolemImmuneMelting）**
   - 分类：`29`、`特性`
   - 默认值：`关闭（false）`
@@ -172,7 +161,7 @@
       - ?listAll：是否列出前32项物品
     - `/counterContainers litematica ?shulker ?listAll` -> 使用投影的选区来统计
 - **漏斗速测速器（hopperSpeedSpeedometer）**
-  - 分类：`29`、`储电`
+  - 分类：`29`、`储电`、`计算器`
   - 默认值：`开启（true）`
   - 功能：测量机器的平均漏斗倍速（建议搭配命令方块使用）
   - 指令：
@@ -188,7 +177,7 @@
   - 功能：开启后，斧头右键可以去除告示牌上的蜡
 - **斧头告示牌去蜡消耗耐久（axeRemoveWaxFromSignConsumesDurability）**
   - 分类：`29`、`特性`
-  - 默认值：`关闭（false）`
+  - 默认值：`开启（true）`
   - 功能：开启后，斧头右键去除告示牌上的蜡时，会消耗斧头的耐久
 ### 记录器
 - `/log counterBox <羊毛颜色>` -> 在tab栏显示指定颜色的漏斗计数器里的盒子类型以及数量，默认为白色
