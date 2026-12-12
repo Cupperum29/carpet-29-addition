@@ -130,7 +130,7 @@ public class RegistrationRules
     public static boolean axeRemoveWaxFromSignConsumesDurability = true; // 默认开启
 
     //发射器使用打火石失败不消耗耐久
-    //? if < 26.4{
+    //? if >=26.2 <26.4{
     @Rule(categories = {"29", FEATURE, BUGFIX})
     public static boolean dispenserFlintAndSteelFailKeepDurability = true; // 默认开启
     //?}
