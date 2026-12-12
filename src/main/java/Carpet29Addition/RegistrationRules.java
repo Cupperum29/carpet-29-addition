@@ -32,7 +32,7 @@ public class RegistrationRules
 
     //容器进脏报警器
     @Rule(
-            categories = {"29", STORAGE_TECH, CALCULATOR, SCARPET, CREATIVE, EXPERIMENTAL},
+            categories = {"29", STORAGE_TECH, SCARPET, CREATIVE, EXPERIMENTAL},
             appSource = "item_alarm_for_container"
          )
     public static boolean itemAlarmForContainer = false; // 默认关闭
@@ -45,94 +45,64 @@ public class RegistrationRules
     public static boolean boxLoaderAmountCalculator = true; // 默认开启
 
     //漏斗计数器计算打包机数量
-    @Rule(
-            categories = {"29", STORAGE_TECH, CREATIVE, FEATURE}
-         )
+    @Rule(categories = {"29", STORAGE_TECH, CREATIVE, FEATURE})
     public static boolean hopperCounterCalculateBoxLoader = false; // 默认关闭
 
     //铲子右键土径变成泥土
-    @Rule(
-            categories = {"29", SURVIVAL, FEATURE}
-         )
+    @Rule(categories = {"29", SURVIVAL, FEATURE})
     public static boolean shovelRightClickToDirt = false; // 默认关闭
 
     //右键切换珊瑚类死活
-    @Rule(
-            categories = {"29", CREATIVE, FEATURE}
-         )
+    @Rule(categories = {"29", CREATIVE, FEATURE})
     public static boolean switchBetweenLiveAndDeadCorals = false; // 默认关闭
 
     //右键切换珊瑚类死活报警器
-    @Rule(
-            categories = {"29", CREATIVE, FEATURE}
-         )
-    public static boolean switchBetweenLiveAndDeadCoralsAlarm = false; // 默认关闭
+    @Rule(categories = {"29", CREATIVE, FEATURE})
+    public static boolean switchBetweenLiveAndDeadCoralsAlarm = true; // 默认关闭
 
     //输入间隔遍历器
-    @Rule(
-            categories = {"29", CREATIVE, FEATURE, STORAGE_TECH}
-         )
+    @Rule(categories = {"29", CREATIVE, FEATURE, STORAGE_TECH})
     public static boolean inputIntervalIterator = false; // 默认关闭
 
     //雪傀儡免疫融化
-    @Rule(
-            categories = {"29", FEATURE}
-         )
+    @Rule(categories = {"29", FEATURE})
     public static boolean snowGolemImmuneMelting = false; // 默认关闭
 
     //容器容量计算器
-    @Rule(
-            categories = {"29", STORAGE_TECH, CALCULATOR}
-         )
+    @Rule(categories = {"29", STORAGE_TECH, CALCULATOR})
     public static boolean containerCapacityCalculator = true; // 默认开启
 
     //TNT不会被其他TNT引燃
-    @Rule(
-            categories = {"29", FEATURE}
-         )
+    @Rule(categories = {"29", FEATURE})
     public static boolean tntImmuneToOtherTntIgnition = false; // 默认关闭
 
     //幻翼忽略玩家
-    @Rule(
-            categories = {"29", FEATURE}
-         )
+    @Rule(categories = {"29", FEATURE})
     public static boolean phantomIgnorePlayer = false; // 默认关闭
 
     //漏斗计数器统计潜影盒类型
-    @Rule(
-            categories = {"29", FEATURE, STORAGE_TECH}
-         )
+    @Rule(categories = {"29", FEATURE, STORAGE_TECH})
     public static boolean hopperCounterParseBoxType = false; // 默认关闭
 
-    //
+    //安全的TNT硫方怪
     //? if >=26.2{
-    @Rule(
-            categories = {"29", FEATURE}
-         )
+    @Rule(categories = {"29", FEATURE})
     public static boolean safeTntSulfurCube = false; // 默认关闭
     //?}
     //诸葛连弩
-    @Rule(
-            categories = {"29", FEATURE}
-         )
+    @Rule(categories = {"29", FEATURE})
     public static boolean ZhugeCrossbow = false; // 默认关闭
 
     //宝库无冷却
-    @Rule(
-            categories = {"29", FEATURE}
-         )
+    @Rule(categories = {"29", FEATURE})
     public static boolean vaultNoCooldown = false; // 默认关闭
 
     //开启宝库不消耗钥匙
-    @Rule(
-            categories = {"29", FEATURE}
-         )
+    @Rule(categories = {"29", FEATURE})
     public static boolean noTrialKeyConsumption = false; // 默认关闭
 
     //无害的掠夺者
-    @Rule(
-            categories = {"29", FEATURE}
-         )
+    @Rule(categories = {"29", FEATURE})
     public static boolean harmlessPillagers = false; // 默认关闭
 
     //假人默认游戏模式
@@ -144,26 +114,24 @@ public class RegistrationRules
     public static String botGameMode = "false"; // 默认关闭
 
     //大宗物品计数器
-    @Rule(
-            categories = {"29", STORAGE_TECH}
-         )
+    @Rule(categories = {"29", STORAGE_TECH})
     public static boolean bulkItemCounter = true; // 默认开启
 
     //漏斗速测速器
-    @Rule(
-            categories = {"29", STORAGE_TECH}
-         )
+    @Rule(categories = {"29", STORAGE_TECH, CALCULATOR})
     public static boolean hopperSpeedSpeedometer = true; // 默认开启
 
     //斧头告示牌去蜡
-    @Rule(
-            categories = {"29", FEATURE}
-         )
+    @Rule(categories = {"29", FEATURE})
     public static boolean axeRemoveWaxFromSign = false; // 默认关闭
 
     //斧头告示牌去蜡消耗耐久
-    @Rule(
-            categories = {"29", FEATURE}
-         )
-    public static boolean axeRemoveWaxFromSignConsumesDurability = false; // 默认关闭
+    @Rule(categories = {"29", FEATURE})
+    public static boolean axeRemoveWaxFromSignConsumesDurability = true; // 默认开启
+
+    //发射器使用打火石失败不消耗耐久
+    //? if < 26.4{
+    @Rule(categories = {"29", FEATURE, BUGFIX})
+    public static boolean launcherUseFireworkWithoutConsumption = true; // 默认开启
+    //?}
 }
