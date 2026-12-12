@@ -6,6 +6,9 @@
   "mixins": [
     "axeRemoveWaxFromSignMixin",
     "BotGameModeMixin",
+    //? if >=26.2 <26.4{
+    "DispenserFlintAndSteelFailKeepDurabilityMixin",
+    //?}
     "GamemodeCommandSyncMixin",
     "HarmlessPillagersMixin",
     "HopperCounterCalculateBoxLoaderMixin",
@@ -13,9 +16,7 @@
     "InputIntervalIteratorServerPlayerMixin",
     "NoTrialKeyConsumptionMixin",
     "PhantomIgnorePlayerMixin",
-    //? if >=26.2{
     "SafeTntSulfurCubeMixin",
-    //?}
     "ShovelRightClickToDirtMixin",
     "SnowGolemImmuneMeltingMixin",
     "SwitchBetweenLiveAndDeadCoralsMixin",
