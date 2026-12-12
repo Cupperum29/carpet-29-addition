@@ -10,9 +10,62 @@ base {
     archivesName = project.archives_base_name
 }
 
+// === Stonecutter 不预处理资源文件，配置阶段生成条件处理后的 access widener ===
+// Loom 在配置阶段需要 access widener 来拓宽方法访问权限（compileJava 在 processResources 之前）
+def mcVer = sc.current.version
+
+def processConditionalComments = { File src, String version ->
+    if (!src.exists()) return ""
+    def lines = src.readLines()
+    def result = []
+    def skip = false
+    lines.each { line ->
+        def trimmed = line.trim()
+        if (trimmed.startsWith("//? if")) {
+            def cond = trimmed.replaceAll(/^\/\/\? if\s+/, "").replaceAll(/\{.*$/, "").trim()
+            def allMatch = true
+            cond.split(/\s+/).each { part ->
+                def m = (part =~ /^([<>=!]+)(.+)$/)
+                if (m.matches()) {
+                    def op = m[0][1]
+                    def target = m[0][2].trim()
+                    def pa = version.split('\\.')*.toInteger()
+                    def pb = target.split('\\.')*.toInteger()
+                    def maxLen = Math.max(pa.size(), pb.size())
+                    def cmp = 0
+                    for (int i = 0; i < maxLen; i++) {
+                        def va = i < pa.size() ? pa[i] : 0
+                        def vb = i < pb.size() ? pb[i] : 0
+                        if (va != vb) { cmp = va - vb; break }
+                    }
+                    def match = true
+                    if (op == '>=') match = cmp >= 0
+                    else if (op == '<=') match = cmp <= 0
+                    else if (op == '>') match = cmp > 0
+                    else if (op == '<') match = cmp < 0
+                    else if (op == '!=') match = cmp != 0
+                    else if (op == '==') match = cmp == 0
+                    if (!match) { allMatch = false }
+                }
+            }
+            skip = !allMatch
+        } else if (trimmed.startsWith("//?}")) {
+            skip = false
+        } else if (!skip) {
+            result << line
+        }
+    }
+    return result.join('\n') + '\n'
+}
+
+// 配置阶段生成处理后的 access widener（Loom 编译时用此文件拓宽方法访问）
+def genAw = new File(buildDir, "generated/accesswidener/carpet-29-addition.accesswidener")
+genAw.parentFile.mkdirs()
+genAw.text = processConditionalComments(rootProject.file("src/main/resources/carpet-29-addition.accesswidener"), mcVer)
+
 loom {
     splitEnvironmentSourceSets()
-    accessWidenerPath = rootProject.file("src/main/resources/carpet-29-addition.accesswidener")
+    accessWidenerPath = genAw
     mods {
         "carpet-29-addition" {
             sourceSet sourceSets.main
@@ -84,52 +137,14 @@ processResources {
     }
 }
 
-// Stonecutter 只预处理 .java 源码，不处理 .json 资源文件
-// 手动处理 mixins.json 中的 //? 条件注释
-def mcVer = sc.current.version
-
+// processResources doLast 处理 jar 中的资源文件（移除 //? 条件注释）
+// access widener 的编译期处理已在配置阶段完成（genAw），这里只处理打包进 jar 的副本
 tasks.named('processResources').configure {
     doLast {
-        def f = file("${buildDir}/resources/main/carpet-29-addition.mixins.json")
-        if (!f.exists()) return
-        def lines = f.readLines()
-        def result = []
-        def skip = false
-        lines.each { line ->
-            def trimmed = line.trim()
-            if (trimmed.startsWith("//? if")) {
-                def cond = trimmed.replaceAll(/^\/\/\? if\s+/, "").replaceAll(/\{.*$/, "").trim()
-                def m = (cond =~ /^([<>=!]+)(.+)$/)
-                if (m.matches()) {
-                    def op = m[0][1]
-                    def target = m[0][2].trim()
-                    def pa = mcVer.split('\\.')*.toInteger()
-                    def pb = target.split('\\.')*.toInteger()
-                    def maxLen = Math.max(pa.size(), pb.size())
-                    def cmp = 0
-                    for (int i = 0; i < maxLen; i++) {
-                        def va = i < pa.size() ? pa[i] : 0
-                        def vb = i < pb.size() ? pb[i] : 0
-                        if (va != vb) { cmp = va - vb; break }
-                    }
-                    def match = true
-                    if (op == '>=') match = cmp >= 0
-                    else if (op == '<=') match = cmp <= 0
-                    else if (op == '>') match = cmp > 0
-                    else if (op == '<') match = cmp < 0
-                    else if (op == '!=') match = cmp != 0
-                    else if (op == '==') match = cmp == 0
-                    skip = !match
-                } else {
-                    skip = false
-                }
-            } else if (trimmed.startsWith("//?}")) {
-                skip = false
-            } else if (!skip) {
-                result << line
-            }
-        }
-        f.text = result.join('\n') + '\n'
+        def aw = file("${buildDir}/resources/main/carpet-29-addition.accesswidener")
+        if (aw.exists()) aw.text = processConditionalComments(aw, mcVer)
+        def mj = file("${buildDir}/resources/main/carpet-29-addition.mixins.json")
+        if (mj.exists()) mj.text = processConditionalComments(mj, mcVer)
     }
 }
 
