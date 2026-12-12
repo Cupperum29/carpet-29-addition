@@ -132,6 +132,6 @@ public class RegistrationRules
     //发射器使用打火石失败不消耗耐久
     //? if < 26.4{
     @Rule(categories = {"29", FEATURE, BUGFIX})
-    public static boolean launcherUseFireworkWithoutConsumption = true; // 默认开启
+    public static boolean dispenserFlintAndSteelFailKeepDurability = true; // 默认开启
     //?}
 }
