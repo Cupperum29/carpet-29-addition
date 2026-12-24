@@ -236,4 +236,8 @@ public class RegistrationRules
     //38.雪傀儡能使水结冰
     @Rule(categories = {"29", FEATURE})
     public static boolean snowGolemFreezeWater = false;
+
+    //39.更简单的生成掉落物指令
+    @Rule(categories = {"29", STORAGE_TECH, CREATIVE})
+    public static boolean easierSummonItemCommands = false;
 }
