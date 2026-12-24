@@ -35,6 +35,7 @@ public class Carpet29AdditionServer implements CarpetExtension, ModInitializer
 {
     public static final String MOD_ID = "carpet-29-addition";
     public static final String MOD_FANCY_NAME = "Carpet 29 Addition";
+    public static final String MOD_FANCY_NAME_NO_SPACE = "Carpet29Addition";
     public static final String BASE_CATEGORY = "29";
     //scarpet脚本和库文件的路径
     private static final String SCRIPT_DIR = "assets/" + MOD_ID + "/scarpet/";
