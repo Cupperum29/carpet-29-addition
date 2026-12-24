@@ -54,7 +54,10 @@ public class EasierSummonItemCommands  implements CommandRegistrar
     {
         Vec3 pos = source.getPosition().subtract(0, 1, 0);//向下移动一格
         Level level = source.getLevel();
+        //?if >=26.1
         ItemStack stack = new ItemStack(itemInput.item(), count);
+        //? else
+        //ItemStack stack = new ItemStack(itemInput.item, count);
         ItemEntity droppedItem = new ItemEntity(level, pos.x, pos.y, pos.z, stack, 0, 0, 0);//三个0取消随机动量
         droppedItem.setNoPickUpDelay();
         level.addFreshEntity(droppedItem);
