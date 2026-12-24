@@ -37,11 +37,10 @@ public class EasierSummonItemCommands  implements CommandRegistrar
                 .requires(Requires.booleanRulesAndOps(() -> easierSummonItemCommands));
         //不带位置
         summonItemCommands.then(
-                        //? if < 26.4{
+                        //? if < 26.4
                 argument("item", ItemArgument.item(context))
-                        //? }else{
-                        /*.then(argument("item", ItemArgument.item())
-                         *///? }
+                        //? else
+                        //.then(argument("item", ItemArgument.item())
                         .executes(c -> summonItem(c.getSource(), c.getArgument("item", ItemInput.class), 1))
                         .then(argument("count", integer(1))
                                 .executes(c ->
@@ -56,8 +55,9 @@ public class EasierSummonItemCommands  implements CommandRegistrar
         Level level = source.getLevel();
         //?if >=26.1
         ItemStack stack = new ItemStack(itemInput.item(), count);
-        //? else
+        //?else
         //ItemStack stack = new ItemStack(itemInput.item, count);
+        //下面抄生物掉落物的逻辑
         ItemEntity droppedItem = new ItemEntity(level, pos.x, pos.y, pos.z, stack, 0, 0, 0);//三个0取消随机动量
         droppedItem.setNoPickUpDelay();
         level.addFreshEntity(droppedItem);
