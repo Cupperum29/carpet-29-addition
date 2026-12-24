@@ -5,7 +5,7 @@ import Carpet29Addition.recipes.ModRecipes;
 import Carpet29Addition.utils.LoggerLoader;
 import Carpet29Addition.network.NetworkLoader;
 import Carpet29Addition.utils.CommandLoader;
-import Carpet29Addition.utils.Carpet29AdditionTranslation;
+import Carpet29Addition.utils.Translator;
 
 import carpet.CarpetExtension;
 import carpet.CarpetServer;
@@ -137,7 +137,7 @@ public class Carpet29AdditionServer implements CarpetExtension, ModInitializer
     @Override
     public Map<String, String> canHasTranslations(String lang)//获取所有翻译
     {
-        return Carpet29AdditionTranslation.getTranslationFromResourcePath(lang);
+        return Translator.getTranslationFromResourcePath(lang);
     }
     @Override
     public String version()
