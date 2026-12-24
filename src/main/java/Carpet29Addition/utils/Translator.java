@@ -26,4 +26,15 @@ public class Translator
         Gson gson = new GsonBuilder().setLenient().create(); // setLenient : 允许在 JSON 中包含注释，即“// 这是一个注释”或“/* 这是一个注释 */”
         return gson.fromJson(jsonData, new TypeToken<Map<String, String>>() {}.getType());//将 JSON 字符串解析为 Map<String, String> 类型
     }
+    //29格式的翻译键
+    //格式:路径名（.分隔）+自定义结尾键名
+    private static final StackWalker WALKER = StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE);
+    public static String get29StyledTranslationKey(String custom)
+    {
+        return WALKER.getCallerClass().getCanonicalName() + "." + custom;
+                                    //getName():路径名（.分隔）+类名——内部类用$连接
+                                    //getSimpleName():类名
+                                    //getCanonicalName():路径名（/分隔）+类名——内部类用.连接
+                                    //getPackageName():包名（.分隔）
+    }
 }
