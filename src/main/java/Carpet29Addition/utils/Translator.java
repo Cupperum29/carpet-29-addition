@@ -9,6 +9,7 @@ import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 
 import org.apache.commons.io.IOUtils;
 
@@ -35,6 +36,7 @@ public class Translator
     //29格式的翻译键
     //格式:路径名（.分隔）+自定义结尾键名
     private static final StackWalker WALKER = StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE);
+    //这个方法仅用于方便下面的方法复制代码，不得调用
     public static String get29StyledTranslationKey(String custom)
     {
         if(custom.startsWith("."))custom = custom.substring(1);
@@ -46,19 +48,19 @@ public class Translator
     }
 
     //翻译键
-    public static Component get29StyledTranslationComponent(String custom)//主要是指令用的无颜色方法，因为他自带红色
+    public static MutableComponent get29StyledTranslationComponent(String custom)//主要是指令用的无颜色方法，因为他自带红色
     {
         if(custom.startsWith("."))custom = custom.substring(1);
         String key = WALKER.getCallerClass().getCanonicalName() + "." + custom;
         return Component.translatable(key);
     }
-    public static Component get29StyledTranslationComponent(String custom, ChatFormatting color)//带颜色
+    public static MutableComponent get29StyledTranslationComponent(String custom, ChatFormatting color)//带颜色
     {
         if(custom.startsWith("."))custom = custom.substring(1);
         String key = WALKER.getCallerClass().getCanonicalName() + "." + custom;
         return Component.translatable(key).withStyle(color);
     }
-    public static Component get29StyledTranslationComponent(String custom, ChatFormatting color,Object... args)//带参数
+    public static MutableComponent get29StyledTranslationComponent(String custom, ChatFormatting color,Object... args)//带参数
     {
         if(custom.startsWith("."))custom = custom.substring(1);
         String key = WALKER.getCallerClass().getCanonicalName() + "." + custom;
@@ -78,7 +80,12 @@ public class Translator
         String key = WALKER.getCallerClass().getCanonicalName() + "." + custom;
         source.sendSuccess(() -> Component.translatable(key).withStyle(color), false);
     }
-
+    public static void sendSuccessTranslatableKey(CommandSourceStack source, String custom, ChatFormatting color, Object... args)
+    {
+        if(custom.startsWith("."))custom = custom.substring(1);
+        String key = WALKER.getCallerClass().getCanonicalName() + "." + custom;
+        source.sendSuccess(() -> Component.translatable(key,args).withStyle(color), false);
+    }
     //客户端给指令源发消息
     public static void sendFeedBackTranslatableKey(FabricClientCommandSource source, String custom, ChatFormatting color)//带颜色
     {
