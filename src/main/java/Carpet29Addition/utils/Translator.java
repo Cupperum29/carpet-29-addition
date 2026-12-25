@@ -48,7 +48,7 @@ public class Translator
     }
 
     //翻译键
-    public static MutableComponent get29StyledTranslationComponent(String custom)//主要是指令用的无颜色方法，因为他自带红色
+    public static MutableComponent get29StyledTranslationComponent(String custom)//主要是指令抛异常用的无颜色方法，因为他自带红色
     {
         if(custom.startsWith("."))custom = custom.substring(1);
         String key = WALKER.getCallerClass().getCanonicalName() + "." + custom;
