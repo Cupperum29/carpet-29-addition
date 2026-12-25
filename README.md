@@ -2,6 +2,11 @@
 # Carpet 29 Addition 
 ## 简介
 29的一些妙妙工具，尤其为储电添加了一些实用的工具
+## 其他版本移植
+以下旧版本由社区移植并独立维护（非本仓库发布，包含版本适配与额外功能，更新进度可能与本仓库不同）：
+- Minecraft 1.21.1：https://github.com/5hizuku/carpet-29-addition-1.21.1
+- Minecraft 1.21.4：https://github.com/5hizuku/carpet-29-addition-1.21.4
+- Minecraft 1.21.8：https://github.com/5hizuku/carpet-29-addition-1.21.8
 ## 内容
 ### 指令
 - `/explainPermissionLevel` \
