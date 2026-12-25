@@ -9,12 +9,10 @@ import fi.dy.masa.litematica.selection.AreaSelection;
 import fi.dy.masa.litematica.selection.Box;
 
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
-
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -46,13 +44,13 @@ public class SendPairPos implements ClientNetworkRegistrar
                             LocalPlayer player = context.player();
                             client.execute(() ->
                                     {
-                                        //这里直接抄wikirender的代码😋
+                                        //直接抄wikirender的代码😋
                                         AreaSelection selection = DataManager.getSelectionManager().getCurrentSelection();
                                         if (selection == null)
                                         {
                                             //投影无选区
                                             //? if >=26.1{
-                                            player.sendSystemMessage(get29StyledTranslationComponent("NO_AREA_SELECTED"));//当前没有选区！红色
+                                            player.sendSystemMessage(get29StyledTranslationComponent("NO_AREA_SELECTED", ChatFormatting.RED));//当前没有选区！
                                             //?}else{
                                             /*player.displayClientMessage(get29StyledTranslationComponent("NO_AREA_SELECTED"), false);
                                             *///?}
@@ -63,7 +61,7 @@ public class SendPairPos implements ClientNetworkRegistrar
                                         {
                                             //投影选区无效
                                             //? if >=26.1{
-                                            player.sendSystemMessage(get29StyledTranslationComponent("INVALID_AREA"));//无效选区！红色
+                                            player.sendSystemMessage(get29StyledTranslationComponent("INVALID_AREA", ChatFormatting.RED));//无效选区！
                                             //?}else{
                                             /*player.displayClientMessage(get29StyledTranslationComponent("INVALID_AREA"), false);
                                             *///?}
