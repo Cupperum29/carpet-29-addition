@@ -7,6 +7,8 @@ import org.slf4j.LoggerFactory;
 
 import java.util.List;
 
+import static Carpet29Addition.Carpet29AdditionServer.MOD_ID;
+
 /**
  * 自动发现并注册 {@code Carpet29Addition.client.network} 包（含子包）下所有
  * {@link ClientNetworkRegistrar} 的实现类——NetworkLoader 的客户端翻版。
@@ -19,7 +21,7 @@ import java.util.List;
  */
 public final class ClientNetworkLoader
 {
-    private static final Logger LOGGER = LoggerFactory.getLogger("carpet-29-addition");
+    private static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
     /** 要扫描的包，子包会被一并扫描 */
     private static final String CLIENT_NETWORK_PACKAGE = "Carpet29Addition.client.network";
@@ -37,7 +39,7 @@ public final class ClientNetworkLoader
         {
             registrar.registerClientReceivers();
         }
-        LOGGER.info("[carpet-29-addition] 已自动注册 {} 个客户端网络接收器", registrars.size());
+        LOGGER.info("已自动注册 {} 个客户端网络接收器", registrars.size());
     }
 
     private static synchronized List<ClientNetworkRegistrar> instances()
