@@ -20,7 +20,7 @@ import fi.dy.masa.litematica.schematic.placement.SchematicPlacement;
 import fi.dy.masa.litematica.schematic.placement.SchematicPlacementManager;
 
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
-
+import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -180,7 +180,7 @@ public class LitematicaPasteStackablyCommands implements ClientCommandRegistrar
             //这里不用判断区块是否加载，因为自带判断，未加载区块他会直接暂停粘贴任务
             manager.pastePlacementToWorld(placement, source.getClient());
         }
-        sendFeedBackTranslatableKey(source, "pasteStackably.success");
+        sendFeedBackTranslatableKey(source, "pasteStackably.success", ChatFormatting.AQUA);
         return 1;
     }
 }
