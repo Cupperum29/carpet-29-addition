@@ -101,13 +101,13 @@ public class BulkItemCounterCommands implements CommandRegistrar
     public void register(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext context){}
 
     //brigadier格式的无物品提示
-    public static final SimpleCommandExceptionType noItemExceptionType
+    public static final SimpleCommandExceptionType noItemException
             = new SimpleCommandExceptionType(get29StyledTranslationComponent("NO_ITEM"));//范围内的容器中没有物品！
     //无容器提示
-    public static final SimpleCommandExceptionType noContainerExceptionType
+    public static final SimpleCommandExceptionType noContainerException
             = new SimpleCommandExceptionType(get29StyledTranslationComponent("NO_CONTAINER"));//范围内没有容器！
     //区块全部未加载提示：按区块遍历会跳过未加载区块，所以要跟“真的没放容器”区分开
-    public static final SimpleCommandExceptionType noLoadedChunkExceptionType
+    public static final SimpleCommandExceptionType noLoadedChunkException
             = new SimpleCommandExceptionType(get29StyledTranslationComponent("NO_LOADED_CHUNK"));//范围内的区块都没有加载，无法统计！
     //发包后保存的参数：额外记下维度和过期 tick。
     //维度：玩家在“发包”和“回包”之间换了维度的话，旧坐标算到新维度里结果是错的，要拒绝。谁会在几十毫秒的时间内换维度啊我靠
@@ -134,10 +134,10 @@ public class BulkItemCounterCommands implements CommandRegistrar
         if (scanResult.containers() == 0)
         {
             //一个容器都没有：要区分“玩家没放容器”和“区块根本没加载”，后者不是玩家的配置问题
-            if (scanResult.skippedChunks() > 0) throw noLoadedChunkExceptionType.create();
-            throw noContainerExceptionType.create();
+            if (scanResult.skippedChunks() > 0) throw noLoadedChunkException.create();
+            throw noContainerException.create();
         }
-        if(counter.isEmpty()) throw noItemExceptionType.create();
+        if(counter.isEmpty()) throw noItemException.create();
         //有区块没加载时结果会偏小，先提醒玩家，避免把偏小的结果当真
         if (scanResult.skippedChunks() > 0)
         {
