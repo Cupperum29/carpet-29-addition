@@ -2,7 +2,10 @@ package Carpet29Addition.commands.validators;
 
 import carpet.patches.EntityPlayerMPFake;
 import carpet.utils.Messenger;
+import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
+
+import static Carpet29Addition.utils.Translator.get29StyledTranslationComponent;
 
 public class PlayerEntityType
 {
@@ -11,7 +14,7 @@ public class PlayerEntityType
     {
         if(source.getServer().getPlayerList().getPlayer(playerEntityName) == null)
         {
-            Messenger.m(source, "rb 假人 " + playerEntityName, "r 不存在，请重新输入！");
+            Messenger.m(source, get29StyledTranslationComponent("PLAYER_NOT_EXIST", ChatFormatting.RED, playerEntityName));
             return false;
         }
         return true;
@@ -21,7 +24,7 @@ public class PlayerEntityType
     {
         if(!(source.getServer().getPlayerList().getPlayer(playerEntityName) instanceof EntityPlayerMPFake))
         {
-            Messenger.m(source, "rb 假人 " + playerEntityName, "r 不是假人，请重新输入！");
+            Messenger.m(source, get29StyledTranslationComponent("NOT_BOT", ChatFormatting.RED, playerEntityName));
             return false;
         }
         return true;
@@ -33,13 +36,18 @@ public class PlayerEntityType
         {
             return true;//不是 shadow 假人
         }
-        return switch (shadow) {
-            case 1 -> {
-                Messenger.m(source, "rb 假人 " + playerEntityName, "r 是玩家shadow出来的假人，请重新输入！");
+        return switch (shadow)
+        {
+            case 1 ->
+            {
+                Messenger.m(source, get29StyledTranslationComponent("warn.SHADOW_BOT", ChatFormatting.RED, playerEntityName));
+                //Messenger.m(source, "rb 假人 " + playerEntityName, "r 是玩家shadow出来的假人，请重新输入！");
                 yield false;
             }
-            case 0 -> {
-                Messenger.m(source, "y 假人 " + playerEntityName + " 是玩家shadow出来的假人，请注意！");
+            case 0 ->
+            {
+                Messenger.m(source, get29StyledTranslationComponent("hint.SHADOW_BOT", ChatFormatting.YELLOW, playerEntityName));
+                //Messenger.m(source, "y 假人 " + playerEntityName + " 是玩家shadow出来的假人，请注意！");
                 yield true;
             }
             case -1 -> true;
