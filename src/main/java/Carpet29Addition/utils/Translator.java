@@ -3,7 +3,7 @@ package Carpet29Addition.utils;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.reflect.TypeToken;
-
+import net.minecraft.network.chat.Component;
 import org.apache.commons.io.IOUtils;
 
 import java.io.IOException;
@@ -11,6 +11,7 @@ import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.Collections;
 import java.util.Map;
+import java.util.function.Supplier;
 
 public class Translator
 {
@@ -31,10 +32,24 @@ public class Translator
     private static final StackWalker WALKER = StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE);
     public static String get29StyledTranslationKey(String custom)
     {
-        return WALKER.getCallerClass().getCanonicalName() + "." + custom;
+        if(custom.startsWith("."))custom = custom.substring(1);
+        return WALKER.getCallerClass().getCanonicalName() + "." + custom;//获取调用该方法的路径名
                                     //getName():路径名（.分隔）+类名——内部类用$连接
                                     //getSimpleName():类名
                                     //getCanonicalName():路径名（/分隔）+类名——内部类用.连接
                                     //getPackageName():包名（.分隔）
+    }
+    public static Component get29StyledTranslationComponent(String custom)
+    {
+        if(custom.startsWith("."))custom = custom.substring(1);
+        String key = WALKER.getCallerClass().getCanonicalName() + "." + custom;
+        return Component.translatable(key);
+    }
+
+    public static Supplier<Component> get29StyledTranslationComponentSupplier(String custom)
+    {
+        if(custom.startsWith("."))custom = custom.substring(1);
+        String key = WALKER.getCallerClass().getCanonicalName() + "." + custom;
+        return () -> Component.translatable(key);
     }
 }
