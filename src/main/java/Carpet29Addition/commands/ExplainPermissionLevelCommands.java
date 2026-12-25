@@ -8,7 +8,7 @@ import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 
-import static Carpet29Addition.utils.Translator.get29StyledTranslationComponentSupplier;
+import static Carpet29Addition.utils.Translator.get29StyledTranslationComponent;
 
 public class ExplainPermissionLevelCommands implements CommandRegistrar
 {
@@ -17,7 +17,7 @@ public class ExplainPermissionLevelCommands implements CommandRegistrar
     {
         dispatcher.register(Commands.literal("explainPermissionLevel").executes(context ->
         {
-            context.getSource().sendSuccess(get29StyledTranslationComponentSupplier("success"), false);
+            context.getSource().sendSuccess(() -> get29StyledTranslationComponent("success"), false);
             return 1;
         }));
     }
