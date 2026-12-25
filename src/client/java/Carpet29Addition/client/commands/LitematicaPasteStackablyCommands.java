@@ -5,9 +5,11 @@ import Carpet29Addition.client.commands.validators.Requires;
 import Carpet29Addition.helpers.LitematicaSelectionHelper;
 
 import com.mojang.brigadier.CommandDispatcher;
-//? if < 26.4{
+//? if < 26.4
 import com.mojang.brigadier.arguments.IntegerArgumentType;
-//? }
+//? else
+//import net.minecraft.commands.arguments.IntegerArgument;
+
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
@@ -20,17 +22,11 @@ import fi.dy.masa.litematica.schematic.placement.SchematicPlacementManager;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 
 import net.minecraft.commands.CommandBuildContext;
-//? if >= 26.4{
-/*import net.minecraft.commands.arguments.IntegerArgument;
-*///? }
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Vec3i;
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
-
-import static Carpet29Addition.RegistrationRules.litematicaPasteStackably;
 
 //? if >= 26.1{
 import static net.fabricmc.fabric.api.client.command.v2.ClientCommands.argument;
@@ -41,6 +37,8 @@ import static net.fabricmc.fabric.api.client.command.v2.ClientCommandManager.lit
 *///? }
 import static net.minecraft.world.level.block.Rotation.CLOCKWISE_90;
 import static net.minecraft.world.level.block.Rotation.COUNTERCLOCKWISE_90;
+import static Carpet29Addition.RegistrationRules.litematicaPasteStackably;
+import static Carpet29Addition.utils.Translator.*;
 
 //堆叠粘贴投影指令
 //第一次写客户端指令，要慢慢来
@@ -52,9 +50,9 @@ import static net.minecraft.world.level.block.Rotation.COUNTERCLOCKWISE_90;
 //    /stackAndPasteScheme <times> -> 自动解析当前投影大小，让投影互相紧贴着粘贴
 public class LitematicaPasteStackablyCommands implements ClientCommandRegistrar
 {
-    private static final SimpleCommandExceptionType NO_LITEMATICA = new SimpleCommandExceptionType(Component.literal("安装投影模组后方可使用该指令！"));
-    private static final SimpleCommandExceptionType RULE_OFF = new SimpleCommandExceptionType(Component.literal("规则未开启！"));
-    private static final SimpleCommandExceptionType UNSELECTED = new SimpleCommandExceptionType(Component.literal("当前尚未选择放置！"));
+    private static final SimpleCommandExceptionType NO_LITEMATICA = new SimpleCommandExceptionType(get29StyledTranslationComponent("NO_LITEMATICA"));//安装投影模组后方可使用该指令！
+    private static final SimpleCommandExceptionType RULE_OFF = new SimpleCommandExceptionType(get29StyledTranslationComponent("RULE_OFF"));//规则未开启！
+    private static final SimpleCommandExceptionType UNSELECTED = new SimpleCommandExceptionType(get29StyledTranslationComponent("UNSELECTED"));//当前尚未选择放置！
 
     @Override
     public void register
@@ -93,9 +91,7 @@ public class LitematicaPasteStackablyCommands implements ClientCommandRegistrar
     // /pastescheme <steps> <times>
     public int pasteStackably(FabricClientCommandSource source, int times, int steps) throws CommandSyntaxException
     {
-        if(!LitematicaSelectionHelper.isAvailable())throw NO_LITEMATICA.create();
-        if(!litematicaPasteStackably)throw RULE_OFF.create();
-        DataManager.getSchematicPlacementManager().pasteCurrentPlacementToWorld(source.getClient());
+        pasteStackably(source);
 //下面参照方法actionPerformedWithButton里的写法
 //actionPerformedWithButton原本的写法新建出来的放置的旋转角度和镜像翻转程度都为NONE，要手动同步当前选中的放置
         Direction direction = source.getPlayer().getDirection();
@@ -141,9 +137,7 @@ public class LitematicaPasteStackablyCommands implements ClientCommandRegistrar
     //自动解析旋转后的投影在玩家朝向上的长度，然后当作步进
     public int pasteStackably(FabricClientCommandSource source, int times) throws CommandSyntaxException
     {
-        if(!LitematicaSelectionHelper.isAvailable())throw NO_LITEMATICA.create();
-        if(!litematicaPasteStackably)throw RULE_OFF.create();
-        DataManager.getSchematicPlacementManager().pasteCurrentPlacementToWorld(source.getClient());
+        pasteStackably(source);
         Direction direction = source.getPlayer().getDirection();
         SchematicPlacement currentPlacement = DataManager.getSchematicPlacementManager().getSelectedSchematicPlacement();
         if(currentPlacement == null)throw UNSELECTED.create();
@@ -186,6 +180,7 @@ public class LitematicaPasteStackablyCommands implements ClientCommandRegistrar
             //这里不用判断区块是否加载，因为自带判断，未加载区块他会直接暂停粘贴任务
             manager.pastePlacementToWorld(placement, source.getClient());
         }
+        sendFeedBackTranslatableKey(source, "pasteStackably.success");
         return 1;
     }
 }
