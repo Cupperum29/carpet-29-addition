@@ -7,11 +7,6 @@ import Carpet29Addition.network.registration.LitematicaSelectionArea;
 import Carpet29Addition.utils.CommandRegistrar;
 
 import com.mojang.brigadier.CommandDispatcher;
-//? if < 26.4{
-import static com.mojang.brigadier.arguments.IntegerArgumentType.integer;
-//?}else{
-/*import static net.minecraft.commands.arguments.IntegerArgument.integer;
-*///?}
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
@@ -32,11 +27,14 @@ import net.minecraft.world.level.block.entity.ShulkerBoxBlockEntity;
 
 import java.util.*;
 
+import static Carpet29Addition.utils.Translator.get29StyledTranslationComponent;
 import static net.minecraft.commands.Commands.argument;
 import static net.minecraft.commands.Commands.literal;
 //? if < 26.4{
 import static net.minecraft.commands.SharedSuggestionProvider.suggest;
+import static com.mojang.brigadier.arguments.IntegerArgumentType.integer;
 //?}else{
+/*import static net.minecraft.commands.arguments.IntegerArgument.integer;
 /*import static net.minecraft.commands.suggestions.SuggestLiteralString.suggestLiteral;
 *///?}
 
@@ -75,14 +73,13 @@ public class ContainerCapacityCalculatorCommands implements CommandRegistrar
         containerCapacityCalculatorCommand
                 .then(
                         argument("from", BlockPosArgument.blockPos())//角点1
-                                .then(
-                                        argument("to", BlockPosArgument.blockPos())//角点2
-                                                .then(argument("stack_size", integer())//堆叠数量
-                                                           .suggests(
-                                                                   //? if < 26.4{
-                                                                     //? if >=26.1{
-                                                                   (_, suggestionsBuilder)
-                                                                           //?}else{
+                                .then(argument("to", BlockPosArgument.blockPos())//角点2
+                                        .then(argument("stack_size", integer())//堆叠数量
+                                                        .suggests(
+                                                                //? if < 26.4{
+                                                                //? if >=26.1{
+                                                                (_, suggestionsBuilder)
+                                                                        //?}else{
                                                                      /*(ctx, suggestionsBuilder)
                                                                            *///?}
                                                                     -> suggest(Arrays.stream(new String[]{"1", "16", "64"}), suggestionsBuilder)//只建议，验证得在execute中
@@ -99,15 +96,8 @@ public class ContainerCapacityCalculatorCommands implements CommandRegistrar
                                                                                          c.getArgument("stack_size", Integer.class),//物品是不可堆叠，16还是64堆叠
                                                                                          false //潜影盒模式为否
                                                                                          )
-                                                                             ).then(literal("shulker").executes
-                                                                        (c
-                                                                        -> getCapacity(
-                                                                        c.getSource(),
-                                                                        BlockPosArgument.getLoadedBlockPos(c, "from"),
-                                                                        BlockPosArgument.getLoadedBlockPos(c, "to"),
-                                                                        c.getArgument("stack_size", Integer.class),
-                                                                        true //潜影盒模式为是
-                                                                        )
+                                                                             ).then(literal("shulker").executes(c ->
+                                                                        getCapacity(c.getSource(), BlockPosArgument.getLoadedBlockPos(c, "from"), BlockPosArgument.getLoadedBlockPos(c, "to"), c.getArgument("stack_size", Integer.class), true)
                                                                 ))
                                                     )
                                                 //没输入堆叠数量，默认64堆叠
@@ -170,7 +160,7 @@ public class ContainerCapacityCalculatorCommands implements CommandRegistrar
     public void register(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext context){}
 
     private static final Set<Integer> legalStackSize = Set.of(1, 16, 64);//合法的堆叠数量
-    private static final SimpleCommandExceptionType illegalStackSizeException = new SimpleCommandExceptionType(Component.literal("堆叠数量只能是1、16、64！"));
+    private static final SimpleCommandExceptionType illegalStackSizeException = new SimpleCommandExceptionType(get29StyledTranslationComponent("ILLEGAL_SIZE"));
 
     public void stackSizeValidator (int stackSize) throws CommandSyntaxException
     {if (!legalStackSize.contains(stackSize))throw illegalStackSizeException.create();}
@@ -181,7 +171,7 @@ public class ContainerCapacityCalculatorCommands implements CommandRegistrar
     //统计范围内所有容器的槽位数量：按“区块”遍历，不会强制加载任何区块
     public InventorySize getTotalInventorySize(CommandSourceStack source, BlockPos posFrom, BlockPos posTo, boolean shulker) throws CommandSyntaxException
     {
-        //lambda 里改不了外面的局部变量，用一个只有一个元素的数组当可变计数器（Java 里最常见的小技巧）
+        //lambda 里改不了外面的局部变量，用一个只有一个元素的数组当可变计数器
         int[] slots = {0};
         ContainerScanner.Result scanResult = ContainerScanner.forEachContainer
                 (
@@ -198,6 +188,7 @@ public class ContainerCapacityCalculatorCommands implements CommandRegistrar
         if (scanResult.areaTooLarge()) throw ContainerScanner.AREA_TOO_LARGE.create();
         return new InventorySize(slots[0], scanResult.skippedChunks());
     }
+
     //指令方法，计算范围内所有容器的容量总和，考虑堆叠数量和是否为潜影盒模式
     public int getCapacity(CommandSourceStack source, BlockPos posFrom, BlockPos posTo, int stackSize, boolean shulker) throws CommandSyntaxException
     {
@@ -210,24 +201,22 @@ public class ContainerCapacityCalculatorCommands implements CommandRegistrar
                 {
                     if (totalCapacity <= 0)//为0则说明范围内没有可用容器
                     {
-                        //没槽位也要区分：是玩家没放容器，还是区块根本没加载（后者不是配置问题，提示要准确）
-                        return Component.literal
-                                (
-                                        inventorySize.skippedChunks() > 0
-                                                ? "范围内的区块都没有加载，无法计算！"
-                                                : "范围内没有可用容器！"
-                                ).withStyle(ChatFormatting.RED);
+                        //没槽位也要区分：是玩家没放容器，还是区块根本没加载
+                        return get29StyledTranslationComponent(inventorySize.skippedChunks() > 0 ? "NO_CHUNK_LOADED" : "NO_CONTAINER",ChatFormatting.RED);
                     }
-                    MutableComponent message = Component.literal("范围内所有容器的容量总和为").withStyle(ChatFormatting.WHITE)
-                            .append(Component.literal(String.valueOf(totalCapacity)).withStyle(ChatFormatting.GOLD))
-                            .append(Component.literal("（" + stackSize + "）").withStyle(ChatFormatting.GOLD));
+                    MutableComponent message = get29StyledTranslationComponent("output.1")
+                            .append(get29StyledTranslationComponent("output.2", ChatFormatting.GOLD, totalCapacity, stackSize));
+                    //MutableComponent message = Component.literal("范围内所有容器的容量总和为").withStyle(ChatFormatting.WHITE)
+                            //.append(Component.literal(String.valueOf(totalCapacity)).withStyle(ChatFormatting.GOLD))
+                          //  .append(Component.literal("（" + stackSize + "）").withStyle(ChatFormatting.GOLD));这个留着用来快速分辨
                     //有未加载区块时结果偏小，追加提示
                     if (inventorySize.skippedChunks() > 0)
                     {
                         message.append
                                 (
-                                        Component.literal("（" + inventorySize.skippedChunks() + " 个区块未加载，已跳过）")
-                                                .withStyle(ChatFormatting.YELLOW)
+                                        get29StyledTranslationComponent("NO_CHUNK_LOADED_PARTLY", ChatFormatting.YELLOW, inventorySize.skippedChunks())
+                                        //Component.literal("（" + inventorySize.skippedChunks() + " 个区块未加载，已跳过）")
+                                               // .withStyle(ChatFormatting.YELLOW)
                                 );
                     }
                     return message;
@@ -241,7 +230,7 @@ public class ContainerCapacityCalculatorCommands implements CommandRegistrar
         ServerPlayer player = source.getPlayerOrException();
         if(!ServerPlayNetworking.canSend(player, LitematicaSelectionArea.REQUEST_POS))
         {
-            source.sendFailure(Component.literal("安装投影模组后方可使用该指令！").withStyle(ChatFormatting.RED));
+            source.sendFailure(Component.translatable("Carpet29Addition.client.commands.LitematicaPasteStackablyCommands.NO_LITEMATICA").withStyle(ChatFormatting.RED));
             return 0;
         }
         ServerPlayNetworking.send(player, new LitematicaSelectionArea.RequestPosPayload(ContainerCapacityCalculatorCommands.class.getSimpleName()));//发包告诉客户端我要你投影选区的两个角点
@@ -274,28 +263,21 @@ public class ContainerCapacityCalculatorCommands implements CommandRegistrar
         long now = player.level().getGameTime();
         Pending pending = PENDING.remove(player.getUUID());
         //惰性清理：每次回包都把所有人的过期请求扫一遍，玩家中途退出留下的条目不会永久占内存
-        PENDING.entrySet().removeIf(entry -> entry.getValue().expireTick() < now);
+        PENDING.entrySet().removeIf(entry -> entry.getValue().expireTick() < now);//这里不能用forEach删，不然会CME
         if (pending == null) return;
         //这里的player是SeverPlayer类，方法需要CommandSourceStack类，要用createCommandSourceStack()把SeverPlayer类转换为CommandSourceStack类
         CommandSourceStack source = player.createCommandSourceStack();
         if (pending.expireTick() < now)
         {
-            source.sendFailure(Component.literal("投影选区请求已超时，请重新执行指令！").withStyle(ChatFormatting.RED));
+            source.sendFailure(Component.translatable("Carpet29Addition.commands.BulkItemCounterCommands.TIME_OUT").withStyle(ChatFormatting.RED));
             return;
         }
         //回包时玩家可能已经换了维度，旧维度的坐标算到新维度里结果是错的
         if (!pending.dimension().equals(player.level().dimension()))
         {
-            source.sendFailure(Component.literal("执行指令后切换了维度，请重新执行指令！").withStyle(ChatFormatting.RED));
+            source.sendFailure(Component.translatable("Carpet29Addition.commands.BulkItemCounterCommands.DIMENSION_DIFF").withStyle(ChatFormatting.RED));
             return;
         }
-        new ContainerCapacityCalculatorCommands().getCapacity
-                (
-                        source,
-                        pos1,
-                        pos2,
-                        pending.stackSize(),
-                        pending.shulker()
-                );
+        new ContainerCapacityCalculatorCommands().getCapacity(source, pos1, pos2, pending.stackSize(), pending.shulker());
     }
 }
