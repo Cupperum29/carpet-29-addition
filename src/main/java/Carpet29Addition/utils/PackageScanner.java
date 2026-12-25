@@ -27,7 +27,7 @@ import static Carpet29Addition.Carpet29AdditionServer.MOD_ID;
  */
 public final class PackageScanner
 {
-    private static final Logger LOGGER = LoggerFactory.getLogger("carpet-29-addition");
+    private static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
 
     private PackageScanner() {}
@@ -82,7 +82,7 @@ public final class PackageScanner
 
         if (names.isEmpty())
         {
-            LOGGER.warn("[carpet-29-addition] 没有在 {} 下扫描到任何类，请检查包名或打包内容", packagePath);
+            LOGGER.warn("没有在 {} 下扫描到任何类，请检查包名或打包内容", packagePath);
         }
         return names;
     }
@@ -144,7 +144,7 @@ public final class PackageScanner
         }
         catch (Exception e)
         {
-            LOGGER.warn("[carpet-29-addition] 无法定位 {} 的类路径，仅使用 mod 根路径扫描", anchor.getSimpleName(), e);
+            LOGGER.warn("无法定位 {} 的类路径，仅使用 mod 根路径扫描", anchor.getSimpleName(), e);
         }
 
         return roots;

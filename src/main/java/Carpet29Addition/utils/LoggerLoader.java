@@ -11,6 +11,8 @@ import java.lang.reflect.Modifier;
 import java.util.ArrayList;
 import java.util.List;
 
+import static Carpet29Addition.Carpet29AdditionServer.MOD_ID;
+
 /**
  * 自动发现并注册 {@code Carpet29Addition.loggers} 包（含子包）下所有
  * {@link LoggerRegistrar} 的实现类，等价于过去在 registerLoggers 里手写的那一长串
@@ -20,7 +22,7 @@ import java.util.List;
  */
 public final class LoggerLoader
 {
-    private static final org.slf4j.Logger LOGGER = LoggerFactory.getLogger("carpet-29-addition");
+    private static final org.slf4j.Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
     /** 要扫描的包，子包会被一并扫描 */
     private static final String LOGGER_PACKAGE = "Carpet29Addition.loggers";
@@ -59,13 +61,13 @@ public final class LoggerLoader
             }
             catch (RuntimeException e)
             {
-                LOGGER.error("[carpet-29-addition] /log 类 {} 创建 logger 失败，已跳过", type.getName(), e);
+                LOGGER.error("/log 类 {} 创建 logger 失败，已跳过", type.getName(), e);
                 continue;
             }
 
             if (logger == null || logger.getLogName() == null || logger.getLogName().isBlank())
             {
-                LOGGER.warn("[carpet-29-addition] /log 类 {} 返回了空的 logger 或空名字，已跳过", type.getName());
+                LOGGER.warn("/log 类 {} 返回了空的 logger 或空名字，已跳过", type.getName());
                 continue;
             }
 
@@ -73,7 +75,7 @@ public final class LoggerLoader
             Logger existing = LoggerRegistry.getLogger(logger.getLogName());
             if (existing != null)
             {
-                LOGGER.warn("[carpet-29-addition] /log 名字 {} 已被 {} 占用，跳过 {}",
+                LOGGER.warn("/log 名字 {} 已被 {} 占用，跳过 {}",
                         logger.getLogName(), existing.getClass().getSimpleName(), type.getName());
                 continue;
             }
@@ -86,7 +88,7 @@ public final class LoggerLoader
 
         List<String> names = new ArrayList<>();
         registered.forEach(entry -> names.add(entry.logger().getLogName()));
-        LOGGER.info("[carpet-29-addition] 已自动注册 {} 个 /log：{}", registered.size(), names);
+        LOGGER.info("已自动注册 {} 个 /log：{}", registered.size(), names);
     }
 
     private static synchronized List<LoggerRegistrar> registrars()
@@ -121,7 +123,7 @@ public final class LoggerLoader
             int modifiers = field.getModifiers();
             if (!Modifier.isStatic(modifiers) || field.getType() != boolean.class || Modifier.isFinal(modifiers))
             {
-                LOGGER.warn("[carpet-29-addition] /log 类 {} 的 {} 必须是可写的 public static boolean 字段，已跳过",
+                LOGGER.warn("/log 类 {} 的 {} 必须是可写的 public static boolean 字段，已跳过",
                         type.getName(), LoggerRegistrar.ACCELERATOR_FIELD);
                 return null;
             }
@@ -129,7 +131,7 @@ public final class LoggerLoader
         }
         catch (NoSuchFieldException e)
         {
-            LOGGER.warn("[carpet-29-addition] /log 类 {} 缺少 public static boolean {} 字段，已跳过",
+            LOGGER.warn("/log 类 {} 缺少 public static boolean {} 字段，已跳过",
                     type.getName(), LoggerRegistrar.ACCELERATOR_FIELD);
             return null;
         }
@@ -159,7 +161,7 @@ public final class LoggerLoader
                 }
                 catch (RuntimeException e)
                 {
-                    LOGGER.error("[carpet-29-addition] /log {} 的 onTick 执行失败",
+                    LOGGER.error("/log {} 的 onTick 执行失败",
                             entry.logger().getLogName(), e);
                 }
             }

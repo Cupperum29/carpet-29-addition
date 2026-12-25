@@ -11,6 +11,8 @@ import org.slf4j.LoggerFactory;
 import java.util.List;
 import java.util.Objects;
 
+import static Carpet29Addition.Carpet29AdditionServer.MOD_ID;
+
 /**
  * 自动发现并注册 {@code Carpet29Addition.commands} 包（含子包）下所有
  * {@link CommandRegistrar} 的实现类。
@@ -24,7 +26,7 @@ import java.util.Objects;
  */
 public final class CommandLoader
 {
-    private static final Logger LOGGER = LoggerFactory.getLogger("carpet-29-addition");
+    private static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
     /** 要扫描的包，子包会被一并扫描 */
     private static final String COMMAND_PACKAGE = "Carpet29Addition.commands";
@@ -45,7 +47,7 @@ public final class CommandLoader
             //双参数：需要 CommandBuildContext 构建参数类型（ItemArgument 等）的指令
             command.register(dispatcher, buildContext);
         }
-        LOGGER.info("[carpet-29-addition] 已自动注册 {} 个命令类", commands.size());
+        LOGGER.info("已自动注册 {} 个命令类", commands.size());
     }
 
     private static synchronized List<CommandRegistrar> instances()

@@ -8,6 +8,8 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
+import static Carpet29Addition.Carpet29AdditionServer.MOD_ID;
+
 /**
  * 四个自动注册器（CommandLoader、LoggerLoader、NetworkLoader、ClientNetworkLoader）共用的
  * “扫包 → 反射实例化 → 排序 → 缓存”逻辑。
@@ -23,7 +25,7 @@ import java.util.List;
  */
 public final class RegistrarLoader
 {
-    private static final Logger LOGGER = LoggerFactory.getLogger("carpet-29-addition");
+    private static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
     private RegistrarLoader() {}
 
@@ -58,7 +60,7 @@ public final class RegistrarLoader
             catch (ClassNotFoundException | LinkageError e)
             {
                 //常见于没装 Litematica 这类可选前置时，类里引用的类解析不出来
-                LOGGER.warn("[carpet-29-addition] 跳过无法加载的{} {}", label, className, e);
+                LOGGER.warn("跳过无法加载的{} {}", label, className, e);
                 continue;
             }
 
