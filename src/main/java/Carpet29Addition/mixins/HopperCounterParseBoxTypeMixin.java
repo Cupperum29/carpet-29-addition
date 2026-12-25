@@ -35,17 +35,13 @@ public class HopperCounterParseBoxTypeMixin implements HopperCounterParseBoxType
     {
         if (!(RegistrationRules.hopperCounterParseBoxType && CarpetSettings.hopperCounters)) return;
         if(!stack.is(ItemTags.SHULKER_BOXES)) return;
-
         boxType[0] += stack.getCount();
         //直接读 CONTAINER 组件，不再 new SimpleContainer 拷贝一遍（这里每个盒子都会走一次）
         ItemContainerContents contents = getBoxContents(stack);
-
-        //空盒、不满盒、满盒：等价于原版红石信号的 0、1~14、15
         Fill fill = fillOf(contents);
         if (fill == Fill.EMPTY) boxType[1] += stack.getCount();
         else if (fill == Fill.FULL) boxType[3] += stack.getCount();
         else boxType[2] += stack.getCount();
-
         //纯盒 / 杂盒：以第一个非空槽位为基准，比较后面每个非空槽位的“物品 + 组件”
         //? if <26.1{
         /*ItemStack key = null;
