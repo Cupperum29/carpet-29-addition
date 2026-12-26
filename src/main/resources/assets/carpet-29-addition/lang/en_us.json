@@ -209,6 +209,13 @@
   "Carpet29Addition.commands.ItemAlarmForContainerCommands.set.4": "The container at [%s,%s,%s] has limited the amount of [%s] to no less than %s",
   "Carpet29Addition.commands.ItemAlarmForContainerCommands.set.5": "The container at [%s,%s,%s] has limited the amount of [%s] to exactly %s",
   "Carpet29Addition.commands.ItemAlarmForContainerCommands.set.6": "The container at [%s,%s,%s] has limited the amount of [%s] to any value other than %s",
+  "Carpet29Addition.commands.ItemAlarmForContainerCommands.status.head": "Current running alarm status",
+  "Carpet29Addition.commands.ItemAlarmForContainerCommands.status.time": "Start time§7:§r%s gt",
+  "Carpet29Addition.commands.ItemAlarmForContainerCommands.status.pos": "Position§7:§r[%s]",
+  "Carpet29Addition.commands.ItemAlarmForContainerCommands.status.mode": "Mode§7:§r%s",
+  "Carpet29Addition.commands.ItemAlarmForContainerCommands.status.item": "Item§7:§r%s",
+  "Carpet29Addition.commands.ItemAlarmForContainerCommands.status.capacity": "Amount limit§7:§r%s",
+  "Carpet29Addition.commands.ItemAlarmForContainerCommands.status.cycle": "Cycle§7:§r%sgt",
 //Network
   "Carpet29Addition.client.network.litematicaSelectionArea.SendPairPos.NO_AREA_SELECTED": "No area selected!",
   "Carpet29Addition.client.network.litematicaSelectionArea.SendPairPos.INVALID_AREA": "The selected area is invalid!",

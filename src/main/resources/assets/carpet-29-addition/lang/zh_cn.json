@@ -208,6 +208,13 @@
   "Carpet29Addition.commands.ItemAlarmForContainerCommands.set.4": "位于[%s,%s,%s]的容器已限制物品[%s]的数量不得小于%s",
   "Carpet29Addition.commands.ItemAlarmForContainerCommands.set.5": "位于[%s,%s,%s]的容器已限制物品[%s]的数量必须等于%s",
   "Carpet29Addition.commands.ItemAlarmForContainerCommands.set.6": "位于[%s,%s,%s]的容器已限制物品[%s]的数量不得等于%s",
+  "Carpet29Addition.commands.ItemAlarmForContainerCommands.status.head": "当前进行中的容器物品警报",
+  "Carpet29Addition.commands.ItemAlarmForContainerCommands.status.time": "开启时间§7:§r%s游戏刻",
+  "Carpet29Addition.commands.ItemAlarmForContainerCommands.status.pos": "坐标§7:§r[%s]",
+  "Carpet29Addition.commands.ItemAlarmForContainerCommands.status.mode": "模式§7:§r%s",
+  "Carpet29Addition.commands.ItemAlarmForContainerCommands.status.item": "检测物品§7:§r%s",
+  "Carpet29Addition.commands.ItemAlarmForContainerCommands.status.capacity": "限制数量§7:§r%s",
+  "Carpet29Addition.commands.ItemAlarmForContainerCommands.status.cycle": "周期§7:§r%sgt",
 //Network
   "Carpet29Addition.client.network.litematicaSelectionArea.SendPairPos.NO_AREA_SELECTED": "当前没有选区！",
   "Carpet29Addition.client.network.litematicaSelectionArea.SendPairPos.INVALID_AREA": "当前选区无效！",

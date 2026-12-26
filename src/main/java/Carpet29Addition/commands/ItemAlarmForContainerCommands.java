@@ -33,14 +33,17 @@ import java.util.Map;
 import java.util.UUID;
 
 import static Carpet29Addition.RegistrationRules.itemAlarmForContainer;
+import static Carpet29Addition.utils.Translator.get29StyledTranslationComponent;
 import static carpet.script.value.NBTSerializableValue.getInventoryAt;
-//? if < 26.4{
-import static com.mojang.brigadier.arguments.IntegerArgumentType.integer;
-//?}else{
-/*import static net.minecraft.commands.arguments.IntegerArgument.integer;
-*///?}
+import static net.minecraft.ChatFormatting.*;
 import static net.minecraft.commands.Commands.argument;
 import static net.minecraft.commands.Commands.literal;
+//? if < 26.4
+import static com.mojang.brigadier.arguments.IntegerArgumentType.integer;
+//? else
+//import static net.minecraft.commands.arguments.IntegerArgument.integer;
+
+
 
 //  功能概述：三个模式，一个黑名单一个白名单一个数量检测
 //           黑名单模式：容器进入指定的物品即报警
@@ -80,9 +83,8 @@ public class ItemAlarmForContainerCommands implements CommandRegistrar
             this.level = level;
             this.pos = pos;
             this.itemId = BuiltInRegistries.ITEM.getKey(itemId.item
-                    //? if>=26.1{
-                    ()
-                    //?}
+                    //? if>=26.1
+                            ()
                     .value());
             this.startTick = startTick;
             this.offset = (int)(startTick / this.cycle) * this.cycle - (int)startTick;
@@ -94,9 +96,8 @@ public class ItemAlarmForContainerCommands implements CommandRegistrar
             this.level = level;
             this.pos = pos;
             this.itemId = BuiltInRegistries.ITEM.getKey(itemId.item
-                    //? if>=26.1{
+                    //? if>=26.1
                     ()
-                     //?}
                     .value());
             this.startTick = startTick;
             this.offset = (int)(startTick / this.cycle) * this.cycle - (int)startTick;
@@ -108,9 +109,8 @@ public class ItemAlarmForContainerCommands implements CommandRegistrar
             this.level = level;
             this.pos = pos;
             this.itemId = BuiltInRegistries.ITEM.getKey(itemId.item
-                    //? if>=26.1{
-                    ()
-                     //?}
+                    //? if>=26.1
+                            ()
                     .value());
             this.startTick = startTick;
             this.offset = (int)(startTick / this.cycle) * this.cycle - (int)startTick;
@@ -123,9 +123,8 @@ public class ItemAlarmForContainerCommands implements CommandRegistrar
             this.level = level;
             this.pos = pos;
             this.itemId = BuiltInRegistries.ITEM.getKey(itemId.item
-                    //? if>=26.1{
-                    ()
-                     //?}
+                    //? if>=26.1
+                            ()
                     .value());
             this.startTick = startTick;
             this.offset = (int)(startTick / this.cycle) * this.cycle - (int)startTick;
@@ -138,9 +137,8 @@ public class ItemAlarmForContainerCommands implements CommandRegistrar
             this.level = level;
             this.pos = pos;
             this.itemId = BuiltInRegistries.ITEM.getKey(itemId.item
-                    //? if>=26.1{
-                    ()
-                     //?}
+                    //? if>=26.1
+                            ()
                     .value());
             this.startTick = startTick;
             this.offset = (int)(startTick / this.cycle) * this.cycle - (int)startTick;
@@ -153,26 +151,26 @@ public class ItemAlarmForContainerCommands implements CommandRegistrar
             this.level = level;
             this.pos = pos;
             this.itemId = BuiltInRegistries.ITEM.getKey(itemId.item
-                    //? if>=26.1{
-                    ()
-                     //?}
+                    //? if>=26.1
+                            ()
                     .value());
             this.startTick = startTick;
             this.offset = (int)((startTick / this.cycle) * this.cycle - startTick);
             this.capacity = capacity;
         }
-        public void modifyCycle(int cycle){this.cycle = cycle;}
+        public void modifyCycle(int cycle)
+        {
+            this.cycle = cycle;
+        }
         public void stop()//检测到终止时
         {
             this.stop = true;
-            int modeValue = runningAlarm.get(this.playerUUID).mode - 1;
             MinecraftServer server = this.level.getServer();
             assert server != null;//正常这个永远不会触发空指针
             PlayerList playerList = server.getPlayerList();
             ServerPlayer player = playerList.getPlayer(playerUUID);
-            if(player == null) return;
-            if(modeValue >= 0 && modeValue <= 5){player.sendSystemMessage(Messenger.c("y 你设置的位于[" + pos.getX() + "," + pos.getY() + "," + pos.getZ() + "]的" + "的警报（" + modeNames[modeValue] + "）已终止！"));}
-            else{player.sendSystemMessage(Messenger.c("y 你设置的位于[" + pos.getX() + "," + pos.getY() + "," + pos.getZ() + "]的警报（未知模式）已终止！"));}
+            if(player == null)return;
+            player.sendSystemMessage(Messenger.c(get29StyledTranslationComponent("stop.head", YELLOW, pos.getX(), pos.getY(), pos.getZ()), get29StyledTranslationComponent("stop.body", YELLOW, get29StyledTranslationComponent("modeNames." + (mode >= 1 && mode <= 6 ? mode : 0), YELLOW))));
         }
         public void finish()//检测到触发警报时
         {
@@ -183,7 +181,6 @@ public class ItemAlarmForContainerCommands implements CommandRegistrar
             boolean flag = false;
             if(this.mode == alarm.mode && this.itemId.equals(alarm.itemId) && this.pos == alarm.pos && this.level == alarm.level)
             {
-//                flag = true;
                 if(this.mode == 1 || this.mode == 2)flag = true;
                 else if( this.mode >=3 && this.mode <= 6 && this.capacity == alarm.capacity)flag = true;
             }
@@ -202,9 +199,11 @@ public class ItemAlarmForContainerCommands implements CommandRegistrar
         });
         runningAlarm.entrySet().removeIf(entry -> entry.getValue().stop);
     }
-    private static void check(Alarm alarm) throws CommandSyntaxException {
+    private static void check(Alarm alarm) throws CommandSyntaxException
+    {
         if ((alarm.level.getGameTime() - alarm.offset) % alarm.cycle != 0) return;
-        if (!(alarm.level.getBlockEntity(alarm.pos) instanceof Container)) {
+        if (!(alarm.level.getBlockEntity(alarm.pos) instanceof Container))
+        {
             alarm.stop();
             return;
         }
@@ -212,15 +211,15 @@ public class ItemAlarmForContainerCommands implements CommandRegistrar
         int total = 0;
         boolean isTriggered = false;
         ItemStack keyItem = null;
-        for (ItemStack slot : container) {
+        for (ItemStack slot : container)
+        {
             if (slot.isEmpty()) continue;
             boolean isKeyItem = BuiltInRegistries.ITEM.getKey(slot.getItem()).equals(alarm.itemId);
-            if (alarm.mode == 1 && isKeyItem || alarm.mode == 2 && !isKeyItem)//黑名单模式
+            if (alarm.mode == 1 && isKeyItem || alarm.mode == 2 && !isKeyItem)//黑名单/白名单模式
             {
                 alarm.finish();
                 isTriggered = true;
                 keyItem = slot;
-//              player.sendSystemMessage(Messenger.c("y 该容器进入了" + (alarm.mode == 1 ? "黑名单" : "白名单以外的") + "物品[" + slot.getHoverName().getString() + "]！" ));
             } else if(isKeyItem)total += slot.getCount();//容量模式
         }
         if (isTriggered || alarm.mode == 3 && total > alarm.capacity || alarm.mode == 4 && total < alarm.capacity || alarm.mode == 5 && total == alarm.capacity || alarm.mode == 6 && total != alarm.capacity)//大于模式
@@ -231,30 +230,10 @@ public class ItemAlarmForContainerCommands implements CommandRegistrar
             ServerPlayer player = server.getPlayerList().getPlayer(alarm.playerUUID);
             if (player != null)
             {
-                player.sendSystemMessage(Messenger.c("y 你设置的位于[" + alarm.pos.getX() + "," + alarm.pos.getY() + "," + alarm.pos.getZ() + "]的" + "的警报（" + modeNames[alarm.mode - 1] + "）已触发！"));
-                switch (alarm.mode)
-                {
-                    case 1:
-                        assert keyItem != null;
-                        player.sendSystemMessage(Messenger.c("y 该容器进入了黑名单物品[" + keyItem.getHoverName().getString() + "]！"));
-                        break;
-                    case 2:
-                        assert keyItem != null;
-                        player.sendSystemMessage(Messenger.c("y 该容器进入了白名单以外的物品[" + keyItem.getHoverName().getString() + "]！"));
-                        break;
-                    case 3:
-                        player.sendSystemMessage(Messenger.c("y 该容器的内" + new ItemStack(BuiltInRegistries.ITEM.getValue(alarm.itemId)).getHoverName().getString() + "的数量大于[" + alarm.capacity + "]！"));
-                        break;
-                    case 4:
-                        player.sendSystemMessage(Messenger.c("y 该容器的内" + new ItemStack(BuiltInRegistries.ITEM.getValue(alarm.itemId)).getHoverName().getString() + "的数量小于[" + alarm.capacity + "]！"));
-                        break;
-                    case 5:
-                        player.sendSystemMessage(Messenger.c("y 该容器的内" + new ItemStack(BuiltInRegistries.ITEM.getValue(alarm.itemId)).getHoverName().getString() + "的数量等于[" + alarm.capacity + "]！"));
-                        break;
-                    case 6:
-                        player.sendSystemMessage(Messenger.c("y 该容器的内" + new ItemStack(BuiltInRegistries.ITEM.getValue(alarm.itemId)).getHoverName().getString() + "的数量不等于[" + alarm.capacity + "]！"));
-                        break;
-                }
+                long gameTick = alarm.level.getGameTime();
+                player.sendSystemMessage(Messenger.c(get29StyledTranslationComponent("triggered.0.head", YELLOW, gameTick, alarm.pos.getX(), alarm.pos.getY(), alarm.pos.getZ()), get29StyledTranslationComponent("triggered.0.body", YELLOW, get29StyledTranslationComponent("modeNames." + alarm.mode, YELLOW))));
+                assert keyItem != null;
+                player.sendSystemMessage(Messenger.c(get29StyledTranslationComponent("triggered." + alarm.mode, YELLOW, alarm.mode <= 2 ? keyItem.getHoverName().getString() : new ItemStack(BuiltInRegistries.ITEM.getValue(alarm.itemId)).getHoverName().getString(), alarm.mode <= 2 ? "" : alarm.capacity)));//woc怎么这么长
             }
         }
     }
@@ -278,9 +257,7 @@ public class ItemAlarmForContainerCommands implements CommandRegistrar
                                 /*.then(argument("item", ItemArgument.item())
                                 *///? }
                                 .executes(c ->
-                                        blacklist(c.getSource(),
-                                                BlockPosArgument.getLoadedBlockPos(c, "blockPos"),
-                                                c.getArgument("item", ItemInput.class))))));
+                                        blacklist(c.getSource(), BlockPosArgument.getLoadedBlockPos(c, "blockPos"), c.getArgument("item", ItemInput.class))))));
         //白名单模式 /itemAlarmForContainer whitelist <pos> <item>
         itemAlarmForContainerCommands.then(literal("whitelist")
                 .then(argument("blockPos", BlockPosArgument.blockPos())
@@ -290,9 +267,7 @@ public class ItemAlarmForContainerCommands implements CommandRegistrar
                                 /*.then(argument("item", ItemArgument.item())
                                 *///? }
                                 .executes(c ->
-                                        whitelist(c.getSource(),
-                                                BlockPosArgument.getLoadedBlockPos(c, "blockPos"),
-                                                c.getArgument("item", ItemInput.class))))));
+                                        whitelist(c.getSource(), BlockPosArgument.getLoadedBlockPos(c, "blockPos"), c.getArgument("item", ItemInput.class))))));
         //大于模式 /itemAlarmForContainer greater <pos> <item> <capacity>
         itemAlarmForContainerCommands.then(literal("greater")
                 .then(argument("blockPos", BlockPosArgument.blockPos())
@@ -303,10 +278,7 @@ public class ItemAlarmForContainerCommands implements CommandRegistrar
                                 *///? }
                                 .then(argument("capacity", integer(1))
                                         .executes(c ->
-                                                greater(c.getSource(),
-                                                BlockPosArgument.getLoadedBlockPos(c, "blockPos"),
-                                                c.getArgument("item", ItemInput.class),
-                                                c.getArgument("capacity", Integer.class)))))));
+                                                greater(c.getSource(), BlockPosArgument.getLoadedBlockPos(c, "blockPos"), c.getArgument("item", ItemInput.class), c.getArgument("capacity", Integer.class)))))));
         //小于模式
         itemAlarmForContainerCommands.then(literal("less")
                 .then(argument("blockPos", BlockPosArgument.blockPos())
@@ -317,10 +289,7 @@ public class ItemAlarmForContainerCommands implements CommandRegistrar
                                 *///? }
                                 .then(argument("capacity", integer(1))
                                         .executes(c ->
-                                                less(c.getSource(),
-                                                BlockPosArgument.getLoadedBlockPos(c, "blockPos"),
-                                                c.getArgument("item", ItemInput.class),
-                                                c.getArgument("capacity", Integer.class)))))));
+                                                less(c.getSource(), BlockPosArgument.getLoadedBlockPos(c, "blockPos"), c.getArgument("item", ItemInput.class), c.getArgument("capacity", Integer.class)))))));
         //等于模式
         itemAlarmForContainerCommands.then(literal("equal")
                 .then(argument("blockPos", BlockPosArgument.blockPos())
@@ -331,10 +300,7 @@ public class ItemAlarmForContainerCommands implements CommandRegistrar
                                 *///? }
                                 .then(argument("capacity", integer(1))
                                         .executes(c ->
-                                                equal(c.getSource(),
-                                                BlockPosArgument.getLoadedBlockPos(c, "blockPos"),
-                                                c.getArgument("item", ItemInput.class),
-                                                c.getArgument("capacity", Integer.class)))))));
+                                                equal(c.getSource(), BlockPosArgument.getLoadedBlockPos(c, "blockPos"), c.getArgument("item", ItemInput.class), c.getArgument("capacity", Integer.class)))))));
         //不等于模式
         itemAlarmForContainerCommands.then(literal("notEqual")
                 .then(argument("blockPos", BlockPosArgument.blockPos())
@@ -345,10 +311,7 @@ public class ItemAlarmForContainerCommands implements CommandRegistrar
                         *///? }
                                 .then(argument("capacity", integer(1))
                                         .executes(c ->
-                                                notEqual(c.getSource(),
-                                                BlockPosArgument.getLoadedBlockPos(c, "blockPos"),
-                                                c.getArgument("item", ItemInput.class),
-                                                c.getArgument("capacity", Integer.class)))))));
+                                                notEqual(c.getSource(), BlockPosArgument.getLoadedBlockPos(c, "blockPos"), c.getArgument("item", ItemInput.class), c.getArgument("capacity", Integer.class)))))));
         //获取检测周期和修改检测周期
         itemAlarmForContainerCommands.then(literal("cycle")
                 .executes(c -> getCycle(c.getSource()))
@@ -356,19 +319,17 @@ public class ItemAlarmForContainerCommands implements CommandRegistrar
                         .executes(c ->
                                 modifyCycle(c.getSource(), c.getArgument("cycle", Integer.class)))));
         //获取状态
-        itemAlarmForContainerCommands.then(literal("status").executes(c -> status(c.getSource())));
+        itemAlarmForContainerCommands.then(literal("status")
+                .executes(c -> status(c.getSource())));
         dispatcher.register(itemAlarmForContainerCommands);
     }
     //无容器提示
-    private static final SimpleCommandExceptionType noPlayerExceptionType = new SimpleCommandExceptionType(Component.literal(
-            "仅玩家可使用该指令！"));
-    private static final SimpleCommandExceptionType noContainerExceptionType = new SimpleCommandExceptionType(Component.literal(
-            "当前坐标的方块不是容器或容器已被破坏，请重新输入指令"));
-    private static final SimpleCommandExceptionType noAlarmExceptionType = new SimpleCommandExceptionType(Component.literal(
-            "当前未设置报警器！"));
-    private static final SimpleCommandExceptionType duplicateAlarmExceptionType = new SimpleCommandExceptionType(Component.literal(
-            "请勿重复设置报警器！"));
-    private static final String[] modeNames = {"黑名单模式", "白名单模式", "大于模式", "小于模式", "等于模式", "不等于模式"};
+    private static final SimpleCommandExceptionType noPlayerExceptionType =
+            new SimpleCommandExceptionType(get29StyledTranslationComponent("NOT_PLAYER"));
+    private static final SimpleCommandExceptionType noContainerExceptionType =
+            new SimpleCommandExceptionType(get29StyledTranslationComponent("NOT_CONTAINER"));
+    private static final SimpleCommandExceptionType noAlarmExceptionType =
+            new SimpleCommandExceptionType(get29StyledTranslationComponent("NO_ALARM"));
     public ServerPlayer isContainerAndFromPlayer(CommandSourceStack source, BlockPos pos) throws CommandSyntaxException
     {
         ServerPlayer player = source.getPlayer();
@@ -378,12 +339,14 @@ public class ItemAlarmForContainerCommands implements CommandRegistrar
         if(!(be instanceof Container container))throw noContainerExceptionType.create();
         return player;
     }
-    public void overrideAlarm(CommandSourceStack source, UUID playerUUID, Alarm alarm) throws CommandSyntaxException
+    public void overrideAlarm(CommandSourceStack source, UUID playerUUID, Alarm alarm)
     {
         if(!runningAlarm.containsKey(playerUUID))return;
         Alarm alarmTask = runningAlarm.get(playerUUID);
-        if(alarmTask.duplicate(alarm))throw duplicateAlarmExceptionType.create();
-        source.sendSuccess(() -> Messenger.c("c 当前存在运行中的警报器，已自动覆盖"),false);
+        if(alarmTask.duplicate(alarm))
+        {
+            source.sendSuccess(() -> Messenger.c(get29StyledTranslationComponent("OVERRIDE",AQUA)),false);
+        }
     }
 
     public int stop(CommandSourceStack source) throws CommandSyntaxException
@@ -406,13 +369,16 @@ public class ItemAlarmForContainerCommands implements CommandRegistrar
         runningAlarm.put(playerUUDI, alarm);
         source.sendSuccess(() ->
         {
-            try{return Messenger.c("c 位于[" + pos.getX() + "," + pos.getY() + "," + pos.getZ() + "]的容器已设置黑名单物品[" +
+            try
+            {
+                return Messenger.c(get29StyledTranslationComponent("set.1", AQUA, pos.getX(), pos.getY(), pos.getZ()),"c ["+
                     //? if<26.1{
                     /*itemId.createItemStack(1,false)
                             *///?}else{
                             itemId.createItemStack(1)
                              //?}
-                            .getHoverName().getString() + "]！");}
+                            .getHoverName().getString() + "]！");
+            }
             catch(CommandSyntaxException e){throw new RuntimeException(e);}
         }, false);
         return 1;
@@ -427,13 +393,16 @@ public class ItemAlarmForContainerCommands implements CommandRegistrar
         runningAlarm.put(playerUUDI, alarm);
         source.sendSuccess(() ->
         {
-            try{return Messenger.c("c 位于[" + pos.getX() + "," + pos.getY() + "," + pos.getZ() + "]的容器已设置白名单物品[" +
+            try
+            {
+                return Messenger.c(get29StyledTranslationComponent("set.2", AQUA, pos.getX(), pos.getY(), pos.getZ()),"c ["+
                     //? if<26.1{
                     /*itemId.createItemStack(1,false)
                      *///?}else{
                     itemId.createItemStack(1)
                             //?}
-                            .getHoverName().getString() + "]！");}
+                            .getHoverName().getString() + "]！");
+            }
             catch(CommandSyntaxException e){throw new RuntimeException(e);}
         }, false);
         return 1;
@@ -448,13 +417,15 @@ public class ItemAlarmForContainerCommands implements CommandRegistrar
         runningAlarm.put(playerUUDI, alarm);
         source.sendSuccess(() ->
         {
-            try{return Messenger.c("c 位于[" + pos.getX() + "," + pos.getY() + "," + pos.getZ() + "]的容器已限制物品[" +
-                    //? if<26.1{
-                    /*itemId.createItemStack(1,false)
-                            *///?}else{
-                            itemId.createItemStack(1)
-                             //?}
-                            .getHoverName().getString() + "]的数量不得大于" + capacity + "！");}
+            try
+            {
+                return  Messenger.c(get29StyledTranslationComponent("set.3", AQUA, pos.getX(), pos.getY(), pos.getZ(),
+                        //? if<26.1
+                        //itemId.createItemStack(1,false)
+                        //? else
+                        itemId.createItemStack(1).getHoverName().getString()
+                        ,capacity));
+            }
             catch(CommandSyntaxException e){throw new RuntimeException(e);}
         }, false);
         return 1;
@@ -469,13 +440,15 @@ public class ItemAlarmForContainerCommands implements CommandRegistrar
         runningAlarm.put(playerUUDI, alarm);
         source.sendSuccess(() ->
         {
-            try{return Messenger.c("c 位于[" + pos.getX() + "," + pos.getY() + "," + pos.getZ() + "]的容器已限制物品[" +
-                    //? if<26.1{
-                    /*itemId.createItemStack(1,false)
-                            *///?}else{
-                            itemId.createItemStack(1)
-                             //?}
-                            .getHoverName().getString() + "]的数量不得小于" + capacity + "！");}
+            try
+            {
+                return  Messenger.c(get29StyledTranslationComponent("set.4", AQUA, pos.getX(), pos.getY(), pos.getZ(),
+                        //? if<26.1
+                        //itemId.createItemStack(1,false)
+                        //? else
+                        itemId.createItemStack(1).getHoverName().getString()
+                        ,capacity));
+            }
             catch(CommandSyntaxException e){throw new RuntimeException(e);}
         }, false);
         return 1;
@@ -490,13 +463,15 @@ public class ItemAlarmForContainerCommands implements CommandRegistrar
         runningAlarm.put(playerUUDI, alarm);
         source.sendSuccess(() ->
         {
-            try{return Messenger.c("c 位于[" + pos.getX() + "," + pos.getY() + "," + pos.getZ() + "]的容器已限制物品[" +
-                    //? if<26.1{
-                    /*itemId.createItemStack(1,false)
-                            *///?}else{
-                            itemId.createItemStack(1)
-                             //?}
-                            .getHoverName().getString() + "]的数量必须等于" + capacity + "！");}
+            try
+            {
+                return  Messenger.c(get29StyledTranslationComponent("set.5", AQUA, pos.getX(), pos.getY(), pos.getZ(),
+                        //? if<26.1
+                        //itemId.createItemStack(1,false)
+                        //? else
+                        itemId.createItemStack(1).getHoverName().getString()
+                        ,capacity));
+            }
             catch(CommandSyntaxException e){throw new RuntimeException(e);}
         }, false);
         return 1;
@@ -511,18 +486,20 @@ public class ItemAlarmForContainerCommands implements CommandRegistrar
         runningAlarm.put(playerUUDI, alarm);
         source.sendSuccess(() ->
         {
-            try{return Messenger.c("c 位于[" + pos.getX() + "," + pos.getY() + "," + pos.getZ() + "]的容器已限制物品[" +
-                    //? if<26.1{
-                    /*itemId.createItemStack(1,false)
-                    *///?}else{
-                    itemId.createItemStack(1)
-                    //?}
-                            .getHoverName().getString() + "]的数量不得等于" + capacity + "！");}
+            try
+            {
+                return  Messenger.c(get29StyledTranslationComponent("set.6", AQUA, pos.getX(), pos.getY(), pos.getZ(),
+                        //? if<26.1
+                        //itemId.createItemStack(1,false)
+                        //? else
+                        itemId.createItemStack(1).getHoverName().getString()
+                        ,capacity));
+            }
             catch(CommandSyntaxException e){throw new RuntimeException(e);}
         }, false);
         return 1;
     }
-    public int getCycle(CommandSourceStack source)  throws CommandSyntaxException
+    public int getCycle(CommandSourceStack source) throws CommandSyntaxException
     {
         ServerPlayer player = source.getPlayer();
         if(player == null)throw noPlayerExceptionType.create();
@@ -556,16 +533,12 @@ public class ItemAlarmForContainerCommands implements CommandRegistrar
         if(player == null)throw noPlayerExceptionType.create();
         if(!runningAlarm.containsKey(player.getUUID()))throw noAlarmExceptionType.create();
         Alarm alarm = runningAlarm.get(player.getUUID());
-        source.sendSuccess(() -> Messenger.c("w 当前进行中的容器物品警报"),false);
-        source.sendSuccess(() -> Messenger.c("w 开启时间","g ：", "w " + alarm.startTick +"游戏刻"),false);
-        source.sendSuccess(() -> Messenger.c("w 坐标","g ：", "w [" + alarm.pos.toShortString() + "]"),false);
-        source.sendSuccess(() -> Messenger.c("w 模式","g ：", "w " + modeNames[alarm.mode - 1]),false);
-        source.sendSuccess(() -> Messenger.c("w 检测物品","g ：", "w " + new ItemStack(BuiltInRegistries.ITEM.getValue(alarm.itemId)).getHoverName().getString()),false);
-        if(alarm.mode >= 3 && alarm.mode <= 6)
-        {
-            source.sendSuccess(() -> Messenger.c("w 限制数量","g ：", "w " + alarm.capacity),false);
-        }
-        source.sendSuccess(() -> Messenger.c("w 周期","g ：", "w " + alarm.cycle +"gt"),false);
+        source.sendSuccess(() -> Messenger.c(get29StyledTranslationComponent("status.head",WHITE)), false);
+        source.sendSuccess(() -> Messenger.c(get29StyledTranslationComponent("status.time",WHITE,alarm.startTick)), false);
+        source.sendSuccess(() -> Messenger.c(get29StyledTranslationComponent("status.pos",WHITE,alarm.pos.toShortString())), false);
+        source.sendSuccess(() -> Messenger.c(get29StyledTranslationComponent("status.item",WHITE,new ItemStack(BuiltInRegistries.ITEM.getValue(alarm.itemId)).getHoverName().getString().substring(1))), false);
+        source.sendSuccess(() -> Messenger.c(get29StyledTranslationComponent("status.cycle",WHITE,alarm.cycle)), false);
+        source.sendSuccess(() -> Messenger.c(get29StyledTranslationComponent("status.capacity",WHITE,alarm.capacity)), false);
         return 1;
     }
 }
