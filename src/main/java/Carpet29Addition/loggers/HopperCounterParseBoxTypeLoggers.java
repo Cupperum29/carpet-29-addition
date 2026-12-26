@@ -16,11 +16,13 @@ import java.lang.reflect.Field;
 
 import static Carpet29Addition.RegistrationRules.hopperCounterParseBoxType;
 import static Carpet29Addition.commands.HopperCounterParseBoxTypeCommands.boxTypeOf;
+import static Carpet29Addition.utils.Translator.get29StyledTranslationComponent;
+import static net.minecraft.ChatFormatting.*;
 
 public class HopperCounterParseBoxTypeLoggers implements LoggerRegistrar
 {
     public static boolean ACCELERATOR;
-    private final String[] boxTypeNames = {"总数", "空盒", "不满盒", "满盒", "纯盒", "杂盒"};
+    //private final String[] boxTypeNames = {"总数", "空盒", "不满盒", "满盒", "纯盒", "杂盒"};
     @Override
     public Logger createLogger(Field accelerator)
     {
@@ -47,11 +49,11 @@ public class HopperCounterParseBoxTypeLoggers implements LoggerRegistrar
                             DyeColor color = DyeColors.fromCommandName(option);
                             int[] boxType = boxTypeOf(color);
                             MutableComponent msg = Component.literal(DyeColors.commandName(color)+"——");
-                            for(int i = 0;i<boxTypeNames.length;i++)
-                            {                         //都是白色跟漏斗计数器统一格式
-                                msg.append(Messenger.c("w " + boxTypeNames[i] + ": " + boxType[i] + " "));
+                            for(int i = 0; i<6; i++)
+                            {
+                                msg.append(Messenger.c(get29StyledTranslationComponent("output", WHITE, get29StyledTranslationComponent("boxTypeNames." + i), boxType[i])));
                             }
-                            return new Component[] {msg};//数组Component，不同下标就是tab栏的不同行
+                            return new Component[] {msg};//数组Component，不同索引就是tab栏的不同行
                         }
                 );
     }

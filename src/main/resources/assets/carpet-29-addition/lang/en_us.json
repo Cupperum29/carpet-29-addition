@@ -228,5 +228,14 @@
 //helpers
   //Coral Convert
   "Carpet29Addition.helpers.CoralConvert.translatable.tp": "Tp",
-  "Carpet29Addition.helpers.CoralConvert.translatable.look": "Look at"
+  "Carpet29Addition.helpers.CoralConvert.translatable.look": "Look at",
+//log
+  //HopperCounterParseBoxTypeLoggers
+  "Carpet29Addition.loggers.HopperCounterParseBoxTypeLoggers.boxTypeNames.0": "Total",
+  "Carpet29Addition.loggers.HopperCounterParseBoxTypeLoggers.boxTypeNames.1": "Empty",
+  "Carpet29Addition.loggers.HopperCounterParseBoxTypeLoggers.boxTypeNames.2": "Partial",
+  "Carpet29Addition.loggers.HopperCounterParseBoxTypeLoggers.boxTypeNames.3": "Full",
+  "Carpet29Addition.loggers.HopperCounterParseBoxTypeLoggers.boxTypeNames.4": "Pure",
+  "Carpet29Addition.loggers.HopperCounterParseBoxTypeLoggers.boxTypeNames.5": "Mixed",
+  "Carpet29Addition.loggers.HopperCounterParseBoxTypeLoggers.output": "%s: %s"
 }

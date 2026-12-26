@@ -224,8 +224,18 @@
   //HopperCounterCalculateBoxLoaderMixin
   "Carpet29Addition.mixins.HopperCounterCalculateBoxLoaderMixin.box_loader_rate": "倍速打包机的数量",
   "Carpet29Addition.mixins.HopperCounterCalculateBoxLoaderMixin.box_loader_rate_colon": "：",
+
 //Helpers
   //珊瑚转换
   "Carpet29Addition.helpers.CoralConvert.translatable.tp": "传送至坐标",
-  "Carpet29Addition.helpers.CoralConvert.translatable.look": "看向方块"
+  "Carpet29Addition.helpers.CoralConvert.translatable.look": "看向方块",
+//log
+  //HopperCounterParseBoxTypeLoggers
+  "Carpet29Addition.loggers.HopperCounterParseBoxTypeLoggers.boxTypeNames.0": "总数",
+  "Carpet29Addition.loggers.HopperCounterParseBoxTypeLoggers.boxTypeNames.1": "空盒",
+  "Carpet29Addition.loggers.HopperCounterParseBoxTypeLoggers.boxTypeNames.2": "不满盒",
+  "Carpet29Addition.loggers.HopperCounterParseBoxTypeLoggers.boxTypeNames.3": "满盒",
+  "Carpet29Addition.loggers.HopperCounterParseBoxTypeLoggers.boxTypeNames.4": "纯盒",
+  "Carpet29Addition.loggers.HopperCounterParseBoxTypeLoggers.boxTypeNames.5": "杂盒",
+  "Carpet29Addition.loggers.HopperCounterParseBoxTypeLoggers.output": "%s: %s"
 }
