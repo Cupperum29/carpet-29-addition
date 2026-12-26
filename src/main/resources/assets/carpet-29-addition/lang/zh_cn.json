@@ -224,6 +224,19 @@
   //HopperCounterCalculateBoxLoaderMixin
   "Carpet29Addition.mixins.HopperCounterCalculateBoxLoaderMixin.box_loader_rate": "倍速打包机的数量",
   "Carpet29Addition.mixins.HopperCounterCalculateBoxLoaderMixin.box_loader_rate_colon": "：",
+  //InputIntervalIteratorServerPlayerMixin
+  "Carpet29Addition.mixins.InputIntervalIteratorServerPlayerMixin.stop.noTask": "[假人 %s ] 目前无进行中的遍历！",
+  "Carpet29Addition.mixins.InputIntervalIteratorServerPlayerMixin.progress.idle": "[假人 %s ] 当前无进行中的遍历！",
+  "Carpet29Addition.mixins.InputIntervalIteratorServerPlayerMixin.progress.done": "[假人 %s ] 当前遍历已完成！",
+  "Carpet29Addition.mixins.InputIntervalIteratorServerPlayerMixin.progress.actualExpected": " (实际 %sgt / 预计 %sgt)",
+  "Carpet29Addition.mixins.InputIntervalIteratorServerPlayerMixin.progress.stopped": "[假人 %s ] 遍历已停止！",
+  "Carpet29Addition.mixins.InputIntervalIteratorServerPlayerMixin.progress.belowStopped": "如下为停止时的进度：",
+  "Carpet29Addition.mixins.InputIntervalIteratorServerPlayerMixin.progress.starter": "启动者§7:§r%s",
+  "Carpet29Addition.mixins.InputIntervalIteratorServerPlayerMixin.progress.target": "遍历对象§7:§r假人 %s",
+  "Carpet29Addition.mixins.InputIntervalIteratorServerPlayerMixin.progress.current": "当前遍历进度§7:§r%s §7§o(%sgt / %sgt)",
+  "Carpet29Addition.mixins.InputIntervalIteratorServerPlayerMixin.progress.elapsedTime": "经过的现实时长§7:§r%s min",
+  "Carpet29Addition.mixins.InputIntervalIteratorServerPlayerMixin.progress.remainingTime": "剩余的现实时长§7:§r%s min",
+  "Carpet29Addition.mixins.InputIntervalIteratorServerPlayerMixin.progress.interval": "当前遍历的间隔§7:§r%s gt",
 
 //Helpers
   //珊瑚转换
