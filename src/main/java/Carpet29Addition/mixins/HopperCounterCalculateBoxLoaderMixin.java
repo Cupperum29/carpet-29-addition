@@ -26,8 +26,11 @@ import org.spongepowered.asm.mixin.Shadow;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Locale;
 
+import static Carpet29Addition.utils.Translator.get29StyledTranslationComponent;
 import static carpet.helpers.HopperCounter.guessColor;
+import static net.minecraft.ChatFormatting.WHITE;
 
 @Mixin(HopperCounter.class)
 public abstract class HopperCounterCalculateBoxLoaderMixin implements HopperCounterBoxLoaderInterface
@@ -59,7 +62,7 @@ public abstract class HopperCounterCalculateBoxLoaderMixin implements HopperCoun
                         );
             }
             */
-            return Collections.singletonList(Messenger.c(coloredName, "w  hasn't started counting yet"));
+            return Collections.singletonList(Messenger.c(coloredName, get29StyledTranslationComponent("notStarted", WHITE)));
         }
         long total = getTotalItems();
         if (total == 0)
@@ -83,9 +86,10 @@ public abstract class HopperCounterCalculateBoxLoaderMixin implements HopperCoun
             (
                     Messenger.c
                     (
-                            "w No items for ",
-                            coloredName,
-                            String.format("w  yet (%.2f min.%s)", ticks / (20.0 * 60.0), (realTime ? " - real time" : "")),
+                            get29StyledTranslationComponent("noItems", WHITE,
+                                    coloredName,
+                                    String.format(Locale.ROOT, "%.2f", ticks / (20.0 * 60.0)),
+                                    realTime ? get29StyledTranslationComponent("realtimeSuffix") : Component.empty()),
                             "nb  [X]", "^g reset", "!/counter " + color.getName() + " reset"
                     )
             );
@@ -116,16 +120,12 @@ public abstract class HopperCounterCalculateBoxLoaderMixin implements HopperCoun
                 (
                         Messenger.c
                                 (
-                                        "w Items for ",
-                                        coloredName,
-                                        "w  (",
-                                        String.format("wb %.2f", ticks * 1.0 / (20 * 60)),
-                                        "w  min" + (realTime ? " - real time" : "") + "), ",
-                                        "w total: ",
-                                        "wb " + total,
-                                        "w , (",
-                                        String.format("wb %.1f", total * 1.0 * (20 * 60 * 60) / ticks),
-                                        "w /h):",
+                                        get29StyledTranslationComponent("total", WHITE,
+                                                coloredName,
+                                                String.format(Locale.ROOT, "%.2f", ticks / (20.0 * 60.0)),
+                                                realTime ? get29StyledTranslationComponent("realtimeSuffix") : Component.empty(),
+                                                total,
+                                                String.format(Locale.ROOT, "%.1f", total * 1.0 * (20 * 60 * 60) / ticks)),
                                         "nb [X]", "^g reset", "!/counter " + color + " reset"
         ));
         items.addAll

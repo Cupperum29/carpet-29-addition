@@ -504,7 +504,7 @@ public class ItemAlarmForContainerCommands implements CommandRegistrar
         if(player == null)throw noPlayerExceptionType.create();
         if(!runningAlarm.containsKey(player.getUUID()))throw noAlarmExceptionType.create();
         int cycle = runningAlarm.get(player.getUUID()).cycle;
-        source.sendSuccess(() -> Messenger.c("c 当前周期为" + cycle +"gt"),false);
+        source.sendSuccess(() -> get29StyledTranslationComponent("cycle.current", AQUA, cycle), false);
         return 1;
     }
     public int modifyCycle(CommandSourceStack source, int cycle) throws CommandSyntaxException
@@ -513,7 +513,7 @@ public class ItemAlarmForContainerCommands implements CommandRegistrar
         if(player == null)throw noPlayerExceptionType.create();
         if(!runningAlarm.containsKey(player.getUUID()))throw noAlarmExceptionType.create();
         runningAlarm.get(player.getUUID()).cycle = cycle;
-        source.sendSuccess(() -> Messenger.c("c 周期已设置为" + cycle +"gt"),false);
+        source.sendSuccess(() -> get29StyledTranslationComponent("cycle.set", AQUA, cycle), false);
         return 1;
     }
     public int status(CommandSourceStack source) throws CommandSyntaxException

@@ -144,12 +144,17 @@
   "Carpet29Addition.client.commands.LitematicaPasteStackablyCommands.pasteStackably.success": "Pasted stackably successfully! Please clean up the placement list on your own.",
   // /boxLoaderEfficiency
   "Carpet29Addition.commands.BoxLoaderEfficiencyCalculatorCommands.efficiency": "The efficiency of %sx box loaders is %s/h",
+  // /counter (HopperCounterCalculateBoxLoaderCommands)
+  "Carpet29Addition.commands.HopperCounterCalculateBoxLoaderCommands.noItems": "No items have been counted yet.",
   // /counterContainers
   "Carpet29Addition.commands.BulkItemCounterCommands.NO_CONTAINER": "no container in the range!",
   "Carpet29Addition.commands.BulkItemCounterCommands.NO_LOADED_CHUNK": "No chunk is loaded in the range!",
   "Carpet29Addition.commands.BulkItemCounterCommands.NO_ITEM": "No items in any container in the range!",
   "Carpet29Addition.commands.BulkItemCounterCommands.TIME_OUT": "Timed out requesting the area from the client. Please retry!",
   "Carpet29Addition.commands.BulkItemCounterCommands.DIMENSION_DIFF": "The dimension changed, please retry!",
+  "Carpet29Addition.commands.BulkItemCounterCommands.skippedChunks": "Note§7:§c%s§r chunks not loaded; results may be too low §7(wait for chunks to load and retry)",
+  "Carpet29Addition.commands.BulkItemCounterCommands.total": "Total items in range§7:§r%s§7,§r item types§7:§r%s",
+  "Carpet29Addition.commands.BulkItemCounterCommands.hidden": "§l%s§r more item types hidden",
   // /containerCapacityCalculator
   "Carpet29Addition.commands.ContainerCapacityCalculatorCommands.ILLEGAL_SIZE": "Stack size must be 1, 16, or 64!",
   "Carpet29Addition.commands.ContainerCapacityCalculatorCommands.NO_CHUNK_LOADED": "No chunk is loaded in the range!",
@@ -181,6 +186,8 @@
   "Carpet29Addition.commands.InputIntervalIteratorCommands.runningTask": "Current running task:",
   "Carpet29Addition.commands.InputIntervalIteratorCommands.listAll.range": "[%s,%s]gt, traverse %s times,",
   "Carpet29Addition.commands.InputIntervalIteratorCommands.start": "Traverse started! Please wait for %s times, expected to take %s gt",
+  "Carpet29Addition.commands.InputIntervalIteratorCommands.INVALID_RANGE": "Start interval cannot be greater than end interval, please try again!",
+  "Carpet29Addition.commands.InputIntervalIteratorCommands.stopAll": "%s traversal(s) stopped",
   // /itemAlarmForContainer
   "Carpet29Addition.commands.ItemAlarmForContainerCommands.NOT_PLAYER": "Only players can use this command!",
   "Carpet29Addition.commands.ItemAlarmForContainerCommands.NOT_CONTAINER": "This block is not a container or the container has been destroyed!",
@@ -216,6 +223,8 @@
   "Carpet29Addition.commands.ItemAlarmForContainerCommands.status.item": "Item§7:§r%s",
   "Carpet29Addition.commands.ItemAlarmForContainerCommands.status.capacity": "Amount limit§7:§r%s",
   "Carpet29Addition.commands.ItemAlarmForContainerCommands.status.cycle": "Cycle§7:§r%sgt",
+  "Carpet29Addition.commands.ItemAlarmForContainerCommands.cycle.current": "Current cycle is %sgt",
+  "Carpet29Addition.commands.ItemAlarmForContainerCommands.cycle.set": "Cycle set to %sgt",
 //Network
   "Carpet29Addition.client.network.litematicaSelectionArea.SendPairPos.NO_AREA_SELECTED": "No area selected!",
   "Carpet29Addition.client.network.litematicaSelectionArea.SendPairPos.INVALID_AREA": "The selected area is invalid!",
@@ -225,6 +234,10 @@
   //HopperCounterCalculateBoxLoaderMixin
   "Carpet29Addition.mixins.HopperCounterCalculateBoxLoaderMixin.box_loader_rate": "Number of box loader",
   "Carpet29Addition.mixins.HopperCounterCalculateBoxLoaderMixin.box_loader_rate_colon": ":",
+  "Carpet29Addition.mixins.HopperCounterCalculateBoxLoaderMixin.notStarted": "hasn't started counting yet",
+  "Carpet29Addition.mixins.HopperCounterCalculateBoxLoaderMixin.noItems": "No items for %s yet (%s min%s)",
+  "Carpet29Addition.mixins.HopperCounterCalculateBoxLoaderMixin.realtimeSuffix": " - real time",
+  "Carpet29Addition.mixins.HopperCounterCalculateBoxLoaderMixin.total": "Items for %s (§l%s§r min%s), total: §l%s§r, (§l%s§r/h):",
   //InputIntervalIteratorServerPlayerMixin
   "Carpet29Addition.mixins.InputIntervalIteratorServerPlayerMixin.stop.noTask": "[Bot %s] has no ongoing traversal!",
   "Carpet29Addition.mixins.InputIntervalIteratorServerPlayerMixin.progress.idle": "[Bot %s] currently has no ongoing traversal!",
@@ -239,9 +252,11 @@
   "Carpet29Addition.mixins.InputIntervalIteratorServerPlayerMixin.progress.remainingTime": "Remaining real time§7:§r%s min",
   "Carpet29Addition.mixins.InputIntervalIteratorServerPlayerMixin.progress.interval": "Current interval§7:§r%s gt",
 //helpers
-  //Coral Convert
-  "Carpet29Addition.helpers.CoralConvert.translatable.tp": "Tp",
-  "Carpet29Addition.helpers.CoralConvert.translatable.look": "Look at",
+  //CoralConvertHelper
+  "Carpet29Addition.helpers.CoralConvertHelper.button.tp": " [tp]",
+  "Carpet29Addition.helpers.CoralConvertHelper.button.look": " [look]",
+  "Carpet29Addition.helpers.CoralConvertHelper.translatable.tp": "Tp",
+  "Carpet29Addition.helpers.CoralConvertHelper.translatable.look": "Look at",
   //ContainerScanner
   "Carpet29Addition.helpers.ContainerScanner.AREA_TOO_LARGE": "The area is too large (over %s chunks), please reduce the area and retry!",
 //log

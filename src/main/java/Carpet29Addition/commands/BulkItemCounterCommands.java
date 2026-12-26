@@ -141,12 +141,11 @@ public class BulkItemCounterCommands implements CommandRegistrar
         //有区块没加载时结果会偏小，先提醒玩家，避免把偏小的结果当真
         if (scanResult.skippedChunks() > 0)
         {
-            //漏斗计数器不写翻译键那我也不写了
-            source.sendSuccess(() -> Messenger.c("y 注意", "g : ", "r " + scanResult.skippedChunks(), "y 个区块未加载，统计结果偏小", "g （可等区块加载后重试）"), false);
+            source.sendSuccess(() -> get29StyledTranslationComponent("skippedChunks", ChatFormatting.YELLOW, scanResult.skippedChunks()), false);
         }
         //输出列表也参考漏斗计数器，先列出总数，然后给value降序排序，再给每个物品添加颜色，最后按一样的格式输出
         List<Component> items = new ArrayList<>();
-        items.add(Messenger.c("w 范围内物品的总数","g : " , "w " + counter.values().longStream().sum(), "g ,", "w 物品类型数量","g : ", "w " + counter.size()));
+        items.add(get29StyledTranslationComponent("total", ChatFormatting.WHITE, counter.values().longStream().sum(), counter.size()));
         if(listAll)
         {
             items.addAll
@@ -169,7 +168,7 @@ public class BulkItemCounterCommands implements CommandRegistrar
             source.sendSuccess(() -> message, false);
             if(i == 127)
             {
-                source.sendSuccess(() -> Messenger.c("w 剩余","b " + (items.size()-128),"w 种物品已隐藏"), false);
+                source.sendSuccess(() -> get29StyledTranslationComponent("hidden", ChatFormatting.WHITE, items.size() - 128), false);
                 break;
             }
         }

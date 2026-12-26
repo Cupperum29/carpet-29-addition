@@ -143,12 +143,17 @@
   "Carpet29Addition.client.commands.LitematicaPasteStackablyCommands.pasteStackably.success": "堆叠粘贴成功，请手动删除多余的放置！",
   // /boxLoaderEfficiency
   "Carpet29Addition.commands.BoxLoaderEfficiencyCalculatorCommands.efficiency": "%s倍速打包机的效率为%s/h",
+  // /counter（HopperCounterCalculateBoxLoaderCommands，计算打包机数量）
+  "Carpet29Addition.commands.HopperCounterCalculateBoxLoaderCommands.noItems": "尚未统计到任何物品",
   // /counterContainers
   "Carpet29Addition.commands.BulkItemCounterCommands.NO_CONTAINER": "范围内没有容器！",
   "Carpet29Addition.commands.BulkItemCounterCommands.NO_LOADED_CHUNK": "范围内的区块都没有加载，无法统计！",
   "Carpet29Addition.commands.BulkItemCounterCommands.NO_ITEM": "范围内容器中没有物品！",
   "Carpet29Addition.commands.BulkItemCounterCommands.TIME_OUT": "投影选区请求已超时，请重新执行指令！",
   "Carpet29Addition.commands.BulkItemCounterCommands.DIMENSION_DIFF": "执行指令后切换了维度，请重新执行指令！",
+  "Carpet29Addition.commands.BulkItemCounterCommands.skippedChunks": "注意§7:§c%s§r个区块未加载，统计结果偏小 §7（可等区块加载后重试）",
+  "Carpet29Addition.commands.BulkItemCounterCommands.total": "范围内物品的总数§7:§r%s §7,§r 物品类型数量§7:§r%s",
+  "Carpet29Addition.commands.BulkItemCounterCommands.hidden": "剩余§l%s§r种物品已隐藏",
   // /containerCapacityCalculator
   "Carpet29Addition.commands.ContainerCapacityCalculatorCommands.ILLEGAL_SIZE": "堆叠数量只能是1、16、64！",
   "Carpet29Addition.commands.ContainerCapacityCalculatorCommands.NO_CHUNK_LOADED": "范围内的区块都没有加载，无法计算！",
@@ -180,6 +185,8 @@
   "Carpet29Addition.commands.InputIntervalIteratorCommands.runningTask": "当前正在进行的遍历任务：",
   "Carpet29Addition.commands.InputIntervalIteratorCommands.listAll.range": "[%s,%s]gt，遍历%s次，",
   "Carpet29Addition.commands.InputIntervalIteratorCommands.start": "遍历已开始！请等待……共%s次右键，预计等待%sgt",
+  "Carpet29Addition.commands.InputIntervalIteratorCommands.INVALID_RANGE": "开始间隔不能大于结束间隔，请重新输入！",
+  "Carpet29Addition.commands.InputIntervalIteratorCommands.stopAll": "%s个遍历已停止",
   // /itemAlarmForContainer
   "Carpet29Addition.commands.ItemAlarmForContainerCommands.NOT_PLAYER": "仅玩家可使用该指令！",
   "Carpet29Addition.commands.ItemAlarmForContainerCommands.NOT_CONTAINER": "当前坐标的方块不是容器或容器已被破坏，请重新输入指令",
@@ -215,6 +222,8 @@
   "Carpet29Addition.commands.ItemAlarmForContainerCommands.status.item": "检测物品§7:§r%s",
   "Carpet29Addition.commands.ItemAlarmForContainerCommands.status.capacity": "限制数量§7:§r%s",
   "Carpet29Addition.commands.ItemAlarmForContainerCommands.status.cycle": "周期§7:§r%sgt",
+  "Carpet29Addition.commands.ItemAlarmForContainerCommands.cycle.current": "当前周期为%sgt",
+  "Carpet29Addition.commands.ItemAlarmForContainerCommands.cycle.set": "周期已设置为%sgt",
 //Network
   "Carpet29Addition.client.network.litematicaSelectionArea.SendPairPos.NO_AREA_SELECTED": "当前没有选区！",
   "Carpet29Addition.client.network.litematicaSelectionArea.SendPairPos.INVALID_AREA": "当前选区无效！",
@@ -224,6 +233,10 @@
   //HopperCounterCalculateBoxLoaderMixin
   "Carpet29Addition.mixins.HopperCounterCalculateBoxLoaderMixin.box_loader_rate": "倍速打包机的数量",
   "Carpet29Addition.mixins.HopperCounterCalculateBoxLoaderMixin.box_loader_rate_colon": "：",
+  "Carpet29Addition.mixins.HopperCounterCalculateBoxLoaderMixin.notStarted": "尚未开始统计",
+  "Carpet29Addition.mixins.HopperCounterCalculateBoxLoaderMixin.noItems": "%s目前尚无物品 (%s 分钟%s)",
+  "Carpet29Addition.mixins.HopperCounterCalculateBoxLoaderMixin.realtimeSuffix": " - 现实时间",
+  "Carpet29Addition.mixins.HopperCounterCalculateBoxLoaderMixin.total": "%s的物品统计 (§l%s§r 分钟%s), 总数: §l%s§r, (§l%s§r/h):",
   //InputIntervalIteratorServerPlayerMixin
   "Carpet29Addition.mixins.InputIntervalIteratorServerPlayerMixin.stop.noTask": "[假人 %s ] 目前无进行中的遍历！",
   "Carpet29Addition.mixins.InputIntervalIteratorServerPlayerMixin.progress.idle": "[假人 %s ] 当前无进行中的遍历！",
@@ -239,9 +252,11 @@
   "Carpet29Addition.mixins.InputIntervalIteratorServerPlayerMixin.progress.interval": "当前遍历的间隔§7:§r%s gt",
 
 //Helpers
-  //珊瑚转换
-  "Carpet29Addition.helpers.CoralConvert.translatable.tp": "传送至坐标",
-  "Carpet29Addition.helpers.CoralConvert.translatable.look": "看向方块",
+  //CoralConvertHelper
+  "Carpet29Addition.helpers.CoralConvertHelper.button.tp": " [传送]",
+  "Carpet29Addition.helpers.CoralConvertHelper.button.look": " [看向]",
+  "Carpet29Addition.helpers.CoralConvertHelper.translatable.tp": "传送至坐标",
+  "Carpet29Addition.helpers.CoralConvertHelper.translatable.look": "看向方块",
   //ContainerScanner
   "Carpet29Addition.helpers.ContainerScanner.AREA_TOO_LARGE": "范围过大（超过%s个区块），请缩小范围后重试！",
 //log

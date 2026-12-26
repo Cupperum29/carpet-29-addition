@@ -110,7 +110,7 @@ public abstract class InputIntervalIteratorServerPlayerMixin implements InputInt
         if(elapsed >= totalTime)//已完整走完最后一个间隔窗口
         {
             lines.add(new Object[]{
-                    get29StyledTranslationComponent("progress.done", LIGHT_PURPLE, fakePlayerName),
+                    get29StyledTranslationComponent("progress.done", GREEN, fakePlayerName),
                     get29StyledTranslationComponent("progress.actualExpected", GRAY, elapsed, totalTime).withStyle(ITALIC)
             });//把两个数都打出来，方便核对
             sendLines(viewer, broadcast, lines);

@@ -30,6 +30,7 @@ import java.util.Arrays;
 import java.util.List;
 
 import static Carpet29Addition.RegistrationRules.hopperCounterCalculateBoxLoader;
+import static Carpet29Addition.utils.Translator.get29StyledTranslationComponent;
 
 import static net.minecraft.commands.Commands.argument;
 import static net.minecraft.commands.Commands.literal;
@@ -138,7 +139,7 @@ public class HopperCounterCalculateBoxLoaderCommands implements CommandRegistrar
         }
         if (messages.isEmpty())
         {
-            messages.add(Messenger.s("No items have been counted yet."));
+            messages.add(get29StyledTranslationComponent("noItems"));
         }
         for (Component message : messages)
         {

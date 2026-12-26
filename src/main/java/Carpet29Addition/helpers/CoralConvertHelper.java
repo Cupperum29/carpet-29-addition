@@ -23,6 +23,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import java.util.Map;
 
 import static Carpet29Addition.RegistrationRules.switchBetweenLiveAndDeadCoralsAlarm;
+import static Carpet29Addition.utils.Translator.get29StyledTranslationComponent;
 
 public class CoralConvertHelper
 {
@@ -105,26 +106,26 @@ public class CoralConvertHelper
         level.setBlock(pos, newState, Block.UPDATE_CLIENTS); //只同步客户端，不引发邻居更新
         level.setBlocksDirty(pos, state, newState);
         //悬浮提示要用翻译键只能用HoverEvent.ShowText(Component)
-        MutableComponent tpButton = Component.literal(" [tp]")
+        MutableComponent tpButton = get29StyledTranslationComponent("button.tp")
                 .withStyle(Style.EMPTY
                         .withColor(ChatFormatting.DARK_RED)
                         .withBold(true)
                         .withHoverEvent(new HoverEvent.ShowText
                                 (
-                                        Component.translatable("Carpet29Addition.helpers.CoralConvert.translatable.tp")
+                                        get29StyledTranslationComponent("translatable.tp")
                                                 .withStyle(ChatFormatting.WHITE)
                                 ))
                         .withClickEvent(new ClickEvent.RunCommand
                                 (
                                         "/tp " + pos.getX() + " " + (pos.getY()+1) + " " + pos.getZ()//跳转到上方，防止被挤走
                                 )));
-        MutableComponent lookButton = Component.literal(" [look]")
+        MutableComponent lookButton = get29StyledTranslationComponent("button.look")
                 .withStyle(Style.EMPTY
                         .withColor(ChatFormatting.DARK_RED)
                         .withBold(true)
                         .withHoverEvent(new HoverEvent.ShowText
                                 (
-                                        Component.translatable("Carpet29Addition.helpers.CoralConvert.translatable.look")
+                                        get29StyledTranslationComponent("translatable.look")
                                                 .withStyle(ChatFormatting.WHITE)
                                 ))
                         .withClickEvent(new ClickEvent.RunCommand
