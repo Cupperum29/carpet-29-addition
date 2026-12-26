@@ -1,14 +1,16 @@
 package Carpet29Addition.helpers;
 
+import carpet.utils.Messenger;
 import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
-
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.Container;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.chunk.ChunkSource;
 import net.minecraft.world.level.chunk.LevelChunk;
+
+import static net.minecraft.ChatFormatting.*;
+import static Carpet29Addition.utils.Translator.get29StyledTranslationComponent;
 
 /**
  * 按“区块”遍历一个长方体区域里的容器（方块实体），代替逐方块 Level#getBlockEntity(pos) 的写法。
@@ -34,8 +36,8 @@ public final class ContainerScanner
     //256个区块约等于就是16*16格，正常选区远达不到。
     public static final long MAX_CHUNKS = 256L;
     //范围超限时统一用这个异常，两个命令共用一份提示文案
-    public static final SimpleCommandExceptionType AREA_TOO_LARGE = new SimpleCommandExceptionType(
-            Component.literal("范围过大（超过 " + MAX_CHUNKS + " 个区块），请缩小范围后重试！"));
+    public static final SimpleCommandExceptionType AREA_TOO_LARGE =
+            new SimpleCommandExceptionType(Messenger.c(get29StyledTranslationComponent("AREA_TOO_LARGE", WHITE, MAX_CHUNKS)));
 
     private ContainerScanner() {}
 
