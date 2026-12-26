@@ -4,8 +4,6 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.reflect.TypeToken;
 
-import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
-
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.network.chat.Component;
@@ -91,13 +89,5 @@ public class Translator
         if(custom.startsWith("."))custom = custom.substring(1);
         String key = WALKER.getCallerClass().getCanonicalName() + "." + custom;
         source.sendSuccess(() -> Component.translatable(key,args).withStyle(color), false);
-    }
-    //客户端给指令源发消息
-    //sendFeedBackTranslatableKey(source,custom)
-    public static void sendFeedBackTranslatableKey(FabricClientCommandSource source, String custom, ChatFormatting color)//带颜色
-    {
-        if(custom.startsWith("."))custom = custom.substring(1);
-        String key = WALKER.getCallerClass().getCanonicalName() + "." + custom;
-        source.sendFeedback(Component.translatable(key).withStyle(color));
     }
 }
