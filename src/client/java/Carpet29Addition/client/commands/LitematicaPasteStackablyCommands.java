@@ -20,7 +20,7 @@ import fi.dy.masa.litematica.schematic.placement.SchematicPlacement;
 import fi.dy.masa.litematica.schematic.placement.SchematicPlacementManager;
 
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
-import net.minecraft.ChatFormatting;
+
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -28,6 +28,11 @@ import net.minecraft.core.Vec3i;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
 
+import static net.minecraft.ChatFormatting.*;
+import static net.minecraft.world.level.block.Rotation.CLOCKWISE_90;
+import static net.minecraft.world.level.block.Rotation.COUNTERCLOCKWISE_90;
+import static Carpet29Addition.RegistrationRules.litematicaPasteStackably;
+import static Carpet29Addition.utils.Translator.*;
 //? if >= 26.1{
 import static net.fabricmc.fabric.api.client.command.v2.ClientCommands.argument;
 import static net.fabricmc.fabric.api.client.command.v2.ClientCommands.literal;
@@ -35,11 +40,6 @@ import static net.fabricmc.fabric.api.client.command.v2.ClientCommands.literal;
 /*import static net.fabricmc.fabric.api.client.command.v2.ClientCommandManager.argument;
 import static net.fabricmc.fabric.api.client.command.v2.ClientCommandManager.literal;
 *///? }
-import static net.minecraft.world.level.block.Rotation.CLOCKWISE_90;
-import static net.minecraft.world.level.block.Rotation.COUNTERCLOCKWISE_90;
-import static Carpet29Addition.RegistrationRules.litematicaPasteStackably;
-import static Carpet29Addition.utils.Translator.*;
-
 //堆叠粘贴投影指令
 //第一次写客户端指令，要慢慢来
 //客户端注册指令和服务端注册指令不一样，要勤加注意
@@ -180,7 +180,7 @@ public class LitematicaPasteStackablyCommands implements ClientCommandRegistrar
             //这里不用判断区块是否加载，因为自带判断，未加载区块他会直接暂停粘贴任务
             manager.pastePlacementToWorld(placement, source.getClient());
         }
-        sendFeedBackTranslatableKey(source, "pasteStackably.success", ChatFormatting.AQUA);
+        source.sendFeedback(get29StyledTranslationComponent("pasteStackably.success", AQUA));
         return 1;
     }
 }
