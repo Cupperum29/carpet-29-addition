@@ -121,8 +121,6 @@ public class Carpet29AdditionServer implements CarpetExtension, ModInitializer
         LoggerLoader.registerAll();
     }
 
-
-
     @Override
     public void onPlayerLoggedIn(ServerPlayer player)//玩家登录时调用
     {
