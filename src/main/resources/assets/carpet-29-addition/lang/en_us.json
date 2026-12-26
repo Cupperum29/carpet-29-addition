@@ -11,7 +11,7 @@
   "carpet.rule.piglinTradeEfficiencyCalculator.desc": "Calculate the total efficiency and the transaction efficiency of various items based on the number of piglins",
   //Container item alarm
   "carpet.rule.itemAlarmForContainer.name": "Item Alarm for Container",
-  "carpet.rule.itemAlarmForContainer.desc": "Alarm when items that should not be put in the container or the number of items reaches a certain condition",
+  "carpet.rule.itemAlarmForContainer.desc": "Alarm when items that should not be in the container appear, or when the number of items reaches a certain condition",
   "carpet.rule.itemAlarmForContainer.extra.0": "The code is incomplete, use with caution",
   //Box loader amount calculator
   "carpet.rule.boxLoaderAmountCalculator.name": "Box Loader Amount Calculator",
@@ -25,10 +25,10 @@
   "carpet.rule.shovelRightClickToDirt.desc": "In survival mode, right-click a dirt path block with a shovel to turn it into dirt",
   //Right click switches coral between live and dead
   "carpet.rule.switchBetweenLiveAndDeadCorals.name": "Right Click Switches Coral Between Live and Dead",
-  "carpet.rule.switchBetweenLiveAndDeadCorals.desc": "In creative mode, right-clicking with an empty hand converts dead coral and live coral into each other, no block update",
+  "carpet.rule.switchBetweenLiveAndDeadCorals.desc": "In creative mode, right-clicking with an empty hand swaps dead coral and live coral, with no block update",
   //Right click switches coral between live and dead alarm
   "carpet.rule.switchBetweenLiveAndDeadCoralsAlarm.name": "Right Click Switches Coral Between Live and Dead Alarm",
-  "carpet.rule.switchBetweenLiveAndDeadCoralsAlarm.desc": "When dead coral and live coral convert into each other, play an alarm sound and output the coordinates of the conversion, the original block and the converted block; click tp to teleport to the conversion position or click look to look at the conversion position",
+  "carpet.rule.switchBetweenLiveAndDeadCoralsAlarm.desc": "When dead and live coral are swapped, play an alarm sound and output the conversion coordinates, the original block and the converted block; click tp to teleport to the conversion position or click look to look at the conversion position",
    //Input interval traverser
   "carpet.rule.inputIntervalIterator.name": "Input Interval Traverser",
   "carpet.rule.inputIntervalIterator.desc": "Traverse the input intervals within the specified range",
@@ -38,7 +38,7 @@
   "carpet.rule.snowGolemImmuneMelting.extra.0": "Snow golems won't melt accidentally anymore XD",
   //Container capacity calculator
   "carpet.rule.containerCapacityCalculator.name": "Container Capacity Calculator",
-  "carpet.rule.containerCapacityCalculator.desc": "Two corner points define a region, and then calculate the total capacity of containers within the region",
+  "carpet.rule.containerCapacityCalculator.desc": "Two corner points define a region; the total capacity of containers within the region is then calculated",
   //TNT cannot be ignited by other TNT
   "carpet.rule.tntImmuneToOtherTntIgnition.name": "TNT Not Ignited by Other TNT",
   "carpet.rule.tntImmuneToOtherTntIgnition.desc": "TNT can't ignite other TNT, but still can be destroyed by other TNT",
@@ -64,7 +64,7 @@
   "carpet.rule.noTrialKeyConsumption.desc": "Opening vaults does not consume a key",
   //Harmless pillager
   "carpet.rule.harmlessPillagers.name": "Harmless Pillagers",
-  "carpet.rule.harmlessPillagers.desc": "Pillagers spawn without crossbow",
+  "carpet.rule.harmlessPillagers.desc": "Pillagers spawn without a crossbow",
   //Default game mode of fake players
   "carpet.rule.botGameMode.name": "Fake Player Default Game Mode",
   "carpet.rule.botGameMode.desc": "When this rule is enabled, the default game mode of fake players is specified by this rule",
@@ -73,28 +73,28 @@
   "carpet.rule.bulkItemCounter.desc": "Specifies a region and counts how many items are in the containers within that region",
   //Hopper speed speedometer
   "carpet.rule.hopperSpeedSpeedometer.name": "Hopper Speed Speedometer",
-  "carpet.rule.hopperSpeedSpeedometer.desc": "Measures the average hopper speed multiplier of farm",
+  "carpet.rule.hopperSpeedSpeedometer.desc": "Measures the average hopper speed multiplier of the farm",
   //Axe removes wax from sign
   "carpet.rule.axeRemoveWaxFromSign.name": "Axe Removes Wax From Sign",
   "carpet.rule.axeRemoveWaxFromSign.desc": "Right-clicking a sign with an axe removes the wax from it",
   //Axe removing wax from sign consumes durability
   "carpet.rule.axeRemoveWaxFromSignConsumesDurability.name": "Axe Removing Wax From Sign Consumes Durability",
-  "carpet.rule.axeRemoveWaxFromSignConsumesDurability.desc": "Removing wax from a sign by right-clicking with an axe consumes durability of the axe",
+  "carpet.rule.axeRemoveWaxFromSignConsumesDurability.desc": "Removing wax from a sign by right-clicking with an axe consumes the durability of the axe",
   //Dispenser using flint and steel failure does not consume durability
   "carpet.rule.dispenserFlintAndSteelFailKeepDurability.name": "Dispenser Using Flint and Steel Failure Does Not Consume Durability",
-  "carpet.rule.dispenserFlintAndSteelFailKeepDurability.desc": "Fixes the issue where a dispenser consumes flint and steel durability when it fails to use flint and steel in versions 26.2 through 26.3 (MC-312654)",
+  "carpet.rule.dispenserFlintAndSteelFailKeepDurability.desc": "Fixes the issue where a dispenser consumes the durability of the flint and steel when it fails to use flint and steel in versions 26.2 through 26.3 (MC-312654)",
   //Glowstone dust lights up signs
   "carpet.rule.glowstoneDustLightUpSigns.name": "Glowstone Dust Lights Up Signs",
   "carpet.rule.glowstoneDustLightUpSigns.desc": "When enabled, glowstone dust can light up signs just like glow ink sacs",
   //Ice breakdown
   "carpet.rule.iceBreakdown.name": "Ice Breakdown",
-  "carpet.rule.iceBreakdown.desc": "When enabled, blue ice can be broken down into 9 packed ice, and packed ice can be broken down into 9 ice",
+  "carpet.rule.iceBreakdown.desc": "When enabled, blue ice can be broken down into 9 blocks of packed ice, and packed ice can be broken down into 9 blocks of ice",
   //Useful resin clump
   "carpet.rule.usefulResinClump.name": "Useful Resin Clump",
   "carpet.rule.usefulResinClump.desc": "1 resin and 1 slime ball can be crafted into 2 slime balls",
   //Icicles craft into ice
   "carpet.rule.iciclesCraftIntoIce.name": "Icicles Craft Into Ice",
-  "carpet.rule.iciclesCraftIntoIce.desc": "4 icicles can be crafted into 1 ice",
+  "carpet.rule.iciclesCraftIntoIce.desc": "4 icicles can be crafted into 1 ice block",
   "carpet.rule.iciclesCraftIntoIce.extra.0": "Same logic as pointed dripstone",
   //Icicles craft into ice crystal
   "carpet.rule.iciclesCraftIntoIceCrystal.name": "Icicles Craft Into Ice Crystal",
@@ -131,30 +131,30 @@
 //Commands
   //validators
   "Carpet29Addition.commands.validators.PlayerEntityType.PLAYER_NOT_EXIST": "Player entity %s does not exist, please try again!",
-  "Carpet29Addition.commands.validators.PlayerEntityType.NOT_BOT": "Player entity %s is not bot, please try again!",
-  "Carpet29Addition.commands.validators.PlayerEntityType.warn.SHADOW_BOT": "Bot %s is shadowed from player, please try again!",
-  "Carpet29Addition.commands.validators.PlayerEntityType.hint.SHADOW_BOT": "Bot %s is shadowed from player!",
+  "Carpet29Addition.commands.validators.PlayerEntityType.NOT_BOT": "Player entity %s is not a bot, please try again!",
+  "Carpet29Addition.commands.validators.PlayerEntityType.warn.SHADOW_BOT": "Bot %s is shadowed by a player, please try again!",
+  "Carpet29Addition.commands.validators.PlayerEntityType.hint.SHADOW_BOT": "Bot %s is shadowed by a player!",
   "Carpet29Addition.commands.validators.Requires.NOT_CREATIVE": "Only creative mode is available!",
   // /explainPermissionLevel
-  "Carpet29Addition.commands.ExplainPermissionLevelCommands.success": "§l=============================================§r\nPermission level\n§7§l·§r§aLevel 0§r: Normal player, no cheat permissions, restricted by spawn protection, no cheat permissions, can only use basic information commands such as /tell and /me\n§7§l·§r§bLevel 1§r: Moderator, not restricted by spawn protection, otherwise the same as a normal player\n§7§l·§r§eLevel 2§r: Game master, not restricted by worldspawnpoiont protection, allowed to use cheat commands such as /tp and /give\n§7§l·§r§6Level 3§r: Server admin, allowed to use multiplayer management commands such as /kick and /ban\n§7§l·§r§cLevel 4§r: Server owner, allowed to use all commands, such as /stop and /save-all\n§l=============================================§r",
+  "Carpet29Addition.commands.ExplainPermissionLevelCommands.success": "§l=============================================§r\nPermission level\n§7§l·§r§aLevel 0§r: Normal player, no cheat permissions, restricted by spawn protection, can only use basic information commands such as /tell and /me\n§7§l·§r§bLevel 1§r: Moderator, not restricted by spawn protection, otherwise the same as a normal player\n§7§l·§r§eLevel 2§r: Game master, not restricted by worldspawnpoint protection, allowed to use cheat commands such as /tp and /give\n§7§l·§r§6Level 3§r: Server admin, allowed to use multiplayer management commands such as /kick and /ban\n§7§l·§r§cLevel 4§r: Server owner, allowed to use all commands, such as /stop and /save-all\n§l=============================================§r",
   // /litematicaPasteStackably
   "Carpet29Addition.client.commands.LitematicaPasteStackablyCommands.NO_LITEMATICA": "This command requires Litematica!",
   "Carpet29Addition.client.commands.LitematicaPasteStackablyCommands.RULE_OFF": "The rule is off!",
   "Carpet29Addition.client.commands.LitematicaPasteStackablyCommands.UNSELECTED": "No placement selected yet!",
-  "Carpet29Addition.client.commands.LitematicaPasteStackablyCommands.pasteStackably.success": "Succeed in pasting stackably! Please clean up the placement list on your own.",
+  "Carpet29Addition.client.commands.LitematicaPasteStackablyCommands.pasteStackably.success": "Pasted stackably successfully! Please clean up the placement list on your own.",
   // /boxLoaderEfficiency
-  "Carpet29Addition.commands.BoxLoaderEfficiencyCalculatorCommands.efficiency": "The efficiency of %sx box loader is %s/h",
+  "Carpet29Addition.commands.BoxLoaderEfficiencyCalculatorCommands.efficiency": "The efficiency of %sx box loaders is %s/h",
   // /counterContainers
   "Carpet29Addition.commands.BulkItemCounterCommands.NO_CONTAINER": "no container in the range!",
   "Carpet29Addition.commands.BulkItemCounterCommands.NO_LOADED_CHUNK": "No chunk is loaded in the range!",
-  "Carpet29Addition.commands.BulkItemCounterCommands.NO_ITEM": "no item in container in the range!",
-  "Carpet29Addition.commands.BulkItemCounterCommands.TIME_OUT": "Time out for requesting the area from client.Please retry!",
+  "Carpet29Addition.commands.BulkItemCounterCommands.NO_ITEM": "No items in any container in the range!",
+  "Carpet29Addition.commands.BulkItemCounterCommands.TIME_OUT": "Timed out requesting the area from the client. Please retry!",
   "Carpet29Addition.commands.BulkItemCounterCommands.DIMENSION_DIFF": "The dimension changed, please retry!",
   // /containerCapacityCalculator
   "Carpet29Addition.commands.ContainerCapacityCalculatorCommands.ILLEGAL_SIZE": "Stack size must be 1, 16, or 64!",
   "Carpet29Addition.commands.ContainerCapacityCalculatorCommands.NO_CHUNK_LOADED": "No chunk is loaded in the range!",
   "Carpet29Addition.commands.ContainerCapacityCalculatorCommands.NO_CONTAINER": "No container in the range!",
-  "Carpet29Addition.commands.ContainerCapacityCalculatorCommands.NO_CHUNK_LOADED_PARTLY": "(There is %s chunks not loaded, skipped)",
+  "Carpet29Addition.commands.ContainerCapacityCalculatorCommands.NO_CHUNK_LOADED_PARTLY": "(There are %s chunks not loaded, skipped)",
   "Carpet29Addition.commands.ContainerCapacityCalculatorCommands.output.1": "Total capacity of all containers in the range is ",
   "Carpet29Addition.commands.ContainerCapacityCalculatorCommands.output.2": "%s(%s)",
   // /counterBox
@@ -169,9 +169,9 @@
   "Carpet29Addition.commands.HopperCounterParseBoxTypeCommands.boxTypeNames.5": "Mixed",
   "Carpet29Addition.commands.HopperCounterParseBoxTypeCommands.output.head": "Boxes for %s, total: %s",
   // /hopperSpeed
-  "Carpet29Addition.commands.HopperSpeedSpeedometerCommands.OCCUPIED": "There is measurement in progress, please ask the admin!",
+  "Carpet29Addition.commands.HopperSpeedSpeedometerCommands.OCCUPIED": "There is a measurement in progress, please ask the admin!",
   "Carpet29Addition.commands.HopperSpeedSpeedometerCommands.NO_TASK": "No measurement in progress!",
-  "Carpet29Addition.commands.HopperSpeedSpeedometerCommands.FINISH_IN_ADVANCE": "Measuring time is not enough, and cannot calculate average hopper speed!",
+  "Carpet29Addition.commands.HopperSpeedSpeedometerCommands.FINISH_IN_ADVANCE": "The measuring time is too short to calculate the average hopper speed!",
   "Carpet29Addition.commands.HopperSpeedSpeedometerCommands.start": "Measurement started with %s items and offset %s gameticks",
   "Carpet29Addition.commands.HopperSpeedSpeedometerCommands.output.head": "Measurement completed",
   "Carpet29Addition.commands.HopperSpeedSpeedometerCommands.output.body": "Average hopper speed of the machine",
@@ -179,8 +179,36 @@
   // /inputIntervalIterator
   "Carpet29Addition.commands.InputIntervalIteratorCommands.NO_TASK": "No task running!",
   "Carpet29Addition.commands.InputIntervalIteratorCommands.runningTask": "Current running task:",
-  "Carpet29Addition.commands.InputIntervalIteratorCommands.listAll.range": "[%s,%s]gt，traverse %s times,",
-  "Carpet29Addition.commands.InputIntervalIteratorCommands.start": "Traverse started! Please wait for %s times, expected for %s gt",
+  "Carpet29Addition.commands.InputIntervalIteratorCommands.listAll.range": "[%s,%s]gt, traverse %s times,",
+  "Carpet29Addition.commands.InputIntervalIteratorCommands.start": "Traverse started! Please wait for %s times, expected to take %s gt",
+  // /itemAlarmForContainer
+  "Carpet29Addition.commands.ItemAlarmForContainerCommands.NOT_PLAYER": "Only players can use this command!",
+  "Carpet29Addition.commands.ItemAlarmForContainerCommands.NOT_CONTAINER": "This block is not a container or the container has been destroyed!",
+  "Carpet29Addition.commands.ItemAlarmForContainerCommands.NO_ALARM": "No alarm set!",
+  "Carpet29Addition.commands.ItemAlarmForContainerCommands.OVERRIDE": "The currently running alarm has been automatically overridden!",
+  "Carpet29Addition.commands.ItemAlarmForContainerCommands.stop.head": "At [%s,%s,%s], the alarm",
+  "Carpet29Addition.commands.ItemAlarmForContainerCommands.stop.body": "(%s) has been stopped manually or accidentally!",
+  "Carpet29Addition.commands.ItemAlarmForContainerCommands.modeNames.0": "Invalid mode",
+  "Carpet29Addition.commands.ItemAlarmForContainerCommands.modeNames.1": "Blacklist mode",
+  "Carpet29Addition.commands.ItemAlarmForContainerCommands.modeNames.2": "Whitelist mode",
+  "Carpet29Addition.commands.ItemAlarmForContainerCommands.modeNames.3": "Greater mode",
+  "Carpet29Addition.commands.ItemAlarmForContainerCommands.modeNames.4": "Less mode",
+  "Carpet29Addition.commands.ItemAlarmForContainerCommands.modeNames.5": "Equal mode",
+  "Carpet29Addition.commands.ItemAlarmForContainerCommands.modeNames.6": "Not equal mode",
+  "Carpet29Addition.commands.ItemAlarmForContainerCommands.triggered.0.head": "At game tick %s, at [%s,%s,%s], your alarm",
+  "Carpet29Addition.commands.ItemAlarmForContainerCommands.triggered.0.body": " (%s) has been triggered!",
+  "Carpet29Addition.commands.ItemAlarmForContainerCommands.triggered.1": "The container has received a blacklisted item [%s]!",
+  "Carpet29Addition.commands.ItemAlarmForContainerCommands.triggered.2": "The container has received an item outside the whitelist [%s]!",
+  "Carpet29Addition.commands.ItemAlarmForContainerCommands.triggered.3": "The amount of %s in the container is greater than %s!",
+  "Carpet29Addition.commands.ItemAlarmForContainerCommands.triggered.4": "The amount of %s in the container is less than %s!",
+  "Carpet29Addition.commands.ItemAlarmForContainerCommands.triggered.5": "The amount of %s in the container is equal to %s!",
+  "Carpet29Addition.commands.ItemAlarmForContainerCommands.triggered.6": "The amount of %s in the container is not equal to %s!",
+  "Carpet29Addition.commands.ItemAlarmForContainerCommands.set.1": "The container at [%s,%s,%s] has blacklisted item ",
+  "Carpet29Addition.commands.ItemAlarmForContainerCommands.set.2": "The container at [%s,%s,%s] has whitelisted item ",
+  "Carpet29Addition.commands.ItemAlarmForContainerCommands.set.3": "The container at [%s,%s,%s] has limited the amount of [%s] to no more than %s",
+  "Carpet29Addition.commands.ItemAlarmForContainerCommands.set.4": "The container at [%s,%s,%s] has limited the amount of [%s] to no less than %s",
+  "Carpet29Addition.commands.ItemAlarmForContainerCommands.set.5": "The container at [%s,%s,%s] has limited the amount of [%s] to exactly %s",
+  "Carpet29Addition.commands.ItemAlarmForContainerCommands.set.6": "The container at [%s,%s,%s] has limited the amount of [%s] to any value other than %s",
 //Network
   "Carpet29Addition.client.network.litematicaSelectionArea.SendPairPos.NO_AREA_SELECTED": "No area selected!",
   "Carpet29Addition.client.network.litematicaSelectionArea.SendPairPos.INVALID_AREA": "The selected area is invalid!",
