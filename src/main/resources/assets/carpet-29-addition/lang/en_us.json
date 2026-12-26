@@ -220,6 +220,8 @@
   "Carpet29Addition.client.network.litematicaSelectionArea.SendPairPos.NO_AREA_SELECTED": "No area selected!",
   "Carpet29Addition.client.network.litematicaSelectionArea.SendPairPos.INVALID_AREA": "The selected area is invalid!",
 //Mixins
+  //ModVersionDisplayMixin
+  "Carpet29Addition.mixins.ModVersionDisplayMixin.version": "%s version: %s",
   //HopperCounterCalculateBoxLoaderMixin
   "Carpet29Addition.mixins.HopperCounterCalculateBoxLoaderMixin.box_loader_rate": "Number of box loader",
   "Carpet29Addition.mixins.HopperCounterCalculateBoxLoaderMixin.box_loader_rate_colon": ":",

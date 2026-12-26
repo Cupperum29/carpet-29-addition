@@ -219,6 +219,8 @@
   "Carpet29Addition.client.network.litematicaSelectionArea.SendPairPos.NO_AREA_SELECTED": "当前没有选区！",
   "Carpet29Addition.client.network.litematicaSelectionArea.SendPairPos.INVALID_AREA": "当前选区无效！",
 //Mixins
+  //ModVersionDisplayMixin
+  "Carpet29Addition.mixins.ModVersionDisplayMixin.version": "%s 版本：%s",
   //HopperCounterCalculateBoxLoaderMixin
   "Carpet29Addition.mixins.HopperCounterCalculateBoxLoaderMixin.box_loader_rate": "倍速打包机的数量",
   "Carpet29Addition.mixins.HopperCounterCalculateBoxLoaderMixin.box_loader_rate_colon": "：",
