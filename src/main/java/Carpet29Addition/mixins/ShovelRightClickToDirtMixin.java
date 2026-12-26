@@ -83,7 +83,7 @@ public class ShovelRightClickToDirtMixin
         Holder<BlockTransformer> transformer = stack.get(DataComponents.BLOCK_TRANSFORMER);
         if (transformer == null || !transformer.is(BlockTransformers.SHOVEL)) {return;}//检测铲子
         Player player = context.getPlayer();
-        if (player != null && (  player.isCreative() || player.getOffhandItem().has(DataComponents.BLOCKS_ATTACKS) && player.isSecondaryUseActive())){return;}//排除非生存模式的玩家和玩家在生存模式中下蹲时右键土径的情况
+        if (player != null && (player.isCreative() || player.getOffhandItem().has(DataComponents.BLOCKS_ATTACKS) && player.isSecondaryUseActive())){return;}//排除非生存模式的玩家和玩家在生存模式中下蹲时右键土径的情况
         if (!context.getLevel().getBlockState(context.getClickedPos()).is(Blocks.DIRT_PATH)) {return;}//检测土径
         cir.setReturnValue(rule.transformBlock(context)); //走原版的逻辑
     }

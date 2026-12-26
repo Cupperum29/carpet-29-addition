@@ -28,16 +28,9 @@ public class PhantomIgnorePlayerMixin
             )
     private boolean attackOnlySurvivalFakePlayer(Player player, Operation<Boolean> original)
     {
-        return original.call(player)
-                || (
-                        phantomIgnorePlayer //需要规则开启
-                    && !(
-                            player instanceof EntityPlayerMPFake && isSurvival(player)
-                        )//只攻击生存模式假人不攻击玩家
-                   )
-                ;
+        return original.call(player) || (phantomIgnorePlayer && !(player instanceof EntityPlayerMPFake && isSurvival(player)));
     }
     @Unique
     //判断玩家/假人是否为生存模式
-    private static boolean isSurvival(Player player) {return player.gameMode() == GameType.SURVIVAL;}
+    private static boolean isSurvival(Player player){return player.gameMode() == GameType.SURVIVAL;}
 }
