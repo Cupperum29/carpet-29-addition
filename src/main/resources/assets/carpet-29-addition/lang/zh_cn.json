@@ -128,13 +128,67 @@
   //更简单的生成掉落物指令
   "carpet.rule.easierSummonItemCommands.name": "更简单的生成掉落物指令",
   "carpet.rule.easierSummonItemCommands.desc": "具体用法看README.md",
-//命令
+//指令
+  "Carpet29Addition.commands.validators.PlayerEntityType.PLAYER_NOT_EXIST": "玩家实体%s不存在，请重新输入！",//NOT_FAKE
+  "Carpet29Addition.commands.validators.PlayerEntityType.NOT_BOT": "玩家实体%s不是假人，请重新输入！",
+  "Carpet29Addition.commands.validators.PlayerEntityType.warn.SHADOW_BOT": "假人%s是玩家shadow出来的假人，请重新输入！",
+  "Carpet29Addition.commands.validators.PlayerEntityType.hint.SHADOW_BOT": "假人%s是玩家shadow出来的假人！",
+  "Carpet29Addition.commands.validators.Requires.NOT_CREATIVE": "仅创造模式可用！",
   // /explainPermissionLevel
   "Carpet29Addition.commands.ExplainPermissionLevelCommands.success": "§l=============================================§r\n权限等级\n§7§l·§r§a等级0§r：普通玩家，无作弊权限，受出生点保护限制，无作弊权限，只能用/tell、/me等基础信息类命令\n§7§l·§r§b等级1§r：主持人，不受世界出生点保护的限制，其余与普通玩家无异\n§7§l·§r§e等级2§r：游戏管理员，不受世界出生点保护的限制，允许使用/tp、/give等作弊命令\n§7§l·§r§6等级3§r：服务器管理员，允许使用/kick、/ban等多人游戏管理相关命令\n§7§l·§r§c等级4§r：服主，允许使用所有命令，如/stop、/save-all\n§l=============================================§r",
-  // /counter ?<wool_color> <box_loader_rate>
+  // /litematicaPasteStackably
+  "Carpet29Addition.client.commands.LitematicaPasteStackablyCommands.NO_LITEMATICA": "安装投影模组后方可使用该指令！",
+  "Carpet29Addition.client.commands.LitematicaPasteStackablyCommands.RULE_OFF": "规则未开启！",
+  "Carpet29Addition.client.commands.LitematicaPasteStackablyCommands.UNSELECTED": "当前尚未选择放置！",
+  "Carpet29Addition.client.commands.LitematicaPasteStackablyCommands.pasteStackably.success": "堆叠粘贴成功，请手动删除多余的放置！",
+  // /boxLoaderEfficiency
+  "Carpet29Addition.commands.BoxLoaderEfficiencyCalculatorCommands.efficiency": "%s倍速打包机的效率为%s/h",
+  // /counterContainers
+  "Carpet29Addition.commands.BulkItemCounterCommands.NO_CONTAINER": "范围内没有容器！",
+  "Carpet29Addition.commands.BulkItemCounterCommands.NO_LOADED_CHUNK": "范围内的区块都没有加载，无法统计！",
+  "Carpet29Addition.commands.BulkItemCounterCommands.NO_ITEM": "范围内容器中没有物品！",
+  "Carpet29Addition.commands.BulkItemCounterCommands.TIME_OUT": "投影选区请求已超时，请重新执行指令！",
+  "Carpet29Addition.commands.BulkItemCounterCommands.DIMENSION_DIFF": "执行指令后切换了维度，请重新执行指令！",
+  // /containerCapacityCalculator
+  "Carpet29Addition.commands.ContainerCapacityCalculatorCommands.ILLEGAL_SIZE": "堆叠数量只能是1、16、64！",
+  "Carpet29Addition.commands.ContainerCapacityCalculatorCommands.NO_CHUNK_LOADED": "范围内的区块都没有加载，无法计算！",
+  "Carpet29Addition.commands.ContainerCapacityCalculatorCommands.NO_CONTAINER": "范围内没有容器！",
+  "Carpet29Addition.commands.ContainerCapacityCalculatorCommands.NO_CHUNK_LOADED_PARTLY": "（%s个区块未加载，已跳过）",
+  "Carpet29Addition.commands.ContainerCapacityCalculatorCommands.output.1": "范围内所有容器的容量总和为",
+  "Carpet29Addition.commands.ContainerCapacityCalculatorCommands.output.2": "%s（%s）",
+  // /counterBox
+  "Carpet29Addition.commands.HopperCounterParseBoxTypeCommands.NO_ITEM_ALL": "所有漏斗计数器都没有物品！",
+  "Carpet29Addition.commands.HopperCounterParseBoxTypeCommands.NO_ITEM_THIS": "当前计数器没有物品",
+  "Carpet29Addition.commands.HopperCounterParseBoxTypeCommands.RESET_ALL": "所有漏斗计数器中的盒子解析都已重置",
+  "Carpet29Addition.commands.HopperCounterParseBoxTypeCommands.RESET_THIS": "当前漏斗计数器中的盒子解析已重置",
+  "Carpet29Addition.commands.HopperCounterParseBoxTypeCommands.boxTypeNames.1": "空盒",
+  "Carpet29Addition.commands.HopperCounterParseBoxTypeCommands.boxTypeNames.2": "不满盒",
+  "Carpet29Addition.commands.HopperCounterParseBoxTypeCommands.boxTypeNames.3": "满盒",
+  "Carpet29Addition.commands.HopperCounterParseBoxTypeCommands.boxTypeNames.4": "纯盒",
+  "Carpet29Addition.commands.HopperCounterParseBoxTypeCommands.boxTypeNames.5": "杂盒",
+  "Carpet29Addition.commands.HopperCounterParseBoxTypeCommands.output.head": "%s计数器中的盒子总数：%s",
+  // /hopperSpeed
+  "Carpet29Addition.commands.HopperSpeedSpeedometerCommands.OCCUPIED": "当前有正在进行的测量，请询问管理员！",
+  "Carpet29Addition.commands.HopperSpeedSpeedometerCommands.NO_TASK": "当前无正在进行中的测量！",
+  "Carpet29Addition.commands.HopperSpeedSpeedometerCommands.FINISH_IN_ADVANCE": "测量时间不足，无法计算平均漏斗倍速！",
+  "Carpet29Addition.commands.HopperSpeedSpeedometerCommands.start": "物品数量为%s，游戏刻偏移量为%s的测量已开启",
+  "Carpet29Addition.commands.HopperSpeedSpeedometerCommands.output.head": "测量已完成",
+  "Carpet29Addition.commands.HopperSpeedSpeedometerCommands.output.body": "当前机器的平均漏斗倍速",
+  "Carpet29Addition.commands.HopperSpeedSpeedometerCommands.stop": "测量已终止！",
+  // /inputIntervalIterator
+  "Carpet29Addition.commands.InputIntervalIteratorCommands.NO_TASK": "当前无正在进行中的遍历任务！",
+  "Carpet29Addition.commands.InputIntervalIteratorCommands.runningTask": "当前正在进行的遍历任务：",
+  "Carpet29Addition.commands.InputIntervalIteratorCommands.listAll.range": "[%s,%s]gt，遍历%s次，",
+  "Carpet29Addition.commands.InputIntervalIteratorCommands.start": "遍历已开始！请等待……共%s次右键，预计等待%sgt",
+//Network
+  "Carpet29Addition.client.network.litematicaSelectionArea.SendPairPos.NO_AREA_SELECTED": "当前没有选区！",
+  "Carpet29Addition.client.network.litematicaSelectionArea.SendPairPos.INVALID_AREA": "当前选区无效！",
+//Mixins
+  //HopperCounterCalculateBoxLoaderMixin
   "Carpet29Addition.mixins.HopperCounterCalculateBoxLoaderMixin.box_loader_rate": "倍速打包机的数量",
   "Carpet29Addition.mixins.HopperCounterCalculateBoxLoaderMixin.box_loader_rate_colon": "：",
-//珊瑚转换
+//Helpers
+  //珊瑚转换
   "Carpet29Addition.helpers.CoralConvert.translatable.tp": "传送至坐标",
   "Carpet29Addition.helpers.CoralConvert.translatable.look": "看向坐标"
 }

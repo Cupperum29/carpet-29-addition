@@ -129,12 +129,67 @@
   "carpet.rule.easierSummonItemCommands.name": "Easier Item Summoning Commands",
   "carpet.rule.easierSummonItemCommands.desc": "See README.md for detailed usage",
 //Commands
+  //validators
+  "Carpet29Addition.commands.validators.PlayerEntityType.PLAYER_NOT_EXIST": "Player entity %s does not exist, please try again!",
+  "Carpet29Addition.commands.validators.PlayerEntityType.NOT_BOT": "Player entity %s is not bot, please try again!",
+  "Carpet29Addition.commands.validators.PlayerEntityType.warn.SHADOW_BOT": "Bot %s is shadowed from player, please try again!",
+  "Carpet29Addition.commands.validators.PlayerEntityType.hint.SHADOW_BOT": "Bot %s is shadowed from player!",
+  "Carpet29Addition.commands.validators.Requires.NOT_CREATIVE": "Only creative mode is available!",
   // /explainPermissionLevel
   "Carpet29Addition.commands.ExplainPermissionLevelCommands.success": "§l=============================================§r\nPermission level\n§7§l·§r§aLevel 0§r: Normal player, no cheat permissions, restricted by spawn protection, no cheat permissions, can only use basic information commands such as /tell and /me\n§7§l·§r§bLevel 1§r: Moderator, not restricted by spawn protection, otherwise the same as a normal player\n§7§l·§r§eLevel 2§r: Game master, not restricted by worldspawnpoiont protection, allowed to use cheat commands such as /tp and /give\n§7§l·§r§6Level 3§r: Server admin, allowed to use multiplayer management commands such as /kick and /ban\n§7§l·§r§cLevel 4§r: Server owner, allowed to use all commands, such as /stop and /save-all\n§l=============================================§r",
-  // /counter ?<wool_color> <box_loader_rate>
+  // /litematicaPasteStackably
+  "Carpet29Addition.client.commands.LitematicaPasteStackablyCommands.NO_LITEMATICA": "This command requires Litematica!",
+  "Carpet29Addition.client.commands.LitematicaPasteStackablyCommands.RULE_OFF": "The rule is off!",
+  "Carpet29Addition.client.commands.LitematicaPasteStackablyCommands.UNSELECTED": "No placement selected yet!",
+  "Carpet29Addition.client.commands.LitematicaPasteStackablyCommands.pasteStackably.success": "Succeed in pasting stackably! Please clean up the placement list on your own.",
+  // /boxLoaderEfficiency
+  "Carpet29Addition.commands.BoxLoaderEfficiencyCalculatorCommands.efficiency": "The efficiency of %sx box loader is %s/h",
+  // /counterContainers
+  "Carpet29Addition.commands.BulkItemCounterCommands.NO_CONTAINER": "no container in the range!",
+  "Carpet29Addition.commands.BulkItemCounterCommands.NO_LOADED_CHUNK": "No chunk is loaded in the range!",
+  "Carpet29Addition.commands.BulkItemCounterCommands.NO_ITEM": "no item in container in the range!",
+  "Carpet29Addition.commands.BulkItemCounterCommands.TIME_OUT": "Time out for requesting the area from client.Please retry!",
+  "Carpet29Addition.commands.BulkItemCounterCommands.DIMENSION_DIFF": "The dimension changed, please retry!",
+  // /containerCapacityCalculator
+  "Carpet29Addition.commands.ContainerCapacityCalculatorCommands.ILLEGAL_SIZE": "Stack size must be 1, 16, or 64!",
+  "Carpet29Addition.commands.ContainerCapacityCalculatorCommands.NO_CHUNK_LOADED": "No chunk is loaded in the range!",
+  "Carpet29Addition.commands.ContainerCapacityCalculatorCommands.NO_CONTAINER": "No container in the range!",
+  "Carpet29Addition.commands.ContainerCapacityCalculatorCommands.NO_CHUNK_LOADED_PARTLY": "(There is %s chunks not loaded, skipped)",
+  "Carpet29Addition.commands.ContainerCapacityCalculatorCommands.output.1": "Total capacity of all containers in the range is ",
+  "Carpet29Addition.commands.ContainerCapacityCalculatorCommands.output.2": "%s(%s)",
+  // /counterBox
+  "Carpet29Addition.commands.HopperCounterParseBoxTypeCommands.NO_ITEM_ALL": "No items have been counted yet",
+  "Carpet29Addition.commands.HopperCounterParseBoxTypeCommands.NO_ITEM_THIS": "No items in this counter have been counted yet",
+  "Carpet29Addition.commands.HopperCounterParseBoxTypeCommands.RESET_ALL": "Reset all box types for all counters",
+  "Carpet29Addition.commands.HopperCounterParseBoxTypeCommands.RESET_THIS": "Reset box types for this counter",
+  "Carpet29Addition.commands.HopperCounterParseBoxTypeCommands.boxTypeNames.1": "Empty",
+  "Carpet29Addition.commands.HopperCounterParseBoxTypeCommands.boxTypeNames.2": "Partial",
+  "Carpet29Addition.commands.HopperCounterParseBoxTypeCommands.boxTypeNames.3": "Full",
+  "Carpet29Addition.commands.HopperCounterParseBoxTypeCommands.boxTypeNames.4": "Pure",
+  "Carpet29Addition.commands.HopperCounterParseBoxTypeCommands.boxTypeNames.5": "Mixed",
+  "Carpet29Addition.commands.HopperCounterParseBoxTypeCommands.output.head": "Boxes for %s, total: %s",
+  // /hopperSpeed
+  "Carpet29Addition.commands.HopperSpeedSpeedometerCommands.OCCUPIED": "There is measurement in progress, please ask the admin!",
+  "Carpet29Addition.commands.HopperSpeedSpeedometerCommands.NO_TASK": "No measurement in progress!",
+  "Carpet29Addition.commands.HopperSpeedSpeedometerCommands.FINISH_IN_ADVANCE": "Measuring time is not enough, and cannot calculate average hopper speed!",
+  "Carpet29Addition.commands.HopperSpeedSpeedometerCommands.start": "Measurement started with %s items and offset %s gameticks",
+  "Carpet29Addition.commands.HopperSpeedSpeedometerCommands.output.head": "Measurement completed",
+  "Carpet29Addition.commands.HopperSpeedSpeedometerCommands.output.body": "Average hopper speed of the machine",
+  "Carpet29Addition.commands.HopperSpeedSpeedometerCommands.stop": "Stop measuring!",
+  // /inputIntervalIterator
+  "Carpet29Addition.commands.InputIntervalIteratorCommands.NO_TASK": "No task running!",
+  "Carpet29Addition.commands.InputIntervalIteratorCommands.runningTask": "Current running task:",
+  "Carpet29Addition.commands.InputIntervalIteratorCommands.listAll.range": "[%s,%s]gt，traverse %s times,",
+  "Carpet29Addition.commands.InputIntervalIteratorCommands.start": "Traverse started! Please wait for %s times, expected for %s gt",
+//Network
+  "Carpet29Addition.client.network.litematicaSelectionArea.SendPairPos.NO_AREA_SELECTED": "No area selected!",
+  "Carpet29Addition.client.network.litematicaSelectionArea.SendPairPos.INVALID_AREA": "The selected area is invalid!",
+//Mixins
+  //HopperCounterCalculateBoxLoaderMixin
   "Carpet29Addition.mixins.HopperCounterCalculateBoxLoaderMixin.box_loader_rate": "Number of box loader",
   "Carpet29Addition.mixins.HopperCounterCalculateBoxLoaderMixin.box_loader_rate_colon": ":",
-//Coral Convert
+//helpers
+  //Coral Convert
   "Carpet29Addition.helpers.CoralConvert.translatable.tp": "Tp",
   "Carpet29Addition.helpers.CoralConvert.translatable.look": "Look at"
 }
