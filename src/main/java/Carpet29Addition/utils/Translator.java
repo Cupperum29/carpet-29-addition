@@ -36,7 +36,7 @@ public class Translator
     //29格式的翻译键
     //格式:路径名（.分隔）+自定义结尾键名
     private static final StackWalker WALKER = StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE);
-    //这个方法仅用于方便下面的方法复制代码，不得调用
+    //这个方法仅用于方便下面的方法复制代码
     public static String get29StyledTranslationKey(String custom)
     {
         if(custom.startsWith("."))custom = custom.substring(1);
