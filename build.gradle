@@ -180,27 +180,29 @@ processResources {
     }
 }
 
-// processResources doLast 处理 jar 中的资源文件（移除 //? 条件注释）
-// access widener 的编译期处理已在配置阶段完成（genAw），这里只处理打包进 jar 的副本
-tasks.named('processResources').configure {
-    doLast {
-        def aw = file("${buildDir}/resources/main/carpet-29-addition.accesswidener")
+// 主源集/客户端源集资源处理后的收尾（移除 //? 条件注释）
+// access widener 的编译期处理已在配置阶段完成（genAw），这里只处理打包进 jar 的副本。
+// 注意：splitEnvironmentSourceSets 后客户端资源由独立的 processClientResources 任务输出到
+// build/resources/client，只挂 processResources 的 doLast 处理不到它（2026-12-27 修复：
+// client.mixins.json 的 //? 条件注释没被处理，导致 1.21.11 用 Java 21 启动时报 JAVA_25 不支持）。
+def postProcessResources = { String setName ->
+    def resDir = file("${buildDir}/resources/${setName}")
+    if (setName == 'main') {
+        def aw = file("${resDir}/carpet-29-addition.accesswidener")
         // 只处理含条件注释的副本；重复执行时文件已无 "//?"，跳过以免二次处理
         if (aw.exists() && aw.text.contains("//?")) aw.text = processConditionalComments(aw, mcVer)
-        // 所有 mixin config 的 //? 条件注释：新增 config 自动纳入，不用再改这里
-        // main / client 是两个源集，资源分别在 build/resources/main、build/resources/client
-        ['main', 'client'].each { setName ->
-            fileTree("${buildDir}/resources/${setName}") { include "*.mixins.json", "*.mixins.json5" }.each { File f ->
-                if (f.text.contains("//?")) {
-                    // 整块条件被跳过时会留下 "X",\n] 这种尾随逗号，严格 JSON 和 Mixin 都解析不了
-                    f.text = processConditionalComments(f, mcVer).replaceAll(/,(\s*[\]}])/, '$1')
-                }
-            }
+    }
+    // mixin config 的 //? 条件注释：新增 config 自动纳入，不用再改这里
+    fileTree(resDir) { include "*.mixins.json", "*.mixins.json5" }.each { File f ->
+        if (f.text.contains("//?")) {
+            // 整块条件被跳过时会留下 "X",\n] 这种尾随逗号，严格 JSON 和 Mixin 都解析不了
+            f.text = processConditionalComments(f, mcVer).replaceAll(/,(\s*[\]}])/, '$1')
         }
-
+    }
+    if (setName == 'main') {
         // data 下所有 JSON（配方等）的 //? 条件注释：stonecutter 只处理 .java，这里补上
         // 条件不成立时整块被跳过 -> 结果为空 -> 必须删掉文件（空 JSON 同样会让数据包加载失败）
-        fileTree("${buildDir}/resources/main/data") { include "**/*.json" }.each { File f ->
+        fileTree("${resDir}/data") { include "**/*.json" }.each { File f ->
             if (f.text.contains("//?"))
             {
                 def out = processConditionalComments(f, mcVer)
@@ -208,6 +210,18 @@ tasks.named('processResources').configure {
                 else f.text = out
             }
         }
+    }
+}
+
+tasks.named('processResources').configure {
+    doLast {
+        postProcessResources('main')
+    }
+}
+
+tasks.matching { it.name == 'processClientResources' }.configureEach {
+    doLast {
+        postProcessResources('client')
     }
 }
 
