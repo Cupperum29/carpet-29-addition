@@ -180,6 +180,34 @@
   "Carpet29Addition.commands.InputIntervalIteratorCommands.runningTask": "当前正在进行的遍历任务：",
   "Carpet29Addition.commands.InputIntervalIteratorCommands.listAll.range": "[%s,%s]gt，遍历%s次，",
   "Carpet29Addition.commands.InputIntervalIteratorCommands.start": "遍历已开始！请等待……共%s次右键，预计等待%sgt",
+  // /itemAlarmForContainer
+  "Carpet29Addition.commands.ItemAlarmForContainerCommands.NOT_PLAYER": "仅玩家可使用该指令！",
+  "Carpet29Addition.commands.ItemAlarmForContainerCommands.NOT_CONTAINER": "当前坐标的方块不是容器或容器已被破坏，请重新输入指令",
+  "Carpet29Addition.commands.ItemAlarmForContainerCommands.NO_ALARM": "当前未设置报警器！",
+  "Carpet29Addition.commands.ItemAlarmForContainerCommands.OVERRIDE": "当前存在运行中的警报器已自动覆盖！",
+  "Carpet29Addition.commands.ItemAlarmForContainerCommands.stop.head": "你设置的位于[%s,%s,%s]的警报",
+  "Carpet29Addition.commands.ItemAlarmForContainerCommands.stop.body": "（%s）已手动或意外终止！",
+  "Carpet29Addition.commands.ItemAlarmForContainerCommands.modeNames.0": "未知模式",
+  "Carpet29Addition.commands.ItemAlarmForContainerCommands.modeNames.1": "黑名单模式",
+  "Carpet29Addition.commands.ItemAlarmForContainerCommands.modeNames.2": "白名单模式",
+  "Carpet29Addition.commands.ItemAlarmForContainerCommands.modeNames.3": "大于模式",
+  "Carpet29Addition.commands.ItemAlarmForContainerCommands.modeNames.4": "小于模式",
+  "Carpet29Addition.commands.ItemAlarmForContainerCommands.modeNames.5": "等于模式",
+  "Carpet29Addition.commands.ItemAlarmForContainerCommands.modeNames.6": "不等于模式",
+  "Carpet29Addition.commands.ItemAlarmForContainerCommands.triggered.0.head": "在第%s游戏刻,你设置的位于[%s,%s,%s]的警报",
+  "Carpet29Addition.commands.ItemAlarmForContainerCommands.triggered.0.body": "（%s）已触发！",
+  "Carpet29Addition.commands.ItemAlarmForContainerCommands.triggered.1": "该容器进入了黑名单物品[%s]！",
+  "Carpet29Addition.commands.ItemAlarmForContainerCommands.triggered.2": "该容器进入了白名单以外的物品[%s]！",
+  "Carpet29Addition.commands.ItemAlarmForContainerCommands.triggered.3": "该容器的%s数量大于%s！",
+  "Carpet29Addition.commands.ItemAlarmForContainerCommands.triggered.4": "该容器的%s数量小于%s！",
+  "Carpet29Addition.commands.ItemAlarmForContainerCommands.triggered.5": "该容器的%s数量等于%s！",
+  "Carpet29Addition.commands.ItemAlarmForContainerCommands.triggered.6": "该容器的%s数量不等于%s！",
+  "Carpet29Addition.commands.ItemAlarmForContainerCommands.set.1": "位于[%s,%s,%s]的容器已设置黑名单物品",
+  "Carpet29Addition.commands.ItemAlarmForContainerCommands.set.2": "位于[%s,%s,%s]的容器已设置白名单物品",
+  "Carpet29Addition.commands.ItemAlarmForContainerCommands.set.3": "位于[%s,%s,%s]的容器已限制物品[%s]的数量不得大于%s",
+  "Carpet29Addition.commands.ItemAlarmForContainerCommands.set.4": "位于[%s,%s,%s]的容器已限制物品[%s]的数量不得小于%s",
+  "Carpet29Addition.commands.ItemAlarmForContainerCommands.set.5": "位于[%s,%s,%s]的容器已限制物品[%s]的数量必须等于%s",
+  "Carpet29Addition.commands.ItemAlarmForContainerCommands.set.6": "位于[%s,%s,%s]的容器已限制物品[%s]的数量不得等于%s",
 //Network
   "Carpet29Addition.client.network.litematicaSelectionArea.SendPairPos.NO_AREA_SELECTED": "当前没有选区！",
   "Carpet29Addition.client.network.litematicaSelectionArea.SendPairPos.INVALID_AREA": "当前选区无效！",
@@ -190,5 +218,5 @@
 //Helpers
   //珊瑚转换
   "Carpet29Addition.helpers.CoralConvert.translatable.tp": "传送至坐标",
-  "Carpet29Addition.helpers.CoralConvert.translatable.look": "看向坐标"
+  "Carpet29Addition.helpers.CoralConvert.translatable.look": "看向方块"
 }
