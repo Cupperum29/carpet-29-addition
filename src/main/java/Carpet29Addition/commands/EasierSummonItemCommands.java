@@ -65,7 +65,7 @@ public class EasierSummonItemCommands  implements CommandRegistrar
     }
     public static int summonItem(CommandSourceStack source, Vec3 pos, ItemInput item, int count)
     {
-
+        //
         return 1;
     }
 }

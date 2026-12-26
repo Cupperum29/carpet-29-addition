@@ -242,6 +242,8 @@
   //珊瑚转换
   "Carpet29Addition.helpers.CoralConvert.translatable.tp": "传送至坐标",
   "Carpet29Addition.helpers.CoralConvert.translatable.look": "看向方块",
+  //ContainerScanner
+  "Carpet29Addition.helpers.ContainerScanner.AREA_TOO_LARGE": "范围过大（超过%s个区块），请缩小范围后重试！",
 //log
   //HopperCounterParseBoxTypeLoggers
   "Carpet29Addition.loggers.HopperCounterParseBoxTypeLoggers.boxTypeNames.0": "总数",

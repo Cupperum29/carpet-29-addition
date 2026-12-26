@@ -242,6 +242,8 @@
   //Coral Convert
   "Carpet29Addition.helpers.CoralConvert.translatable.tp": "Tp",
   "Carpet29Addition.helpers.CoralConvert.translatable.look": "Look at",
+  //ContainerScanner
+  "Carpet29Addition.helpers.ContainerScanner.AREA_TOO_LARGE": "The area is too large (over %s chunks), please reduce the area and retry!",
 //log
   //HopperCounterParseBoxTypeLoggers
   "Carpet29Addition.loggers.HopperCounterParseBoxTypeLoggers.boxTypeNames.0": "Total",
