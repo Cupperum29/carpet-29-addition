@@ -37,10 +37,8 @@
     - /piglin_trade_efficiency_calculator <猪灵数量> <物品> -> 单独输出单独输出指定物品的交易效率
   - 注意事项：1.21.6多了个失水恶魂，导致其他物品的期望发生了变化，本计算器进行了区分，因此支持1.21.6以后的版本
 - **容器进脏报警器（itemAlarmForContainer）**
-  - 分类：`29`、`储电`、`Scarpet脚本语言`、`实验性`
+  - 分类：`29`、`储电`、`实验性`
   - 默认值：`关闭（false）`
-  - 脚本名：`item_alarm_for_container.sc`
-  - *注意事项：当前脚本代码不完整，没有关闭警报的功能，因此使用结束后一定要手动触发警报，否则不会关闭！*
   - 功能：容器中的某个物品达到特定条件即触发报警
   - 指令：
     - 黑名单模式：`/itemAlarmForContainer blacklist <方块坐标> <物品>` -> 容器进入指定的物品即报警
@@ -48,7 +46,7 @@
     - 数量检测模式：容器中某个物品数量达到特定条件即报警
       - 大于： `/itemAlarmForContainer greater <方块坐标> <物品> <数量>` -> 容器内指定物品总数大于指定数量即报警
       - 小于：`/itemAlarmForContainer less <方块坐标> <物品> <数量>` -> 小于指定数量即报警
-      - 等于：`/itemAlarmForContainer equal <方块坐标> <物品> <数量> ->` 等于指定数量即报警
+      - 等于：`/itemAlarmForContainer equal <方块坐标> <物品> <数量>` -> 等于指定数量即报警
       - 不等于：`/itemAlarmForContainer notEqual <方块坐标> <物品> <数量>` -> 不等于指定数量即报警
     - 检测周期
       - 修改周期：`/itemAlarmForContainer cycle <tick>` -> 将检测周期修改为指定值，单位gt
