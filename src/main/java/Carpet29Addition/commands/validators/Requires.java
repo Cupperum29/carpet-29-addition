@@ -3,6 +3,8 @@ package Carpet29Addition.commands.validators;
 //? if >=26.4{
 /*import carpet.utils.CommandHelper;
 *///?}else{
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
 import net.minecraft.server.permissions.Permissions;
 //?}
 import net.minecraft.commands.CommandSourceStack;
@@ -10,6 +12,8 @@ import net.minecraft.server.level.ServerPlayer;
 
 import java.util.function.BooleanSupplier;
 import java.util.function.Predicate;
+
+import static Carpet29Addition.utils.Translator.get29StyledTranslationComponent;
 
 public class Requires
 {
@@ -72,10 +76,12 @@ public class Requires
      * 创造模式判断（执行体用）：玩家需创造模式，命令方块/控制台等非玩家来源放行。
      * 对应原 canUse 里 player.isCreative() 的部分。权限已在 requires 里检查过，这里只补创造模式。
      */
-    public static boolean checkCreative(CommandSourceStack source)
+    public static final SimpleCommandExceptionType notCreativeException
+            = new SimpleCommandExceptionType(get29StyledTranslationComponent("NOT_CREATIVE"));//仅创造模式可用！
+    public static void commandCheckCreative(CommandSourceStack source) throws CommandSyntaxException
     {
         ServerPlayer player = source.getPlayer();
-        return player == null || player.isCreative();
+        if(player == null || !player.isCreative())throw notCreativeException.create();
     }
     /**
      * 创造模式判断（执行体用）：必须是玩家且为创造模式。
