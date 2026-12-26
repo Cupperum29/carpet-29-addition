@@ -63,9 +63,17 @@ public class EasierSummonItemCommands  implements CommandRegistrar
         level.addFreshEntity(droppedItem);
         return 1;
     }
-    public static int summonItem(CommandSourceStack source, Vec3 pos, ItemInput item, int count)
+    public static int summonItem(CommandSourceStack source, Vec3 pos, ItemInput itemInput, int count)
     {
-        //
+        Level level = source.getLevel();
+        //?if >=26.1
+        ItemStack stack = new ItemStack(itemInput.item(), count);
+        //?else
+        //ItemStack stack = new ItemStack(itemInput.item, count);
+        //下面抄生物掉落物的逻辑
+        ItemEntity droppedItem = new ItemEntity(level, pos.x, pos.y, pos.z, stack, 0, 0, 0);//三个0取消随机动量
+        droppedItem.setNoPickUpDelay();
+        level.addFreshEntity(droppedItem);
         return 1;
     }
 }
