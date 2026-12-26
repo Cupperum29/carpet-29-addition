@@ -21,6 +21,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
+import static Carpet29Addition.utils.Translator.get29StyledTranslationComponent;
+import static net.minecraft.ChatFormatting.*;
+
 
 //遍历间隔因为涉及不同的tick，因此必须在tick方法里进行遍历
 //之前写的是另一个方法，用的schedule(new TaskTick())
@@ -74,7 +77,7 @@ public abstract class InputIntervalIteratorServerPlayerMixin implements InputInt
     {
         if(!carpet_29_addition$isIterating())//为0表示遍历已完成\已停止\未开启
         {
-            if(notify)send(viewer, false, "r " + namePrefix() + "目前无进行中的遍历！");
+            if(notify) send(viewer, false, get29StyledTranslationComponent("stop.noTask", RED, fakePlayerName));
             return;
         }
         this.leftTimesPerInterval = 0;//停止遍历
@@ -99,15 +102,17 @@ public abstract class InputIntervalIteratorServerPlayerMixin implements InputInt
         List<Object[]> lines = new ArrayList<>();
         if(totalTime <= 0)//从未开始过遍历，totalTime 还是初始值
         {
-            lines.add(new Object[]{"r " + namePrefix() + "当前无进行中的遍历！"});
+            lines.add(new Object[]{get29StyledTranslationComponent("progress.idle", RED, fakePlayerName)});
             sendLines(viewer, broadcast, lines);
             return 0;
         }
         int elapsed = elapsedTicks;
         if(elapsed >= totalTime)//已完整走完最后一个间隔窗口
         {
-            lines.add(new Object[]{"l " + namePrefix() + "当前遍历已完成！",
-                    "gi  (实际 " + elapsed + "gt / 预计 " + totalTime + "gt)"});//把两个数都打出来，方便核对
+            lines.add(new Object[]{
+                    get29StyledTranslationComponent("progress.done", LIGHT_PURPLE, fakePlayerName),
+                    get29StyledTranslationComponent("progress.actualExpected", GRAY, elapsed, totalTime).withStyle(ITALIC)
+            });//把两个数都打出来，方便核对
             sendLines(viewer, broadcast, lines);
             return 1;
         }
@@ -115,19 +120,21 @@ public abstract class InputIntervalIteratorServerPlayerMixin implements InputInt
         boolean running = leftTimesPerInterval > 0 || finishAtElapsed >= 0;
         if(!running)
         {
-            lines.add(new Object[]{"r " + namePrefix() + "遍历已停止！",
-                    "gi  (实际 " + elapsed + "gt / 预计 " + totalTime + "gt)"});
-            lines.add(new Object[]{"y 如下为停止时的进度："});
+            lines.add(new Object[]{
+                    get29StyledTranslationComponent("progress.stopped", RED, fakePlayerName),
+                    get29StyledTranslationComponent("progress.actualExpected", GRAY, elapsed, totalTime).withStyle(ITALIC)
+            });
+            lines.add(new Object[]{get29StyledTranslationComponent("progress.belowStopped", YELLOW)});
         }
-        lines.add(new Object[]{"w 启动者", "g : ", "w " + this.starterName});
-        lines.add(new Object[]{"w 遍历对象", "g : ", "w 假人 " + this.fakePlayerName});
+        lines.add(new Object[]{get29StyledTranslationComponent("progress.starter", WHITE, this.starterName)});
+        lines.add(new Object[]{get29StyledTranslationComponent("progress.target", WHITE, this.fakePlayerName)});
         String percent = String.format(Locale.ROOT, "%.2f%%", elapsed / (float)totalTime * 100);//小数转百分数
-        lines.add(new Object[]{"w 当前遍历进度", "g : ", "w " + percent, "gi  (" + elapsed + "gt / " + totalTime + "gt)"});
+        lines.add(new Object[]{get29StyledTranslationComponent("progress.current", WHITE, percent, elapsed, totalTime)});
         String min = String.format(Locale.ROOT, "%.2f", elapsed / 20.0 / 60.0);
-        lines.add(new Object[]{"w 经过的现实时长", "g : ", "w " + min + " min"});
+        lines.add(new Object[]{get29StyledTranslationComponent("progress.elapsedTime", WHITE, min)});
         String leftMin = String.format(Locale.ROOT, "%.2f", (totalTime - elapsed) / 20.0 / 60.0);
-        lines.add(new Object[]{"w 剩余的现实时长", "g : ", "w " + leftMin + " min"});
-        lines.add(new Object[]{"w 当前遍历的间隔", "g : ", "w " + currentInterval + " gt"});
+        lines.add(new Object[]{get29StyledTranslationComponent("progress.remainingTime", WHITE, leftMin)});
+        lines.add(new Object[]{get29StyledTranslationComponent("progress.interval", WHITE, currentInterval)});
         sendLines(viewer, broadcast, lines);
         return elapsed / (float)totalTime;//返回进度
     }
@@ -137,9 +144,7 @@ public abstract class InputIntervalIteratorServerPlayerMixin implements InputInt
         if(totalTime <= 0) return 0;//从未开始过遍历
         return Math.min(elapsedTicks / (float)totalTime, 1.0);
     }
-    //假人名字前缀，名字为空时不打 "[null]"
-    @Unique
-    private String namePrefix() {return fakePlayerName == null ? "" : "[假人 " + fakePlayerName + " ] ";}
+    //假人名字前缀已并入各状态句的翻译键，不再单独拼接
     //broadcast=true 走 Messenger.m（发给接收者并广播给管理员），false 只发给接收者本人
     @Unique
     private void send(CommandSourceStack viewer, boolean broadcast, Object... fields)
