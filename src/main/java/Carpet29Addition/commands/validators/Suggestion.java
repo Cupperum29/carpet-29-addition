@@ -1,6 +1,8 @@
 package Carpet29Addition.commands.validators;
 
 import carpet.patches.EntityPlayerMPFake;
+import com.mojang.brigadier.suggestion.SuggestionProvider;
+import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 
@@ -8,6 +10,8 @@ import java.util.Collection;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
+
+import static net.minecraft.commands.SharedSuggestionProvider.suggest;
 
 public class Suggestion
 {
@@ -25,4 +29,16 @@ public class Suggestion
         }
         return fakePlayers;
     }
+    //假人建议列表的 SuggestionProvider（26.4 用 serverOnly 包装成标准类型）
+    //? if < 26.4{
+    public  static SuggestionProvider<CommandSourceStack> fakePlayerSuggester()
+    {
+        return (c, b) -> suggest(Suggestion.getFakePlayerSuggestions(c.getSource().getServer()), b);
+    }
+    //?}else{
+    /*public static SuggestionProvider<CommandSourceStack> fakePlayerSuggester()
+    {
+        return serverOnly((server, c, b) -> suggest(Suggestion.getFakePlayerSuggestions(server), b));
+    }
+    *///?}
 }
