@@ -35,7 +35,7 @@ import static net.minecraft.commands.SharedSuggestionProvider.suggest;
 import static com.mojang.brigadier.arguments.IntegerArgumentType.integer;
 //?}else{
 /*import static net.minecraft.commands.arguments.IntegerArgument.integer;
-/*import static net.minecraft.commands.suggestions.SuggestLiteralString.suggestLiteral;
+import static net.minecraft.commands.suggestions.SuggestLiteralString.suggestLiteral;
 *///?}
 
 

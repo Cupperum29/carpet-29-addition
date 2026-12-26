@@ -11,7 +11,12 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 
+//? if >= 26.4{
+/*import static net.minecraft.commands.suggestions.SuggestionContext.suggest;
+import static net.minecraft.commands.suggestions.SuggestionProviders.serverOnly;
+*///?}else{
 import static net.minecraft.commands.SharedSuggestionProvider.suggest;
+//?}
 
 public class Suggestion
 {

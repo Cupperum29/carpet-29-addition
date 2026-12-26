@@ -1,12 +1,7 @@
 package Carpet29Addition.commands.validators;
 
-//? if >=26.4{
-/*import carpet.utils.CommandHelper;
-*///?}else{
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
-import net.minecraft.server.permissions.Permissions;
-//?}
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.server.level.ServerPlayer;
 
@@ -15,6 +10,12 @@ import java.util.function.Predicate;
 
 import static Carpet29Addition.utils.Translator.get29StyledTranslationComponent;
 
+//? if >=26.4{
+/*import carpet.utils.CommandHelper;
+*///?}else{
+
+import net.minecraft.server.permissions.Permissions;
+//?}
 public class Requires
 {
     //单boolean规则+权限判断

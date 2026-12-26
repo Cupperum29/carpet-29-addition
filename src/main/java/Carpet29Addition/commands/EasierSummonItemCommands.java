@@ -40,7 +40,7 @@ public class EasierSummonItemCommands  implements CommandRegistrar
                         //? if < 26.4
                 argument("item", ItemArgument.item(context))
                         //? else
-                        //.then(argument("item", ItemArgument.item())
+                        //argument("item", ItemArgument.item())
                         .executes(c -> summonItem(c.getSource(), c.getArgument("item", ItemInput.class), 1))
                         .then(argument("count", integer(1))
                                 .executes(c ->
