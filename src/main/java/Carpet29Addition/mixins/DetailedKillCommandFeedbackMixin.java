@@ -1,6 +1,5 @@
 package Carpet29Addition.mixins;
 
-import carpet.utils.Messenger;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.sugar.Share;
 import com.llamalad7.mixinextras.sugar.ref.LocalRef;
