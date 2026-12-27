@@ -34,13 +34,12 @@ public class DetailedKillCommandFeedbackMixin
     }
                                                                                                  //往调用kill处的后面注入，因为26.2以及以下没有tracker.track(entity);
     @Inject(method = "kill", at = @At(value = "INVOKE", target = "net/minecraft/world/entity/Entity.kill(Lnet/minecraft/server/level/ServerLevel;)V", shift = AFTER))
-    private static void addEntityCount(CommandSourceStack source, Collection<? extends Entity> victims, CallbackInfoReturnable<Integer> cir, @Share("entityCountMap") LocalRef<HashMap<String, Integer>> entityCountMap, @Local(name = "entity") Entity entity)
+    private static void addEntityCount(CommandSourceStack source, Collection<? extends Entity> victims, CallbackInfoReturnable<Integer> cir, @Share("entityCountMap") LocalRef<HashMap<String, Integer>> entityCountMap, @Local Entity entity)
     {
         if(!detailedKillCommandFeedback)return;
         HashMap<String, Integer> entityAmountMap = entityCountMap.get();
         String displayName = entity.getDisplayName().getString();
         entityAmountMap.put(displayName, entityAmountMap.getOrDefault(displayName, 0) + ((entity instanceof ItemEntity itemEntity) ? itemEntity.getItem().getCount() : 1));
-        //entityAmountMap.put(displayName, entityAmountMap.getOrDefault(displayName, 0) + 1);
     }
     @Inject(method = "kill", at = @At("TAIL"))
     private static void printEntityCountMap(CommandSourceStack source, Collection<? extends Entity> victims, CallbackInfoReturnable<Integer> cir, @Share("entityCountMap") LocalRef<HashMap<String, Integer>> entityCountMap)

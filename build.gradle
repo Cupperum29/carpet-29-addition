@@ -287,6 +287,67 @@ jar {
     }
 }
 
+// === 发布产物自检（2026-12-27 增加，防两类真实踩过的坑）===
+// 1) 资源条件注释：client.mixins.json 的 //? 曾因 processClientResources 没挂收尾而原样打进 jar，
+//    导致 1.21.11 用 Java 21 启动时直接报 "compatibilityLevel JAVA_25 不支持"。
+// 2) 混淆版本局部变量名：1.21.11 生产环境（官方混淆 jar + intermediary）LVT 名是 $$0..$$N，
+//    开发环境（mojmap）却是 j/k/l；@Local(name = ...) 在 dev 正常、进整合包崩。
+// 挂在 build 末尾，命中任意一条直接让构建失败。
+def expectedJavaLevel = targetJavaVersion == 21 ? "JAVA_21" : "JAVA_25"
+
+tasks.register("verifyMixinConfigs") {
+    description = "自检发布 jar：mixin/aw 不能残留 //? 注释、compatibilityLevel 必须匹配当前版本；1.x 禁止按 name 取局部变量"
+    dependsOn tasks.matching { it.name == "remapJar" }
+    doLast {
+        def jarFile = file("${buildDir}/libs/${archives_base_name}-${version}.jar")
+        if (!jarFile.exists()) throw new GradleException("找不到发布 jar: ${jarFile}")
+        def problems = []
+        new java.util.zip.ZipFile(jarFile).withCloseable { zip ->
+            zip.entries().each { entry ->
+                if (entry.directory) return
+                def name = entry.name
+                if (name.endsWith(".accesswidener") || name.contains("mixins.json")) {
+                    def text = zip.getInputStream(entry).getText("UTF-8")
+                    if (text.contains("//?")) {
+                        problems << "${name}: 残留 //? 条件注释（条件没被处理，检查 processResources / processClientResources 的收尾）"
+                    }
+                    if (name.contains("mixins.json")) {
+                        def m = (text =~ /"compatibilityLevel"\s*:\s*"([A-Z0-9_]+)"/)
+                        def found = false
+                        m.each { hit ->
+                            found = true
+                            if (hit[1] != expectedJavaLevel) {
+                                problems << "${name}: compatibilityLevel=${hit[1]}，版本 ${mcVer} 应为 ${expectedJavaLevel}"
+                            }
+                        }
+                        if (!found) problems << "${name}: 缺少 compatibilityLevel"
+                    }
+                }
+            }
+        }
+        // 1.x 是混淆版本：源码里按 name 取局部变量，dev 能跑但生产环境匹配不到 LVT 名
+        if (mcVer.startsWith("1.")) {
+            // 注意：版本子项目里没有 src 目录（源码在根工程的 src），必须用 rootProject.fileTree，否则扫不到任何文件
+            rootProject.fileTree("src") { include "**/mixins/**/*.java" }.each { File f ->
+                f.readLines("UTF-8").eachWithIndex { String line, int i ->
+                    def trimmed = line.trim()
+                    if (trimmed.startsWith("//") || trimmed.startsWith("*")) return
+                    if ((line =~ /@Local\s*\([^)]*name\s*=/).find() || (line =~ /@ModifyVariable\s*\([^)]*name\s*=/).find()) {
+                        problems << "${f.name}:${i + 1}: 1.x 混淆版本别按 name 取局部变量（生产 LVT 名是 \$\$3 之类），改用类型（唯一时）/index（slot）"
+                    }
+                }
+            }
+        }
+        if (!problems.isEmpty()) {
+            throw new GradleException("产物自检失败（${mcVer}）:\n  - " + problems.join("\n  - "))
+        }
+    }
+}
+
+tasks.matching { it.name == "build" }.configureEach {
+    dependsOn "verifyMixinConfigs"
+}
+
 // configure the maven publication
 publishing {
     publications {
