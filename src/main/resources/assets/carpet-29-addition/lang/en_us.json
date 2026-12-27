@@ -256,6 +256,7 @@
   "Carpet29Addition.mixins.InputIntervalIteratorServerPlayerMixin.progress.interval": "Current interval§7:§r%s gt",
   //DetailedKillCommandFeedbackMixin
   "net.minecraft.server.commands.KillCommand.list": "§7-§r %s§7:§r %s",
+  "net.minecraft.class_3075.list": "§7-§r %s§7:§r %s",
 //Helpers
   //CoralConvertHelper
   "Carpet29Addition.helpers.CoralConvertHelper.button.tp": " [tp]",
