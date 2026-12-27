@@ -232,7 +232,7 @@ public class ItemAlarmForContainerCommands implements CommandRegistrar
                 long gameTick = alarm.level.getGameTime();
                 player.sendSystemMessage(Messenger.c(get29StyledTranslationComponent("triggered.0.head", YELLOW, gameTick, alarm.pos.getX(), alarm.pos.getY(), alarm.pos.getZ()), get29StyledTranslationComponent("triggered.0.body", YELLOW, get29StyledTranslationComponent("modeNames." + alarm.mode, YELLOW))));
                 assert keyItem != null;
-                player.sendSystemMessage(Messenger.c(get29StyledTranslationComponent("triggered." + alarm.mode, YELLOW, alarm.mode <= 2 ? keyItem.getHoverName().getString() : new ItemStack(BuiltInRegistries.ITEM.getValue(alarm.itemId)).getHoverName().getString(), alarm.mode <= 2 ? "" : alarm.capacity)));//woc怎么这么长
+                player.sendSystemMessage(Messenger.c(get29StyledTranslationComponent("triggered." + alarm.mode, YELLOW, alarm.mode <= 2 ? keyItem.getHoverName() : new ItemStack(BuiltInRegistries.ITEM.getValue(alarm.itemId)).getHoverName(), alarm.mode <= 2 ? "" : alarm.capacity)));//woc怎么这么长
             }
         }
     }
@@ -376,7 +376,7 @@ public class ItemAlarmForContainerCommands implements CommandRegistrar
                             *///?}else{
                             itemId.createItemStack(1)
                              //?}
-                            .getHoverName().getString() + "]！");
+                            .getHoverName() + "]！");
             }
             catch(CommandSyntaxException e){throw new RuntimeException(e);}
         }, false);
@@ -400,7 +400,7 @@ public class ItemAlarmForContainerCommands implements CommandRegistrar
                      *///?}else{
                     itemId.createItemStack(1)
                             //?}
-                            .getHoverName().getString() + "]！");
+                            .getHoverName() + "]！");
             }
             catch(CommandSyntaxException e){throw new RuntimeException(e);}
         }, false);
@@ -422,7 +422,7 @@ public class ItemAlarmForContainerCommands implements CommandRegistrar
                         //? if<26.1
                         //itemId.createItemStack(1,false)
                         //? else
-                        itemId.createItemStack(1).getHoverName().getString()
+                        itemId.createItemStack(1).getHoverName()
                         ,capacity));
             }
             catch(CommandSyntaxException e){throw new RuntimeException(e);}
@@ -445,7 +445,7 @@ public class ItemAlarmForContainerCommands implements CommandRegistrar
                         //? if<26.1
                         //itemId.createItemStack(1,false)
                         //? else
-                        itemId.createItemStack(1).getHoverName().getString()
+                        itemId.createItemStack(1).getHoverName()
                         ,capacity));
             }
             catch(CommandSyntaxException e){throw new RuntimeException(e);}
@@ -468,7 +468,7 @@ public class ItemAlarmForContainerCommands implements CommandRegistrar
                         //? if<26.1
                         //itemId.createItemStack(1,false)
                         //? else
-                        itemId.createItemStack(1).getHoverName().getString()
+                        itemId.createItemStack(1).getHoverName()
                         ,capacity));
             }
             catch(CommandSyntaxException e){throw new RuntimeException(e);}
@@ -491,7 +491,7 @@ public class ItemAlarmForContainerCommands implements CommandRegistrar
                         //? if<26.1
                         //itemId.createItemStack(1,false)
                         //? else
-                        itemId.createItemStack(1).getHoverName().getString()
+                        itemId.createItemStack(1).getHoverName()
                         ,capacity));
             }
             catch(CommandSyntaxException e){throw new RuntimeException(e);}
@@ -532,12 +532,12 @@ public class ItemAlarmForContainerCommands implements CommandRegistrar
         if(player == null)throw noPlayerExceptionType.create();
         if(!runningAlarm.containsKey(player.getUUID()))throw noAlarmExceptionType.create();
         Alarm alarm = runningAlarm.get(player.getUUID());
-        source.sendSuccess(() -> Messenger.c(get29StyledTranslationComponent("status.head",WHITE)), false);
-        source.sendSuccess(() -> Messenger.c(get29StyledTranslationComponent("status.time",WHITE,alarm.startTick)), false);
-        source.sendSuccess(() -> Messenger.c(get29StyledTranslationComponent("status.pos",WHITE,alarm.pos.toShortString())), false);
-        source.sendSuccess(() -> Messenger.c(get29StyledTranslationComponent("status.item",WHITE,new ItemStack(BuiltInRegistries.ITEM.getValue(alarm.itemId)).getHoverName().getString().substring(1))), false);
-        source.sendSuccess(() -> Messenger.c(get29StyledTranslationComponent("status.cycle",WHITE,alarm.cycle)), false);
-        source.sendSuccess(() -> Messenger.c(get29StyledTranslationComponent("status.capacity",WHITE,alarm.capacity)), false);
+        source.sendSuccess(() -> Messenger.c(get29StyledTranslationComponent("status.head", WHITE)), false);
+        source.sendSuccess(() -> Messenger.c(get29StyledTranslationComponent("status.time", WHITE, alarm.startTick)), false);
+        source.sendSuccess(() -> Messenger.c(get29StyledTranslationComponent("status.pos", WHITE, alarm.pos.toShortString())), false);
+        source.sendSuccess(() -> Messenger.c(get29StyledTranslationComponent("status.item", WHITE, new ItemStack(BuiltInRegistries.ITEM.getValue(alarm.itemId)).getHoverName())), false);
+        source.sendSuccess(() -> Messenger.c(get29StyledTranslationComponent("status.cycle", WHITE, alarm.cycle)), false);
+        source.sendSuccess(() -> Messenger.c(get29StyledTranslationComponent("status.capacity" ,WHITE, alarm.capacity)), false);
         return 1;
     }
 }
