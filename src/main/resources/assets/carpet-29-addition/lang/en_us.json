@@ -128,6 +128,9 @@
   //Easier item summoning commands
   "carpet.rule.easierSummonItemCommands.name": "Easier Item Summoning Commands",
   "carpet.rule.easierSummonItemCommands.desc": "See README.md for detailed usage",
+  //Detailed kill command feedback
+  "carpet.rule.detailedKillCommandFeedback.name": "Detailed Kill Command Feedback",
+  "carpet.rule.detailedKillCommandFeedback.desc": "/kill command will show all the entities killed with type and quantity",
 //Commands
   //validators
   "Carpet29Addition.commands.validators.PlayerEntityType.PLAYER_NOT_EXIST": "Player entity %s does not exist, please try again!",
@@ -251,7 +254,9 @@
   "Carpet29Addition.mixins.InputIntervalIteratorServerPlayerMixin.progress.elapsedTime": "Elapsed real time§7:§r%s min",
   "Carpet29Addition.mixins.InputIntervalIteratorServerPlayerMixin.progress.remainingTime": "Remaining real time§7:§r%s min",
   "Carpet29Addition.mixins.InputIntervalIteratorServerPlayerMixin.progress.interval": "Current interval§7:§r%s gt",
-//helpers
+  //DetailedKillCommandFeedbackMixin
+  "net.minecraft.server.commands.KillCommand.list": "§7-§r %s§7:§r %s",
+//Helpers
   //CoralConvertHelper
   "Carpet29Addition.helpers.CoralConvertHelper.button.tp": " [tp]",
   "Carpet29Addition.helpers.CoralConvertHelper.button.look": " [look]",
@@ -259,7 +264,7 @@
   "Carpet29Addition.helpers.CoralConvertHelper.translatable.look": "Look at",
   //ContainerScanner
   "Carpet29Addition.helpers.ContainerScanner.AREA_TOO_LARGE": "The area is too large (over %s chunks), please reduce the area and retry!",
-//log
+//Loggers
   //HopperCounterParseBoxTypeLoggers
   "Carpet29Addition.loggers.HopperCounterParseBoxTypeLoggers.boxTypeNames.0": "Total",
   "Carpet29Addition.loggers.HopperCounterParseBoxTypeLoggers.boxTypeNames.1": "Empty",

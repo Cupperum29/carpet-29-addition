@@ -240,4 +240,8 @@ public class RegistrationRules
     //39.更简单的生成掉落物指令
     @Rule(categories = {"29", STORAGE_TECH, CREATIVE})
     public static boolean easierSummonItemCommands = false;
+
+    //40.更详细的kill指令反馈
+    @Rule(categories = {"29", FEATURE, CREATIVE})
+    public static boolean detailedKillCommandFeedback = false;
 }
