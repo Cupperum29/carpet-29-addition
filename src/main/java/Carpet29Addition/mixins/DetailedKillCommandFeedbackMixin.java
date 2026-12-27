@@ -1,13 +1,16 @@
 package Carpet29Addition.mixins;
 
+import carpet.utils.Messenger;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.sugar.Share;
 import com.llamalad7.mixinextras.sugar.ref.LocalRef;
 
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.commands.KillCommand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
+
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -25,7 +28,7 @@ import static org.spongepowered.asm.mixin.injection.At.Shift.AFTER;
 @Mixin(KillCommand.class)
 public class DetailedKillCommandFeedbackMixin
 {
-    //往方法的头部注入一个map，用于记录所有被杀的实体，key为实体类型，value为实体数量
+    //往方法的头部注入一个map，用于记录所有被杀的实体，key为实体的翻译键名，value为数量
     @Inject(method = "kill", at = @At("HEAD"))
     private static void createEntityCountMap(CommandSourceStack source, Collection<? extends Entity> victims, CallbackInfoReturnable<Integer> cir, @Share("entityCountMap") LocalRef<HashMap<String, Integer>> entityCountMap)
     {
@@ -38,8 +41,9 @@ public class DetailedKillCommandFeedbackMixin
     {
         if(!detailedKillCommandFeedback)return;
         HashMap<String, Integer> entityAmountMap = entityCountMap.get();
-        String displayName = entity.getDisplayName().getString();
-        entityAmountMap.put(displayName, entityAmountMap.getOrDefault(displayName, 0) + ((entity instanceof ItemEntity itemEntity) ? itemEntity.getItem().getCount() : 1));
+        String keyString = entity instanceof ItemEntity itemEntity ? itemEntity.getItem().getItem().getDescriptionId() : entity.getType().getDescriptionId();
+        int count = entity instanceof ItemEntity itemEntity ? itemEntity.getItem().getCount() : 1;
+        entityAmountMap.put(keyString, entityAmountMap.getOrDefault(keyString, 0) + count);
     }
     @Inject(method = "kill", at = @At("TAIL"))
     private static void printEntityCountMap(CommandSourceStack source, Collection<? extends Entity> victims, CallbackInfoReturnable<Integer> cir, @Share("entityCountMap") LocalRef<HashMap<String, Integer>> entityCountMap)
@@ -49,6 +53,7 @@ public class DetailedKillCommandFeedbackMixin
         //指令自带数实体数量，这里就不用写了嘿嘿
         //降序输出
         List<Map.Entry<String, Integer>> sortedList = entityAmountMap.entrySet().stream().sorted(Map.Entry.comparingByValue(Comparator.reverseOrder())).toList();
-        sortedList.forEach(e -> sendSuccessTranslatableKey(source, "list", WHITE,e.getKey(), e.getValue()));
+        //不能直接把翻译后的文本放进当作输出参数，因为他的语言是根据服务端的，单人档看不出来，服务端只能看到英文//get29StyledTranslationComponent(custom,color)
+        sortedList.forEach(e -> sendSuccessTranslatableKey(source, "list", WHITE, Component.translatable(e.getKey()), e.getValue()));//e.getKey()
     }
 }
