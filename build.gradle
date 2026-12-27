@@ -297,7 +297,11 @@ def expectedJavaLevel = targetJavaVersion == 21 ? "JAVA_21" : "JAVA_25"
 
 tasks.register("verifyMixinConfigs") {
     description = "自检发布 jar：mixin/aw 不能残留 //? 注释、compatibilityLevel 必须匹配当前版本；1.x 禁止按 name 取局部变量"
-    dependsOn tasks.matching { it.name == "remapJar" }
+    // 发布 jar 的产出任务随版本不同：
+    //   1.21.11（需 remap）：remapJar → build/libs
+    //   26.x（不混淆，无 remapJar）：jar → build/libs
+    // 两个都挂上，保证 verify 一定在发布 jar 写完之后才跑（collectJars 并行构建时尤其重要）
+    dependsOn tasks.matching { it.name == "remapJar" || it.name == "jar" }
     doLast {
         def jarFile = file("${buildDir}/libs/${archives_base_name}-${version}.jar")
         if (!jarFile.exists()) throw new GradleException("找不到发布 jar: ${jarFile}")
