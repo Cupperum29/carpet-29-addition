@@ -9,13 +9,15 @@
   "compatibilityLevel": "JAVA_21",
   //?}
   "mixins": [
+    "AutoRedisplayRuleMenuMixin",
+    "AutoRedisplayRuleMenuMixin$DisplayRuleMenuInvoker",
     "AxeRemoveWaxFromSignMixin",
     "BotGameModeMixin",
+    "CustomLoggerUpdateIntervalMixin",
     "DetailedKillCommandFeedbackMixin",
     "DisableLeaderZombieMixin",
     "FixHopperAbsorbRangeMixin",
     "FixWaterPushRangeMixin",
-    "GamemodeCommandSyncMixin",
     "GlowstoneLightUpSignsMixin",
     "HarmlessPillagersMixin",
     "HopperCounterCalculateBoxLoaderMixin",
