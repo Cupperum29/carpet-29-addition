@@ -6,6 +6,7 @@ import carpet.api.settings.*;
 
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.server.MinecraftServer;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.Objects;
 
@@ -22,11 +23,22 @@ public class RegistrationRules
     //没有name和desc会报错no language key provided！！
     //extra. 后面的数字区别行，虽然支持换行符\n，但是这样看着清爽些（不过我还是用了换行符）
 
+    //正整数验证器
+    private static class PositiveInteger extends Validator<Integer>
+    {
+        @Override
+        public Integer validate(@Nullable CommandSourceStack source, CarpetRule<Integer> changingRule, Integer newValue, String userInput)
+        {
+            MinecraftServer server = CarpetServer.minecraft_server;
+            if(server == null || !server.isRunning() || source == null || newValue <= 0) return changingRule.value();
+            return newValue;
+        }
+    }
     //所有控制配方开关的规则都要带这个验证器
     private static class ReloadRecipeOnChange extends Validator<Boolean>
     {
         @Override
-        public Boolean validate(CommandSourceStack source, CarpetRule<Boolean> rule, Boolean newValue, String userInput)
+        public Boolean validate(@Nullable CommandSourceStack source, CarpetRule<Boolean> rule, Boolean newValue, String userInput)
         {
             MinecraftServer server = CarpetServer.minecraft_server;
             //1. server为null：启动阶段从carpet.conf读规则值，服务器还没启动
@@ -244,4 +256,15 @@ public class RegistrationRules
     //40.更详细的kill指令反馈
     @Rule(categories = {"29", FEATURE, CREATIVE})
     public static boolean detailedKillCommandFeedback = false;
+
+    //41.自定义记录器更新间隔
+    @Rule(
+            categories = {"29", FEATURE},
+            validators = {PositiveInteger.class}
+         )
+    public static int customLoggerUpdateInterval = 20;
+
+    //更新规则值后，刷新规则菜单，在AutoRedisRuleMenuMixin类
+
+    //42.
 }
