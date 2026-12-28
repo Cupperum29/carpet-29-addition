@@ -131,6 +131,9 @@
   //Detailed kill command feedback
   "carpet.rule.detailedKillCommandFeedback.name": "Detailed Kill Command Feedback",
   "carpet.rule.detailedKillCommandFeedback.desc": "/kill command will show all the entities killed with type and quantity",
+  //Custom logger update interval
+  "carpet.rule.customLoggerUpdateInterval.name": "Custom Logger Update Interval",
+  "carpet.rule.customLoggerUpdateInterval.desc": "Allow to modify the logger update interval, unit: gt",
 //Commands
   //validators
   "Carpet29Addition.commands.validators.PlayerEntityType.PLAYER_NOT_EXIST": "Player entity %s does not exist, please try again!",

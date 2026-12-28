@@ -131,6 +131,9 @@
   //更详细的kill指令反馈
   "carpet.rule.detailedKillCommandFeedback.name": "更详细的kill指令反馈",
   "carpet.rule.detailedKillCommandFeedback.desc": "/kill指令会显示所有杀掉的实体的类型和数量",
+  //自定义记录器更新间隔
+  "carpet.rule.customLoggerUpdateInterval.name": "自定义记录器更新间隔",
+  "carpet.rule.customLoggerUpdateInterval.desc": "允许修改记录器的更新间隔，单位:gt",
 //指令
   "Carpet29Addition.commands.validators.PlayerEntityType.PLAYER_NOT_EXIST": "玩家实体%s不存在，请重新输入！",//NOT_FAKE
   "Carpet29Addition.commands.validators.PlayerEntityType.NOT_BOT": "玩家实体%s不是假人，请重新输入！",
