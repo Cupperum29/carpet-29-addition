@@ -149,6 +149,6 @@ public class Carpet29AdditionServer implements CarpetExtension, ModInitializer
         return FabricLoader.getInstance()
                 .getModContainer(MOD_ID)
                 .map(container -> container.getMetadata().getVersion().getFriendlyString())
-                .orElse("unknown");
+                .orElse("滚木");
     }
 }
