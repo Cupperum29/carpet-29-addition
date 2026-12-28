@@ -16,9 +16,12 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
 import static Carpet29Addition.RegistrationRules.easierSummonItemCommands;
-import static com.mojang.brigadier.arguments.IntegerArgumentType.integer;
 import static net.minecraft.commands.Commands.argument;
 import static net.minecraft.commands.Commands.literal;
+//? if < 26.4
+import static com.mojang.brigadier.arguments.IntegerArgumentType.integer;
+//? else
+//import static net.minecraft.commands.arguments.IntegerArgument.integer;
 
 /*更简单的生成物品指令
 * /summonItem ?<pos> <item> -> 召唤对应物品

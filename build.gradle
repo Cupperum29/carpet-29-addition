@@ -348,8 +348,63 @@ tasks.register("verifyMixinConfigs") {
     }
 }
 
+// === 指令参数 import 自检（2026-12-28 增加）===
+// 26.4 起整数参数必须用 MC 的 IntegerArgument，26.4 之前只能用 Brigadier 的 IntegerArgumentType。
+// 两者返回类型都是 Brigadier 的 ArgumentType，26.4 下错误 import 也能编译通过，
+// 所以只能对打好的 jar 做字节码级检查：.class 常量池里以文本保存所有引用到的类名。
+// 版本号逐段比较：ver >= base 返回 true，如 26.4.1 >= 26.4 -> true，26.3 >= 26.4 -> false
+def versionAtLeast = { String ver, String base ->
+    def a = ver.split('\\.')*.toInteger()
+    def b = base.split('\\.')*.toInteger()
+    def len = Math.max(a.size(), b.size())
+    for (int i = 0; i < len; i++) {
+        int x = i < a.size() ? a[i] : 0
+        int y = i < b.size() ? b[i] : 0
+        if (x != y) return x > y
+    }
+    return true
+}
+
+tasks.register("verifyCommandArgumentImports") {
+    description = "自检发布 jar：26.4+ 禁止引用 Brigadier 的 IntegerArgumentType，<26.4 禁止引用 MC 的 IntegerArgument"
+    // 发布 jar 的产出任务随版本不同：1.21.11 是 remapJar，26.x 是 jar，两个都挂上保证 jar 已写完
+    dependsOn tasks.matching { it.name == "remapJar" || it.name == "jar" }
+    doLast {
+        def jarFile = file("${buildDir}/libs/${archives_base_name}-${version}.jar")
+        if (!jarFile.exists()) throw new GradleException("找不到发布 jar: ${jarFile}")
+
+        def is264OrLater = versionAtLeast(mcVer, "26.4")
+        def forbidden
+        def expected
+        if (is264OrLater) {
+            forbidden = "com/mojang/brigadier/arguments/IntegerArgumentType"
+            expected = "net/minecraft/commands/arguments/IntegerArgument"
+        } else {
+            forbidden = "net/minecraft/commands/arguments/IntegerArgument"
+            expected = "com/mojang/brigadier/arguments/IntegerArgumentType"
+        }
+        // 类名后不能紧跟标识符字符，避免前缀相同的类名被误判
+        def pattern = java.util.regex.Pattern.compile(
+                java.util.regex.Pattern.quote(forbidden) + '(?![A-Za-z0-9_$])')
+
+        def problems = []
+        new java.util.zip.ZipFile(jarFile).withCloseable { zip ->
+            zip.entries().each { entry ->
+                if (entry.directory || !entry.name.endsWith(".class")) return
+                def text = new String(zip.getInputStream(entry).bytes, "ISO-8859-1")
+                if (pattern.matcher(text).find()) {
+                    problems << "${entry.name}: 引用了 ${forbidden}（${mcVer} 应使用 ${expected}；检查 integer()/getInteger() 的 import 是否包进了 //? if < 26.4 条件块）"
+                }
+            }
+        }
+        if (!problems.isEmpty()) {
+            throw new GradleException("指令参数 import 自检失败（${mcVer}）:\n  - " + problems.join("\n  - "))
+        }
+    }
+}
+
 tasks.matching { it.name == "build" }.configureEach {
-    dependsOn "verifyMixinConfigs"
+    dependsOn "verifyMixinConfigs", "verifyCommandArgumentImports"
 }
 
 // configure the maven publication
