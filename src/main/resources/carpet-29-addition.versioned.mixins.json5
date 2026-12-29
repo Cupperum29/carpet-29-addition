@@ -3,12 +3,13 @@
   "minVersion":"0.8",
   "package":"Carpet29Addition.mixins",
   //? if >=26.1{
-  "compatibilityLevel": "JAVA_25",
+  "compatibilityLevel":"JAVA_25",
   //?}
   //? if < 26.1{
-  "compatibilityLevel": "JAVA_21",
+  "compatibilityLevel":"JAVA_21",
   //?}
-  "mixins":[
+  "mixins":
+  [
     //? if >= 26.2 <26.4{
     "DispenserFlintAndSteelFailKeepDurabilityMixin",
     //? }
@@ -23,5 +24,5 @@
     //? }
   ],
   "injectors":{"defaultRequire":1},
-  "overwrites":{"requireAnnotations": true}
+  "overwrites":{"requireAnnotations":true}
 }
