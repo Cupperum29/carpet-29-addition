@@ -9,7 +9,7 @@ import fi.dy.masa.litematica.selection.AreaSelection;
 import fi.dy.masa.litematica.selection.Box;
 
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
-import net.minecraft.ChatFormatting;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
@@ -19,7 +19,7 @@ import org.slf4j.LoggerFactory;
 
 import static Carpet29Addition.Carpet29AdditionServer.MOD_ID;
 import static Carpet29Addition.utils.Translator.get29StyledTranslationComponent;
-
+import static net.minecraft.ChatFormatting.*;
 //注册客户端给服务端传投影选区角点的网络包
 //实现 ClientNetworkRegistrar 后由 ClientNetworkLoader 自动扫描注册，不用再往 fabric.mod.json 里加 client 入口
 public class SendPairPos implements ClientNetworkRegistrar
@@ -50,9 +50,9 @@ public class SendPairPos implements ClientNetworkRegistrar
                                         {
                                             //投影无选区
                                             //? if >=26.1{
-                                            player.sendSystemMessage(get29StyledTranslationComponent("NO_AREA_SELECTED", ChatFormatting.RED));//当前没有选区！
+                                            player.sendSystemMessage(get29StyledTranslationComponent("NO_AREA_SELECTED", RED));//当前没有选区！
                                             //?}else{
-                                            /*player.displayClientMessage(get29StyledTranslationComponent("NO_AREA_SELECTED"), false);
+                                            /*player.displayClientMessage(get29StyledTranslationComponent("NO_AREA_SELECTED", RED), false);
                                             *///?}
                                             return;
                                         }
@@ -61,9 +61,9 @@ public class SendPairPos implements ClientNetworkRegistrar
                                         {
                                             //投影选区无效
                                             //? if >=26.1{
-                                            player.sendSystemMessage(get29StyledTranslationComponent("INVALID_AREA", ChatFormatting.RED));//无效选区！
+                                            player.sendSystemMessage(get29StyledTranslationComponent("INVALID_AREA", RED));//无效选区！
                                             //?}else{
-                                            /*player.displayClientMessage(get29StyledTranslationComponent("INVALID_AREA"), false);
+                                            /*player.displayClientMessage(get29StyledTranslationComponent("INVALID_AREA", RED), false);
                                             *///?}
                                             return;
                                         }
@@ -73,9 +73,9 @@ public class SendPairPos implements ClientNetworkRegistrar
                                         {
                                             //坐标未加载
                                             //? if >=26.1{
-                                            player.sendSystemMessage(get29StyledTranslationComponent("INVALID_AREA"));
+                                            player.sendSystemMessage(get29StyledTranslationComponent("INVALID_AREA", RED));//无效选区！
                                             //?}else{
-                                            /*player.displayClientMessage(get29StyledTranslationComponent("INVALID_AREA"), false);
+                                            /*player.displayClientMessage(get29StyledTranslationComponent("INVALID_AREA", RED), false);
                                             *///?}
                                             return;
                                         }
