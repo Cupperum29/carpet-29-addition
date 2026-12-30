@@ -13,10 +13,8 @@ import static Carpet29Addition.Carpet29AdditionServer.MOD_ID;
 /**
  * 四个自动注册器（CommandLoader、LoggerLoader、NetworkLoader、ClientNetworkLoader）共用的
  * “扫包 → 反射实例化 → 排序 → 缓存”逻辑。
- *
  * 以前这四段代码几乎一模一样，加一个新的扫描包要抄 120 行；现在每个 Loader 只剩
  * “扫描哪个包、实现哪个接口、日志里叫什么名字”这几个参数。
- *
  * 约定（和以前完全一致，别改）：
  *   1. 实现类必须有公开无参构造器；
  *   2. 内部类 / 匿名类（类名带 $）不参与扫描；
