@@ -1,6 +1,5 @@
 package Carpet29Addition.recipes;
-//这个import要留着别删
-import Carpet29Addition.RegistrationRules;
+
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -9,12 +8,14 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
-//? if >=26.1{
-import net.minecraft.world.item.ItemStackTemplate;
-//?}
 import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.Level;
 
+import org.jetbrains.annotations.NotNull;
+//? if >=26.1{
+import net.minecraft.world.item.ItemStackTemplate;
+ //?}
+//? if >=1.21.11
 import org.jspecify.annotations.NonNull;
 
 //一条"被规则把门的有序合成表"：材料必须按 pattern 的图案摆放（支持平移）
@@ -152,10 +153,20 @@ public class GatedShapedRecipe extends NormalCraftingRecipe
     /*public static final RecipeSerializer<GatedShapedRecipe> SERIALIZER = new RecipeSerializer<>()
     {
         @Override
-        public @NonNull MapCodec<GatedShapedRecipe> codec() {return MAP_CODEC;}
+        //? if < 1.21.11
+        //@NotNull
+        public
+        //? if >=1.21.11
+        @NonNull
+        MapCodec<GatedShapedRecipe> codec() {return MAP_CODEC;}
 
         @Override
-        public @NonNull StreamCodec<RegistryFriendlyByteBuf, GatedShapedRecipe> streamCodec() {return STREAM_CODEC;}
+        //? if < 1.21.11
+        //@NotNull
+        public
+        //? if >=1.21.11
+        @NonNull
+        StreamCodec<RegistryFriendlyByteBuf, GatedShapedRecipe> streamCodec() {return STREAM_CODEC;}
     };
     *///?}else{
     public static final RecipeSerializer<GatedShapedRecipe> SERIALIZER =
@@ -164,52 +175,74 @@ public class GatedShapedRecipe extends NormalCraftingRecipe
 
     //第一道门规则开关，第二道门图案平移匹配（原版实现，零自己写的匹配逻辑）
     @Override
-    public boolean matches(@NonNull CraftingInput input, @NonNull Level level)
+    public boolean matches(
+            //? if >=1.21.11
+            @NonNull
+            CraftingInput input,
+            //? if >=1.21.11
+            @NonNull
+            Level level)
     {
-        if (!gateOpen()) return false;
+        if (!RecipeGate.isOpen(gate)) return false;
         return pattern.matches(input);
-    }
-
-    private boolean gateOpen()
-    {
-        //? if <26.1{
-        /*return true;
-        *///?}
-        //? if >=26.1 <26.4{
-        return true;
-        //?}
-        //? if >=26.4{
-        /*if("iciclesCraftIntoIce".equals(gate))return RegistrationRules.iciclesCraftIntoIce;
-        if("iciclesCraftIntoIceCrystal".equals(gate))return RegistrationRules.iciclesCraftIntoIceCrystal;
-        return true;
-        *///?}
     }
 
     //? if <26.1{
     /*@Override
-    public @NonNull ItemStack assemble(@NonNull CraftingInput input, HolderLookup.@NonNull Provider registries) {return result.copy();}
+    //? if < 1.21.11
+    //@NotNull
+    public
+    //? if >=1.21.11
+    @NonNull
+    ItemStack assemble(
+            //? if >=1.21.11
+            @NonNull
+            CraftingInput input, HolderLookup.
+            //? if >=1.21.11
+            @NonNull
+            Provider registries) {return result.copy();}
 
     @Override
     public boolean showNotification() {return showNotification;}
 
     @Override
-    public @NonNull String group() {return group;}
+    //? if < 1.21.11
+    //@NotNull
+    public
+    //? if >=1.21.11
+    @NonNull
+    String group() {return group;}
 
     @Override
-    public @NonNull CraftingBookCategory category() {return category;}
+    //? if < 1.21.11
+    //@NotNull
+    public
+    //? if >=1.21.11
+    @NonNull
+    CraftingBookCategory category() {return category;}
     *///?}else{
     @Override
     public @NonNull ItemStack assemble(@NonNull CraftingInput input) {return result.create();}
     //?}
 
     @Override
-    public @NonNull RecipeSerializer<GatedShapedRecipe> getSerializer() {return SERIALIZER;}
+    //? if < 1.21.11
+    //@NotNull
+    public
+    //? if >=1.21.11
+    @NonNull
+    RecipeSerializer<GatedShapedRecipe> getSerializer() {return SERIALIZER;}
 
     //图案摆放信息：pattern.ingredients()返回List<Optional<Ingredient>>，
     //图案里空格的位置正好是Optional.empty()，直接丢给createFromOptionals
     //? if <26.1{
     /*@Override
-    public @NonNull PlacementInfo placementInfo() {return PlacementInfo.createFromOptionals(pattern.ingredients());}
+    //? if < 1.21.11
+    //@NotNull
+    public
+    //? if >=1.21.11
+    @NonNull
+    PlacementInfo placementInfo() {return PlacementInfo.createFromOptionals(pattern.ingredients());}
     *///?}else{
     @Override
     protected @NonNull PlacementInfo createPlacementInfo() {return PlacementInfo.createFromOptionals(pattern.ingredients());}

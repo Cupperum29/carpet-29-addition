@@ -1,8 +1,6 @@
 //? if <26.1{
 /*package Carpet29Addition.recipes;
 
-import Carpet29Addition.RegistrationRules;
-
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -18,10 +16,13 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.PlacementInfo;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.Level;
-import org.jspecify.annotations.NonNull;
 
 import java.util.ArrayList;
 import java.util.List;
+//? if >= 1.21.11
+import org.jspecify.annotations.NonNull;
+//? else
+//import org.jetbrains.annotations.NotNull;
 
 //一条"被规则把门的合成表"：gate写哪个规则名，就归哪条规则管
 //1.21.11 写法：直接实现 CraftingRecipe 接口（1.21.11 没有 NormalCraftingRecipe/ItemStackTemplate/Recipe.CommonInfo）
@@ -105,27 +106,34 @@ public class GatedShapelessRecipe implements CraftingRecipe
     public static final RecipeSerializer<GatedShapelessRecipe> SERIALIZER = new RecipeSerializer<>()
     {
         @Override
-        public @NonNull MapCodec<GatedShapelessRecipe> codec() {return MAP_CODEC;}
+        //? if < 1.21.11
+        //@NotNull
+        public
+        //? if >= 1.21.11
+        @NonNull
+        MapCodec<GatedShapelessRecipe> codec() {return MAP_CODEC;}
 
         @Override
-        public @NonNull StreamCodec<RegistryFriendlyByteBuf, GatedShapelessRecipe> streamCodec() {return STREAM_CODEC;}
+        //? if < 1.21.11
+        //@NotNull
+        public
+        //? if >= 1.21.11
+        @NonNull
+        StreamCodec<RegistryFriendlyByteBuf, GatedShapelessRecipe> streamCodec() {return STREAM_CODEC;}
     };
 
     //服务端每次合成格变动都调这里：先查规则开关，再配材料
     @Override
-    public boolean matches(@NonNull CraftingInput input, @NonNull Level level)
+    public boolean matches(
+            //? if >= 1.21.11
+            @NonNull
+            CraftingInput input,
+            //? if >= 1.21.11
+            @NonNull
+            Level level)
     {
-        if (!gateOpen()) return false;
+        if (!RecipeGate.isOpen(gate)) return false;
         return matchesIngredients(input);
-    }
-
-    //把 JSON 里的规则名翻译成 RegistrationRules 的静态字段值，以后加配方就加一行
-    private boolean gateOpen()
-    {
-        //想让无序配方归别的规则管，这里加 if 就行
-        if("usefulResinClump".equals(gate))return RegistrationRules.usefulResinClump;
-        if("iceBreakdown".equals(gate))return RegistrationRules.iceBreakdown;
-        return true;
     }
 
     //无序合成匹配：格子里的物品和配方材料两两配对
@@ -158,7 +166,19 @@ public class GatedShapelessRecipe implements CraftingRecipe
 
     //拿走产物时生成物品：直接复制 ItemStack 模板
     @Override
-    public @NonNull ItemStack assemble(@NonNull CraftingInput input, HolderLookup.@NonNull Provider registries)
+    //? if < 1.21.11
+    //@NotNull
+    public
+    //? if >= 1.21.11
+    @NonNull
+            ItemStack assemble(
+            //? if >= 1.21.11
+            @NonNull
+            CraftingInput input,
+            HolderLookup.
+            //? if >= 1.21.11
+            @NonNull
+             Provider registries)
     {
         return result.copy();
     }
@@ -167,23 +187,41 @@ public class GatedShapelessRecipe implements CraftingRecipe
     public boolean showNotification() {return showNotification;}
 
     @Override
-    public @NonNull String group() {return group;}
+    //? if < 1.21.11
+    //@NotNull
+    public
+    //? if >= 1.21.11
+    @NonNull
+    String group() {return group;}
 
     @Override
-    public @NonNull CraftingBookCategory category() {return category;}
+    //? if < 1.21.11
+    //@NotNull
+    public
+    //? if >= 1.21.11
+    @NonNull
+    CraftingBookCategory category() {return category;}
 
     //告诉框架"翻译官"是谁
     @Override
-    public @NonNull RecipeSerializer<GatedShapelessRecipe> getSerializer() {return SERIALIZER;}
+    //? if < 1.21.11
+    //@NotNull
+    public
+    //? if >= 1.21.11
+    @NonNull
+    RecipeSerializer<GatedShapelessRecipe> getSerializer() {return SERIALIZER;}
 
     //告诉配方书"材料该怎么摆进格子"，无序配方直接把材料列表丢给它
     @Override
-    public @NonNull PlacementInfo placementInfo() {return PlacementInfo.create(ingredients);}
+    //? if < 1.21.11
+    //@NotNull
+    public
+    //? if >= 1.21.11
+    @NonNull
+    PlacementInfo placementInfo() {return PlacementInfo.create(ingredients);}
 }
 *///?}else{
 package Carpet29Addition.recipes;
-
-import Carpet29Addition.RegistrationRules;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
@@ -294,17 +332,8 @@ public class GatedShapelessRecipe extends NormalCraftingRecipe
     @Override
     public boolean matches(@NonNull CraftingInput input, @NonNull Level level)
     {
-        if (!gateOpen()) return false;
+        if (!RecipeGate.isOpen(gate)) return false;
         return matchesIngredients(input);
-    }
-
-    //把 JSON 里的规则名翻译成 RegistrationRules 的静态字段值，以后加配方就加一行
-    private boolean gateOpen()
-    {
-        //想让无序配方归别的规则管，这里加 if 就行
-        if("usefulResinClump".equals(gate))return RegistrationRules.usefulResinClump;
-        if("iceBreakdown".equals(gate))return RegistrationRules.iceBreakdown;
-        return true;
     }
 
     //无序合成匹配：格子里的物品和配方材料两两配对
