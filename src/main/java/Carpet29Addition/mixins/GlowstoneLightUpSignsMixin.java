@@ -33,17 +33,7 @@ import static Carpet29Addition.RegistrationRules.glowstoneDustLightUpSigns;
 public class GlowstoneLightUpSignsMixin implements SignApplicator
 {
     @Inject(method = "useItemOn", at = @At("HEAD"), cancellable = true)
-    public void useItemOn
-            (
-                    ItemStack itemStack,
-                    BlockState state,
-                    Level level,
-                    BlockPos pos,
-                    Player player,
-                    InteractionHand hand,
-                    BlockHitResult hitResult,
-                    CallbackInfoReturnable<InteractionResult> cir
-            )
+    public void useItemOn(ItemStack itemStack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult, CallbackInfoReturnable<InteractionResult> cir)
     {
         //这五句判断合起来会被编译器误判恒为true，所以我就全分开写了
         if (!glowstoneDustLightUpSigns) return;
@@ -61,13 +51,11 @@ public class GlowstoneLightUpSignsMixin implements SignApplicator
             //?}else{
             /*boolean isFrontText = sign.isFacingFrontText(player);
             if (this.canApplyToSign(sign.getText(isFrontText)
-                    //? if >= 26.1{
+                    //? if >= 26.1
                     , itemStack
-                    //? }
                     , player) && this.tryApplyToSign(serverLevel, sign, isFrontText
-                    //? if >= 26.1{
+                    //? if >= 26.1
                     , itemStack
-                    //? }
                     , player))
             {
                 sign.executeClickCommandsIfPresent(serverLevel, player, pos, isFrontText);
