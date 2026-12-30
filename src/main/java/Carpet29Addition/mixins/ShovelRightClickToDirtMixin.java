@@ -88,9 +88,7 @@ public class ShovelRightClickToDirtMixin
         cir.setReturnValue(rule.transformBlock(context)); //走原版的逻辑
     }
 }
-//?}
-
-//? if < 26.3{
+//?}else{
 /*@Mixin(ShovelItem.class)
 public class ShovelRightClickToDirtMixin
 {
