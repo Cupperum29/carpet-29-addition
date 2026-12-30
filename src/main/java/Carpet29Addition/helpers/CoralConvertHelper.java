@@ -5,10 +5,10 @@ import carpet.utils.Messenger;
 
 import Carpet29Addition.RegistrationRules;
 import Carpet29Addition.utils.SoundPlayer;
+
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.ClickEvent;
-import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.HoverEvent;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
@@ -154,8 +154,6 @@ public class CoralConvertHelper
             if (player instanceof ServerPlayer sp)//播放音效
             {
                 SoundPlayer.alarmToPlayer(sp);
-//                SoundPlayer.playTo(sp, SoundEvents.NOTE_BLOCK_BELL, SoundSource.BLOCKS,
-//                        pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 1.0F, 1.0F);
             }
         }
         return true;
