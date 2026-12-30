@@ -110,24 +110,23 @@ public class CoralConvertHelper
                 .withStyle(Style.EMPTY
                         .withColor(ChatFormatting.DARK_RED)
                         .withBold(true)
-                        .withHoverEvent(new HoverEvent.ShowText
-                                (
-                                        get29StyledTranslationComponent("translatable.tp")
-                                                .withStyle(ChatFormatting.WHITE)
-                                ))
-                        .withClickEvent(new ClickEvent.RunCommand
-                                (
-                                        "/tp " + pos.getX() + " " + (pos.getY()+1) + " " + pos.getZ()//跳转到上方，防止被挤走
-                                )));
+                        //? if >= 1.21.5
+                        .withHoverEvent(new HoverEvent.ShowText(get29StyledTranslationComponent("translatable.tp")))
+                        //?else
+                        //.withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, get29StyledTranslationComponent("translatable.tp")))
+                        //? if >= 1.21.5
+                        .withClickEvent(new ClickEvent.RunCommand("/tp " + pos.getX() + " " + (pos.getY()+1) + " " + pos.getZ())));//跳转到上面一格，防止被挤走
+                        //? else
+                        //.withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND,"/tp " + pos.getX() + " " + (pos.getY()+1) + " " + pos.getZ())));// //跳转到上面一格，防止被挤走
         MutableComponent lookButton = get29StyledTranslationComponent("button.look")
                 .withStyle(Style.EMPTY
                         .withColor(ChatFormatting.DARK_RED)
                         .withBold(true)
-                        .withHoverEvent(new HoverEvent.ShowText
-                                (
-                                        get29StyledTranslationComponent("translatable.look")
-                                                .withStyle(ChatFormatting.WHITE)
-                                ))
+                        //? if >= 1.21.5
+                        .withHoverEvent(new HoverEvent.ShowText(get29StyledTranslationComponent("translatable.look")))
+                        //?else
+                        //.withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, get29StyledTranslationComponent("translatable.look")))
+                        //? if >= 1.21.5{
                         .withClickEvent(new ClickEvent.RunCommand
                                 (
                                         "/player"+ " " +
@@ -137,24 +136,13 @@ public class CoralConvertHelper
                                                 //player.getScoreboardName()
                                                 + " " + "look" + " " + "at" + " " + (pos.getX()+0.5) + " " + (pos.getY()+0.5) + " " + (pos.getZ()+0.5)
                                 )));
+                        //?}else{
+                        /*.withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND,"/player " + player.getScoreboardName()  + " look " + "at " + (pos.getX()+0.5) + " " + (pos.getY()+0.5) + " " + (pos.getZ()+0.5))));
+                        *///?}
         if(switchBetweenLiveAndDeadCoralsAlarm)
         {
-            Messenger.m
-                    (
-                            player,
-                            lookButton,
-                            "w ",
-                            tpButton,
-                            "l " + " [" + pos.toShortString() + "]",
-                            "w ,",
-                            block.getName().withStyle(ChatFormatting.YELLOW),
-                            "w  -> ",
-                            newBlock.getName().withStyle(ChatFormatting.YELLOW)
-                    );
-            if (player instanceof ServerPlayer sp)//播放音效
-            {
-                SoundPlayer.alarmToPlayer(sp);
-            }
+            Messenger.m(player, lookButton, "w ", tpButton, "l " + " [" + pos.toShortString() + "]", "w ,", block.getName().withStyle(ChatFormatting.YELLOW), "w  -> ", newBlock.getName().withStyle(ChatFormatting.YELLOW));
+            if (player instanceof ServerPlayer sp)SoundPlayer.alarmToPlayer(sp);//播放音效
         }
         return true;
     }
