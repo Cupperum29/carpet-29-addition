@@ -26,17 +26,7 @@ import static Carpet29Addition.RegistrationRules.axeRemoveWaxFromSignConsumesDur
 public class AxeRemoveWaxFromSignMixin
 {
     @Inject(method = "useItemOn", at = @At("HEAD"), cancellable = true)
-    public void useItemOn
-            (
-                    ItemStack itemStack,
-                    BlockState state,
-                    Level level,
-                    BlockPos pos,
-                    Player player,
-                    InteractionHand hand,
-                    BlockHitResult hitResult,
-                    CallbackInfoReturnable<InteractionResult> cir
-            )
+    public void useItemOn(ItemStack itemStack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult, CallbackInfoReturnable<InteractionResult> cir)
     {
         if(!axeRemoveWaxFromSign)return;
         if (!(level instanceof ServerLevel serverLevel))return;
@@ -51,9 +41,15 @@ public class AxeRemoveWaxFromSignMixin
             serverLevel.playSound(null, signBlockEntity.getBlockPos(), signBlockEntity.getSignInteractionFailedSoundEvent(), SoundSource.BLOCKS);
             if(axeRemoveWaxFromSignConsumesDurability)//默认不会消耗耐久，由规则控制是否消耗耐久
             {//用斧头刮个蜡能耗啥耐久啊我靠
+                //? if > 1.21.4
                 itemStack.hurtAndBreak(1, player, hand);
+                //? else
+                //itemStack.consume(1, player);
             }
+            //? if >= 1.21.4
             cir.setReturnValue(InteractionResult.SUCCESS_SERVER);
+            //? else
+            //cir.setReturnValue(InteractionResult.SUCCESS);
         }
     }
 }
