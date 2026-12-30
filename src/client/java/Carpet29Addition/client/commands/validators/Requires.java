@@ -1,8 +1,6 @@
 package Carpet29Addition.client.commands.validators;
 
-import carpet.utils.CommandHelper;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
-import net.minecraft.commands.CommandSourceStack;
 
 import java.util.function.BooleanSupplier;
 import java.util.function.Predicate;
