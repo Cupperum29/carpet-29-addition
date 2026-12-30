@@ -1,11 +1,9 @@
 package Carpet29Addition.client.mixins;
 
 import Carpet29Addition.client.helpers.DateHelper;
-//? if >=1.21.11
-import net.minecraft.ChatFormatting;
+
 import net.minecraft.client.resources.SplashManager;
-//? if >=1.21.11
-import net.minecraft.network.chat.Component;
+
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -15,6 +13,10 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
+//? if >=1.21.11{
+import net.minecraft.network.chat.Component;
+import net.minecraft.ChatFormatting;
+//? }
 
 //标题彩蛋
 @Mixin(SplashManager.class)
