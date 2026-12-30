@@ -268,5 +268,7 @@ public class RegistrationRules
 
     //更新规则值后，刷新规则菜单，在AutoRedisRuleMenuMixin类
 
-    //42.
+    //42.带方块硫方怪不免疫TNT爆炸
+    @Rule(categories = {"29", FEATURE})
+    public static boolean sulfurCubeWithBlockNotImmuneToExplosion = false;
 }

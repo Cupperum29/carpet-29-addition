@@ -15,6 +15,7 @@
     //? }
     //? if >= 26.2{
     "SafeTntSulfurCubeMixin",
+    "SulfurCubeWithBlockNotImmuneToExplosionMixin",
     //? }
     //? if >= 26.4{
     "SnowGolemShootIceBallsMixin",
