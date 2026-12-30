@@ -12,6 +12,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.util.List;
+import java.util.Objects;
 
 import static Carpet29Addition.Carpet29AdditionServer.MOD_ID;
 
@@ -53,12 +54,7 @@ public final class ClientCommandLoader
 
     private static synchronized List<ClientCommandRegistrar> instances()
     {
-        if (clientCommandInstances != null)
-        {
-            return clientCommandInstances;
-        }
-        //“register(CommandDispatcher, CommandBuildContext)”是漏写 implements 时的提示依据
-        return clientCommandInstances = RegistrarLoader.load
+        return Objects.requireNonNullElseGet(clientCommandInstances, () -> clientCommandInstances = RegistrarLoader.load
                 (
                         CLIENT_COMMAND_PACKAGE,
                         ClientCommandLoader.class,
@@ -67,6 +63,7 @@ public final class ClientCommandLoader
                         "register",
                         CommandDispatcher.class,
                         CommandBuildContext.class
-                );
+                ));
+        //“register(CommandDispatcher, CommandBuildContext)”是漏写 implements 时的提示依据
     }
 }
