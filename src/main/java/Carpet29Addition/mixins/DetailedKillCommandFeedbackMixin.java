@@ -19,8 +19,7 @@ import java.util.*;
 import java.util.List;
 
 import static Carpet29Addition.RegistrationRules.detailedKillCommandFeedback;
-import static Carpet29Addition.utils.Translator.sendSuccessTranslatableKey;
-import static net.minecraft.ChatFormatting.*;
+import static Carpet29Addition.utils.Translator.fullTranslationComponent;
 import static org.spongepowered.asm.mixin.injection.At.Shift.AFTER;
 
 @Mixin(KillCommand.class)
@@ -33,8 +32,11 @@ public class DetailedKillCommandFeedbackMixin
         if(!detailedKillCommandFeedback)return;
         entityCountMap.set(new HashMap<>());
     }
+    //? if >= 1.21.4{
                                                                                                  //往调用kill处的后面注入，因为26.2以及以下没有tracker.track(entity);
     @Inject(method = "kill", at = @At(value = "INVOKE", target = "net/minecraft/world/entity/Entity.kill(Lnet/minecraft/server/level/ServerLevel;)V", shift = AFTER))
+    //?} else
+    //@Inject(method = "kill", at = @At(value = "INVOKE", target = "net/minecraft/world/entity/Entity.kill()V", shift = AFTER))
     private static void addEntityCount(CommandSourceStack source, Collection<? extends Entity> victims, CallbackInfoReturnable<Integer> cir, @Share("entityCountMap") LocalRef<HashMap<String, Integer>> entityCountMap, @Local Entity entity)
     {
         if(!detailedKillCommandFeedback)return;
@@ -52,6 +54,6 @@ public class DetailedKillCommandFeedbackMixin
         //降序输出
         List<Map.Entry<String, Integer>> sortedList = entityAmountMap.entrySet().stream().sorted(Map.Entry.comparingByValue(Comparator.reverseOrder())).toList();
         //不能直接把翻译后的文本放进当作输出参数，因为他的语言是根据服务端的，单人档看不出来，服务端只能看到英文//get29StyledTranslationComponent(custom,color)
-        sortedList.forEach(e -> sendSuccessTranslatableKey(source, "list", WHITE, Component.translatable(e.getKey()), e.getValue()));//e.getKey()
+        sortedList.forEach(e ->source.sendSuccess(() -> fullTranslationComponent("Carpet29Addition.mixins.DetailedKillCommandFeedbackMixin.list", Component.translatable(e.getKey()), e.getValue()),false));
     }
 }
