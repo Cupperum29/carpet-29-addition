@@ -6,6 +6,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.util.List;
+import java.util.Objects;
 
 import static Carpet29Addition.Carpet29AdditionServer.MOD_ID;
 
@@ -44,18 +45,14 @@ public final class ClientNetworkLoader
 
     private static synchronized List<ClientNetworkRegistrar> instances()
     {
-        if (clientInstances != null)
-        {
-            return clientInstances;
-        }
-        //“registerClientReceivers()”是漏写 implements 时的提示依据
-        return clientInstances = RegistrarLoader.load
+        return Objects.requireNonNullElseGet(clientInstances, () -> clientInstances = RegistrarLoader.load
                 (
                         CLIENT_NETWORK_PACKAGE,
                         ClientNetworkLoader.class,
                         ClientNetworkRegistrar.class,
                         "客户端网络接收器",
                         "registerClientReceivers"
-                );
+                ));
+        //“registerClientReceivers()”是漏写 implements 时的提示依据
     }
 }
