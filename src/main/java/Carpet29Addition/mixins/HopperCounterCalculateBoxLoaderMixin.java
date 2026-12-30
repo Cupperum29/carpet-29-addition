@@ -28,7 +28,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 
-import static Carpet29Addition.utils.Translator.get29StyledTranslationComponent;
+import static Carpet29Addition.utils.Translator.fullTranslationComponent;
 import static carpet.helpers.HopperCounter.guessColor;
 import static net.minecraft.ChatFormatting.WHITE;
 
@@ -62,7 +62,7 @@ public abstract class HopperCounterCalculateBoxLoaderMixin implements HopperCoun
                         );
             }
             */
-            return Collections.singletonList(Messenger.c(coloredName, get29StyledTranslationComponent("notStarted", WHITE)));
+            return Collections.singletonList(Messenger.c(coloredName, fullTranslationComponent("Carpet29Addition.mixins.HopperCounterCalculateBoxLoaderMixin.notStarted")));
         }
         long total = getTotalItems();
         if (total == 0)
@@ -86,11 +86,13 @@ public abstract class HopperCounterCalculateBoxLoaderMixin implements HopperCoun
             (
                     Messenger.c
                     (
-                            get29StyledTranslationComponent("noItems", WHITE,
+                            fullTranslationComponent(
+                                    "Carpet29Addition.mixins.HopperCounterCalculateBoxLoaderMixin.noItems",
+                                    WHITE,
                                     coloredName,
                                     String.format(Locale.ROOT, "%.2f", ticks / (20.0 * 60.0)),
-                                    realTime ? get29StyledTranslationComponent("realtimeSuffix") : Component.empty()),
-                            "nb  [X]", "^g reset", "!/counter " + color.getName() + " reset"
+                                    realTime ? fullTranslationComponent("Carpet29Addition.mixins.HopperCounterCalculateBoxLoaderMixin.realtimeSuffix") : Component.empty()),
+                                    "nb  [X]", "^g reset", "!/counter " + color.getName() + " reset"
                     )
             );
         }
@@ -120,13 +122,13 @@ public abstract class HopperCounterCalculateBoxLoaderMixin implements HopperCoun
                 (
                         Messenger.c
                                 (
-                                        get29StyledTranslationComponent("total", WHITE,
+                                        fullTranslationComponent("Carpet29Addition.mixins.HopperCounterCalculateBoxLoaderMixin.total", WHITE,
                                                 coloredName,
                                                 String.format(Locale.ROOT, "%.2f", ticks / (20.0 * 60.0)),
-                                                realTime ? get29StyledTranslationComponent("realtimeSuffix") : Component.empty(),
+                                                realTime ? fullTranslationComponent("Carpet29Addition.mixins.HopperCounterCalculateBoxLoaderMixin.realtimeSuffix") : Component.empty(),
                                                 total,
                                                 String.format(Locale.ROOT, "%.1f", total * 1.0 * (20 * 60 * 60) / ticks)),
-                                        "nb [X]", "^g reset", "!/counter " + color + " reset"
+                                                "nb [X]", "^g reset", "!/counter " + color + " reset"
         ));
         items.addAll
                 (counter.object2LongEntrySet().stream().sorted((e, f)
@@ -136,7 +138,10 @@ public abstract class HopperCounterCalculateBoxLoaderMixin implements HopperCoun
                     Item item = e.getKey();
                     MutableComponent itemName = Component.translatable(item.getDescriptionId());
                     Style itemStyle = itemName.getStyle();
+                    //? if >= 1.21.4
                     TextColor color = guessColor(item, server.overworld());
+                    //? else
+                    //TextColor color = guessColor(item, server.registryAccess());
                     itemName.setStyle((color != null) ? itemStyle.withColor(color) : itemStyle.withItalic(true));
                     long count = e.getLongValue();
                     //这里输出什么，这里是漏斗计数器每个物品的名字、总数、效率条目的字符串格式
@@ -151,8 +156,8 @@ public abstract class HopperCounterCalculateBoxLoaderMixin implements HopperCoun
                                     "w /h",
                                     "g , ",
                                     "wb " + box_Loader_Rate,
-                                    Component.translatable("Carpet29Addition.mixins.HopperCounterCalculateBoxLoaderMixin.box_loader_rate").withStyle(Messenger.parseStyle("w")),
-                                    Component.translatable("Carpet29Addition.mixins.HopperCounterCalculateBoxLoaderMixin.box_loader_rate_colon").withStyle(Messenger.parseStyle("g")),
+                                    fullTranslationComponent("Carpet29Addition.mixins.HopperCounterCalculateBoxLoaderMixin.box_loader_rate").withStyle(Messenger.parseStyle("w")),
+                                    fullTranslationComponent("Carpet29Addition.mixins.HopperCounterCalculateBoxLoaderMixin.box_loader_rate_colon").withStyle(Messenger.parseStyle("g")),
                                     String.format("wb %.0f",Math.ceil((double) count * 8.0 / ((double) ticks * box_Loader_Rate)))   //完整的是count * (20.0 * 60.0 * 60.0) / ticks /(box_Loader_Rate * 9000L)，自动简化了
                             );
                 }

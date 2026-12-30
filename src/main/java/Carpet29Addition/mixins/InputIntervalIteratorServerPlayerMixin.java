@@ -21,7 +21,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-import static Carpet29Addition.utils.Translator.get29StyledTranslationComponent;
+import static Carpet29Addition.utils.Translator.fullTranslationComponent;
 import static net.minecraft.ChatFormatting.*;
 
 
@@ -77,7 +77,7 @@ public abstract class InputIntervalIteratorServerPlayerMixin implements InputInt
     {
         if(!carpet_29_addition$isIterating())//为0表示遍历已完成\已停止\未开启
         {
-            if(notify) send(viewer, false, get29StyledTranslationComponent("stop.noTask", RED, fakePlayerName));
+            if(notify) send(viewer, false, fullTranslationComponent("Carpet29Addition.mixins.InputIntervalIteratorServerPlayerMixin.stop.noTask", RED, fakePlayerName));
             return;
         }
         this.leftTimesPerInterval = 0;//停止遍历
@@ -102,7 +102,7 @@ public abstract class InputIntervalIteratorServerPlayerMixin implements InputInt
         List<Object[]> lines = new ArrayList<>();
         if(totalTime <= 0)//从未开始过遍历，totalTime 还是初始值
         {
-            lines.add(new Object[]{get29StyledTranslationComponent("progress.idle", RED, fakePlayerName)});
+            lines.add(new Object[]{fullTranslationComponent("Carpet29Addition.mixins.InputIntervalIteratorServerPlayerMixin.progress.idle", RED, fakePlayerName)});
             sendLines(viewer, broadcast, lines);
             return 0;
         }
@@ -110,8 +110,8 @@ public abstract class InputIntervalIteratorServerPlayerMixin implements InputInt
         if(elapsed >= totalTime)//已完整走完最后一个间隔窗口
         {
             lines.add(new Object[]{
-                    get29StyledTranslationComponent("progress.done", GREEN, fakePlayerName),
-                    get29StyledTranslationComponent("progress.actualExpected", GRAY, elapsed, totalTime).withStyle(ITALIC)
+                    fullTranslationComponent("Carpet29Addition.mixins.InputIntervalIteratorServerPlayerMixin.progress.done", GREEN, fakePlayerName),
+                    fullTranslationComponent("Carpet29Addition.mixins.InputIntervalIteratorServerPlayerMixin.progress.actualExpected", GRAY, elapsed, totalTime).withStyle(ITALIC)
             });//把两个数都打出来，方便核对
             sendLines(viewer, broadcast, lines);
             return 1;
@@ -121,20 +121,20 @@ public abstract class InputIntervalIteratorServerPlayerMixin implements InputInt
         if(!running)
         {
             lines.add(new Object[]{
-                    get29StyledTranslationComponent("progress.stopped", RED, fakePlayerName),
-                    get29StyledTranslationComponent("progress.actualExpected", GRAY, elapsed, totalTime).withStyle(ITALIC)
+                    fullTranslationComponent("Carpet29Addition.mixins.InputIntervalIteratorServerPlayerMixin.progress.stopped", RED, fakePlayerName),
+                    fullTranslationComponent("Carpet29Addition.mixins.InputIntervalIteratorServerPlayerMixin.progress.actualExpected", GRAY, elapsed, totalTime).withStyle(ITALIC)
             });
-            lines.add(new Object[]{get29StyledTranslationComponent("progress.belowStopped", YELLOW)});
+            lines.add(new Object[]{fullTranslationComponent("Carpet29Addition.mixins.InputIntervalIteratorServerPlayerMixin.progress.belowStopped", YELLOW)});
         }
-        lines.add(new Object[]{get29StyledTranslationComponent("progress.starter", WHITE, this.starterName)});
-        lines.add(new Object[]{get29StyledTranslationComponent("progress.target", WHITE, this.fakePlayerName)});
+        lines.add(new Object[]{fullTranslationComponent("Carpet29Addition.mixins.InputIntervalIteratorServerPlayerMixin.progress.starter", WHITE, this.starterName)});
+        lines.add(new Object[]{fullTranslationComponent("Carpet29Addition.mixins.InputIntervalIteratorServerPlayerMixin.progress.target", WHITE, this.fakePlayerName)});
         String percent = String.format(Locale.ROOT, "%.2f%%", elapsed / (float)totalTime * 100);//小数转百分数
-        lines.add(new Object[]{get29StyledTranslationComponent("progress.current", WHITE, percent, elapsed, totalTime)});
+        lines.add(new Object[]{fullTranslationComponent("Carpet29Addition.mixins.InputIntervalIteratorServerPlayerMixin.progress.current", WHITE, percent, elapsed, totalTime)});
         String min = String.format(Locale.ROOT, "%.2f", elapsed / 20.0 / 60.0);
-        lines.add(new Object[]{get29StyledTranslationComponent("progress.elapsedTime", WHITE, min)});
+        lines.add(new Object[]{fullTranslationComponent("Carpet29Addition.mixins.InputIntervalIteratorServerPlayerMixin.progress.elapsedTime", WHITE, min)});
         String leftMin = String.format(Locale.ROOT, "%.2f", (totalTime - elapsed) / 20.0 / 60.0);
-        lines.add(new Object[]{get29StyledTranslationComponent("progress.remainingTime", WHITE, leftMin)});
-        lines.add(new Object[]{get29StyledTranslationComponent("progress.interval", WHITE, currentInterval)});
+        lines.add(new Object[]{fullTranslationComponent("Carpet29Addition.mixins.InputIntervalIteratorServerPlayerMixin.progress.remainingTime", WHITE, leftMin)});
+        lines.add(new Object[]{fullTranslationComponent("Carpet29Addition.mixins.InputIntervalIteratorServerPlayerMixin.progress.interval", WHITE, currentInterval)});
         sendLines(viewer, broadcast, lines);
         return elapsed / (float)totalTime;//返回进度
     }

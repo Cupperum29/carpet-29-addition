@@ -12,8 +12,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+import static Carpet29Addition.utils.Translator.fullTranslationComponent;
 import static net.minecraft.ChatFormatting.*;
-import static Carpet29Addition.utils.Translator.get29StyledTranslationComponent;
 
 @Mixin(SettingsManager.class)
 public abstract class ModVersionDisplayMixin
@@ -21,6 +21,6 @@ public abstract class ModVersionDisplayMixin
     @Inject(method = "listAllSettings", at = @At(value = "INVOKE", target = "java/util/ArrayList.<init>()V"))
     private void showModVersion(CommandSourceStack source, CallbackInfoReturnable<Integer> cir)
     {
-        Messenger.m(source, get29StyledTranslationComponent("version", GRAY, Carpet29AdditionServer.MOD_FANCY_NAME, Carpet29AdditionServer.getVersion()));
+        Messenger.m(source, fullTranslationComponent("Carpet29Addition.mixins.ModVersionDisplayMixin.version", GRAY, Carpet29AdditionServer.MOD_FANCY_NAME, Carpet29AdditionServer.getVersion()));
     }
 }
