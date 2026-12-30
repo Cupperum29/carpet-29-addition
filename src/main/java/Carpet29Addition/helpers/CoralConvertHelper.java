@@ -130,7 +130,12 @@ public class CoralConvertHelper
                                 ))
                         .withClickEvent(new ClickEvent.RunCommand
                                 (
-                                        "/player"+ " " + player.getPlainTextName() + " " + "look" + " " + "at" + " " + (pos.getX()+0.5) + " " + (pos.getY()+0.5) + " " + (pos.getZ()+0.5)
+                                        "/player"+ " " +
+                                                //? if>=1.21.11
+                                                player.getPlainTextName()
+                                                //? else
+                                                //player.getScoreboardName()
+                                                + " " + "look" + " " + "at" + " " + (pos.getX()+0.5) + " " + (pos.getY()+0.5) + " " + (pos.getZ()+0.5)
                                 )));
         if(switchBetweenLiveAndDeadCoralsAlarm)
         {

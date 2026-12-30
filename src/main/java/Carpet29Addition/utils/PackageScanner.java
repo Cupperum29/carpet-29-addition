@@ -28,10 +28,7 @@ import static Carpet29Addition.Carpet29AdditionServer.MOD_ID;
 public final class PackageScanner
 {
     private static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
-
-
     private PackageScanner() {}
-
     /**
      * 扫描指定包（含子包）下的所有顶层类。
      *
@@ -45,7 +42,6 @@ public final class PackageScanner
     {
         String packagePath = packageName.replace('.', '/');
         Set<String> names = new LinkedHashSet<>();
-
         for (Path root : candidateRoots(anchor))
         {
             Path packageDir = resolvePackageDir(root, packagePath);
@@ -53,7 +49,6 @@ public final class PackageScanner
             {
                 continue;
             }
-
             try (Stream<Path> stream = Files.walk(packageDir))
             {
                 stream.filter(Files::isRegularFile)
@@ -79,7 +74,6 @@ public final class PackageScanner
                 throw new RuntimeException("扫描包 " + packagePath + " 失败：" + packageDir, e);
             }
         }
-
         if (names.isEmpty())
         {
             LOGGER.warn("没有在 {} 下扫描到任何类，请检查包名或打包内容", packagePath);
@@ -97,7 +91,6 @@ public final class PackageScanner
             {
                 continue;
             }
-
             Path next;
             try (Stream<Path> children = Files.list(current))
             {
@@ -110,7 +103,6 @@ public final class PackageScanner
             {
                 return null;
             }
-
             if (next == null)
             {
                 return null;

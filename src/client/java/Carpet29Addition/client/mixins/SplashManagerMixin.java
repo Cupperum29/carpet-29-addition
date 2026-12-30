@@ -1,8 +1,10 @@
 package Carpet29Addition.client.mixins;
 
 import Carpet29Addition.client.helpers.DateHelper;
+//? if >=1.21.11
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.resources.SplashManager;
+//? if >=1.21.11
 import net.minecraft.network.chat.Component;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -176,12 +178,14 @@ public class SplashManagerMixin
                     Map.entry("中秋",List.of("中秋节快乐！","但愿人长久，千里共婵娟")),
                     Map.entry("国庆",List.of("国庆快乐！","1949年10月1日，中华人民共和国成立了！"))
             );
+
+    //? if >= 1.21.11{
+    
     @Unique
     private static List<Component> yellowSplashes(List<String> texts)
     {
         return texts.stream().<Component>map(text -> Component.literal(text).withStyle(ChatFormatting.YELLOW)).toList();
     }
-
     @ModifyArg(method = "apply(Ljava/util/List;Lnet/minecraft/server/packs/resources/ResourceManager;Lnet/minecraft/util/profiling/ProfilerFiller;)V", at = @At(value = "INVOKE", target = "Ljava/util/List;copyOf(Ljava/util/Collection;)Ljava/util/List;"), index = 0)
     private Collection<Component> appendCustomSplashes(Collection<Component> preparations)
     {
@@ -190,4 +194,14 @@ public class SplashManagerMixin
         merged.addAll(yellowSplashes(DateHelper.getFestivalSplashText(CUSTOM_FESTIVAL_SPLASH_TEXTS)));
         return merged;
     }
+    //? }else{
+    /*@ModifyArg(method = "apply(Ljava/util/List;Lnet/minecraft/server/packs/resources/ResourceManager;Lnet/minecraft/util/profiling/ProfilerFiller;)V", at = @At(value = "INVOKE", target = "Ljava/util/List;addAll(Ljava/util/Collection;)Z"), index = 0)
+    private Collection<String> appendCustomSplashes(Collection<String> preparations)
+    {
+        List<String> merged = new ArrayList<>(preparations);
+        merged.addAll(CUSTOM_SPLASH_TEXTS);
+        merged.addAll(DateHelper.getFestivalSplashText(CUSTOM_FESTIVAL_SPLASH_TEXTS));
+        return merged;
+    }
+    *///? }
 }

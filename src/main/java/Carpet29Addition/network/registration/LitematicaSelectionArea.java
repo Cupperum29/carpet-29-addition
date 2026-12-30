@@ -14,9 +14,13 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+//? if >= 1.21.11
 import net.minecraft.resources.Identifier;
+//? else
+//import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
-
+import org.jetbrains.annotations.NotNull;
+//? if >= 1.21.11
 import org.jspecify.annotations.NonNull;
 
 import static Carpet29Addition.Carpet29AdditionServer.MOD_ID;
@@ -47,17 +51,27 @@ public class LitematicaSelectionArea implements NetworkRegistrar
             );
         *///记得把包名改成POS_LIST，这样看着更加简洁明
         @Override
+        //? if < 1.21.11
+        //@NotNull
         //发包时调用，获取传两个角点的包名和code
-        public CustomPacketPayload.@NonNull Type<? extends CustomPacketPayload> type() {return POS_PAIR;}
+        public CustomPacketPayload.
+        //? if >=1.21.11
+        @NonNull
+        Type<? extends CustomPacketPayload> type() {return POS_PAIR;}
     }
 
     //客户端→服务端的网络包，传投影选区的两个角点坐标，名字叫carpet-29-addition:pos_pair
     public static final CustomPacketPayload.Type<PosPairPayload> POS_PAIR
+            //? if >=1.21.11
             = new CustomPacketPayload.Type<>(Identifier.fromNamespaceAndPath(MOD_ID, "pos_pair"));
-
+            //? else
+            //= new CustomPacketPayload.Type<>(ResourceLocation.fromNamespaceAndPath(MOD_ID, "pos_pair"));
     //服务端→客户端的网络包，请求客户端上报选区，名字叫carpet-29-addition:request_pos
     public static final CustomPacketPayload.Type<RequestPosPayload> REQUEST_POS
+            //? if >=1.21.11
             = new CustomPacketPayload.Type<>(Identifier.fromNamespaceAndPath(MOD_ID, "request_pos"));
+            //? else
+            //= new CustomPacketPayload.Type<>(ResourceLocation.fromNamespaceAndPath(MOD_ID, "request_pos"));
 
     //空包
     //通知客户端把坐标发过来
@@ -70,8 +84,13 @@ public class LitematicaSelectionArea implements NetworkRegistrar
                                 RequestPosPayload::new
                         );
         @Override
+        //? if < 1.21.11
+        //@NotNull
         //跟上面一样，也是发包时调用，获取这个通知客户端的包的包名和code
-        public CustomPacketPayload.@NonNull Type<? extends CustomPacketPayload> type() {return REQUEST_POS;}
+        public CustomPacketPayload.
+        //? if >=1.21.11
+        @NonNull
+        Type<? extends CustomPacketPayload> type() {return REQUEST_POS;}
 
     }
 

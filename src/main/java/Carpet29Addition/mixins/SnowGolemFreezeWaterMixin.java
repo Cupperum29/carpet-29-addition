@@ -4,8 +4,6 @@ import com.llamalad7.mixinextras.sugar.Local;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.animal.golem.AbstractGolem;
-import net.minecraft.world.entity.animal.golem.SnowGolem;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 
@@ -15,7 +13,13 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import static Carpet29Addition.RegistrationRules.snowGolemFreezeWater;
-
+//? if >= 1.21.11{
+import net.minecraft.world.entity.animal.golem.AbstractGolem;
+import net.minecraft.world.entity.animal.golem.SnowGolem;
+//?} else{
+/*import net.minecraft.world.entity.animal.AbstractGolem;
+import net.minecraft.world.entity.animal.SnowGolem;
+*///?}
 @Mixin(SnowGolem.class)
 public abstract class SnowGolemFreezeWaterMixin extends AbstractGolem
 {

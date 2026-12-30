@@ -1,9 +1,9 @@
 package Carpet29Addition.mixins;
 
 import Carpet29Addition.Carpet29AdditionServer;
+
 import carpet.api.settings.SettingsManager;
 import carpet.utils.Messenger;
-
 
 import net.minecraft.commands.CommandSourceStack;
 

@@ -17,7 +17,6 @@ import net.minecraft.commands.arguments.item.ItemArgument;
 import net.minecraft.commands.arguments.item.ItemInput;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -41,6 +40,10 @@ import static net.minecraft.commands.Commands.literal;
 import static com.mojang.brigadier.arguments.IntegerArgumentType.integer;
 //? else
 //import static net.minecraft.commands.arguments.IntegerArgument.integer;
+//? if >= 1.21.11
+import net.minecraft.resources.Identifier;
+//? else
+//import net.minecraft.resources.ResourceLocation;
 
 
 
@@ -68,7 +71,11 @@ public class ItemAlarmForContainerCommands implements CommandRegistrar
         private int mode;//警报器的模式
         private Level level;//所在的维度
         private BlockPos pos;//检测的容器的坐标
+        //? if >= 1.21.11{
         private Identifier itemId;//指令输入的物品，例如白色混凝土->white_concrete
+        //? }else{
+        /*private ResourceLocation itemId;//指令输入的物品，例如白色混凝土->white_concrete
+        *///? }
         private int capacity;//数量模式的数量阈值
         public int cycle = 1;//指令输入的周期，默认1gt
         private int offset;//检测周期的偏移值

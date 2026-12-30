@@ -2,21 +2,25 @@ package Carpet29Addition.mixins;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.animal.golem.AbstractGolem;
-import net.minecraft.world.entity.animal.golem.SnowGolem;
 import net.minecraft.world.level.Level;
+
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
 import static Carpet29Addition.RegistrationRules.snowGolemImmuneMelting;
-
+//? if >= 1.21.11{
+import net.minecraft.world.entity.animal.golem.AbstractGolem;
+import net.minecraft.world.entity.animal.golem.SnowGolem;
+//?} else{
+/*import net.minecraft.world.entity.animal.AbstractGolem;
+import net.minecraft.world.entity.animal.SnowGolem;
+*///?}
 @Mixin(SnowGolem.class)
 public abstract class SnowGolemImmuneMeltingMixin extends AbstractGolem
 {
-    protected SnowGolemImmuneMeltingMixin(EntityType<? extends AbstractGolem> type, Level level) {
-        super(type, level);
-    }
+    protected SnowGolemImmuneMeltingMixin(EntityType<? extends AbstractGolem> type, Level level){super(type, level);}
 
     //免疫恶地、沙漠、热带草原、下界生物群系以及它们的变种等生物群系（来自中文mc wiki）和下界的融化（SNOW_GOLEM_MELTS控制）
     @ModifyExpressionValue
@@ -24,10 +28,16 @@ public abstract class SnowGolemImmuneMeltingMixin extends AbstractGolem
                     method = "aiStep",
                     at = @At(
                             value = "INVOKE",
+                            //? if > 1.21.8
                             target = "Lnet/minecraft/world/attribute/EnvironmentAttributeSystem;getValue(Lnet/minecraft/world/attribute/EnvironmentAttribute;Lnet/minecraft/world/phys/Vec3;)Ljava/lang/Object;"
+                            //? else
+                            //target = "Lnet/minecraft/core/Holder;is(Lnet/minecraft/tags/TagKey;)Z"
                             )
             )
+    //? if > 1.21.8
     private Object BiomeAndNether(Object original)
+    //? else
+    //private boolean BiomeAndNether(boolean original)
     {
         if(snowGolemImmuneMelting)return Boolean.FALSE;
         return original;

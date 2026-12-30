@@ -33,24 +33,28 @@ import net.minecraft.world.Container;
 
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+
+import net.minecraft.world.level.Level;
+
+import java.util.*;
+
+import static Carpet29Addition.RegistrationRules.bulkItemCounter;
+
+import static Carpet29Addition.utils.Translator.get29StyledTranslationComponent;
+import static carpet.helpers.HopperCounter.guessColor;
+import static net.minecraft.commands.Commands.argument;
+import static net.minecraft.commands.Commands.literal;
+
 //? if >=26.1{
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.component.ItemContainerContents;
+import static Carpet29Addition.helpers.ContainerCounterHelper.getBoxContents;
 //?}
-import net.minecraft.world.level.Level;
 //? if <26.1{
 /*import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.level.block.entity.ShulkerBoxBlockEntity;
 import static Carpet29Addition.helpers.ContainerCounterHelper.getContainerFromBoxItem;
 *///? }
-import java.util.*;
-
-import static Carpet29Addition.RegistrationRules.bulkItemCounter;
-import static Carpet29Addition.helpers.ContainerCounterHelper.getBoxContents;
-import static Carpet29Addition.utils.Translator.get29StyledTranslationComponent;
-import static carpet.helpers.HopperCounter.guessColor;
-import static net.minecraft.commands.Commands.argument;
-import static net.minecraft.commands.Commands.literal;
 
 //计算指定范围内容器内的物品总数和各物品的数量
 //模式：非盒模式和盒模式

@@ -12,7 +12,7 @@ public class PlayerEntityType
     //玩家实体是否存在
     public static boolean isPlayerEntityExist(CommandSourceStack source, String playerEntityName)
     {
-        if(source.getServer().getPlayerList().getPlayer(playerEntityName) == null)
+        if(source.getServer().getPlayerList().getPlayerByName(playerEntityName) == null)
         {
             Messenger.m(source, get29StyledTranslationComponent("PLAYER_NOT_EXIST", ChatFormatting.RED, playerEntityName));
             return false;
@@ -22,7 +22,7 @@ public class PlayerEntityType
     //玩家实体是否为假人（需先确认存在，否则文案会显示"不是假人"）
     public static boolean isPlayerEntityFake(CommandSourceStack source, String playerEntityName)
     {
-        if(!(source.getServer().getPlayerList().getPlayer(playerEntityName) instanceof EntityPlayerMPFake))
+        if(!(source.getServer().getPlayerList().getPlayerByName(playerEntityName) instanceof EntityPlayerMPFake))
         {
             Messenger.m(source, get29StyledTranslationComponent("NOT_BOT", ChatFormatting.RED, playerEntityName));
             return false;
@@ -32,7 +32,7 @@ public class PlayerEntityType
     //判断假人是否为shadow（-1 不提醒 / 0 提醒但放行 / 1 拒绝），需先确认目标是假人
     public static boolean isFakePlayerEntityShadow(CommandSourceStack source, String playerEntityName, int shadow)
     {
-        if(!(source.getServer().getPlayerList().getPlayer(playerEntityName) instanceof EntityPlayerMPFake fake) || !fake.isAShadow)
+        if(!(source.getServer().getPlayerList().getPlayerByName(playerEntityName) instanceof EntityPlayerMPFake fake) || !fake.isAShadow)
         {
             return true;//不是 shadow 假人
         }

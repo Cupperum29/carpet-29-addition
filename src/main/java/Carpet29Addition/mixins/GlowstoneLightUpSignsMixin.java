@@ -20,7 +20,7 @@ import net.minecraft.world.level.block.entity.SignTextSlot;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.BlockHitResult;
-
+//? if >1.21.8
 import org.jspecify.annotations.NonNull;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -103,7 +103,11 @@ public class GlowstoneLightUpSignsMixin implements SignApplicator
     }
     //? }else{
     /^@Override
-    public boolean tryApplyToSign(@NonNull Level level, @NonNull SignBlockEntity sign, boolean isFrontText, @NonNull Player player) {
+    //? if >1.21.8
+    public boolean tryApplyToSign(@NonNull Level level, @NonNull SignBlockEntity sign, boolean isFrontText, @NonNull Player player)
+    //? else
+    //public boolean tryApplyToSign(Level level, SignBlockEntity sign, boolean isFrontText, Player player)
+    {
         if (sign.updateText((text) -> text.setHasGlowingText(true), isFrontText))
         {
             level.playSound(null, sign.getBlockPos(), SoundEvents.DYE_USE, SoundSource.BLOCKS, 1.0F, 1.0F);

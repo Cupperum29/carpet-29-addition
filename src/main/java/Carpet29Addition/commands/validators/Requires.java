@@ -2,6 +2,7 @@ package Carpet29Addition.commands.validators;
 
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
+
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.server.level.ServerPlayer;
 
@@ -12,10 +13,10 @@ import static Carpet29Addition.utils.Translator.get29StyledTranslationComponent;
 
 //? if >=26.4{
 /*import carpet.utils.CommandHelper;
-*///?}else{
+*///?}elif >= 1.21.11{
 
 import net.minecraft.server.permissions.Permissions;
-//?}
+//? }
 public class Requires
 {
     //单boolean规则+权限判断
@@ -28,9 +29,12 @@ public class Requires
                         CommandHelper.commandPermission(() -> "ops")
                 );
         *///?}else{
-        return c -> rule.getAsBoolean() && c.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER);
+        return c -> rule.getAsBoolean() &&
+                //? if >= 1.21.11
+                c.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER);
+                //? else
+                //c.hasPermission(2);
         //?}
-
     }
     //双boolean规则+权限判断
     public static Predicate<CommandSourceStack> booleanRulesAndOps(BooleanSupplier rule1, BooleanSupplier rule2)
@@ -38,8 +42,11 @@ public class Requires
         //? if >= 26.4{
         /*return CommandHelper.andRequirements(CommandHelper.requireCondition(rule1),CommandHelper.andRequirements(CommandHelper.requireCondition(rule2), CommandHelper.commandPermission(() -> "ops")));
         *///?}else{
-        return c -> rule1.getAsBoolean() && rule2.getAsBoolean()
-                && c.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER);
+        return c -> rule1.getAsBoolean() && rule2.getAsBoolean() &&
+                //? if >= 1.21.11
+                 c.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER);
+                //? else
+                 //c.hasPermission(2);
         //?}
     }
     //单boolean规则
@@ -70,7 +77,11 @@ public class Requires
         //? if >= 26.4{
         /*return CommandHelper.commandPermission(() -> "ops");
         *///?}else{
-        return c -> c.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER);
+        return c ->
+                //? if >= 1.21.11
+                c.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER);
+                //? else
+                //c.hasPermission(2);
         //?}
     }
     /**

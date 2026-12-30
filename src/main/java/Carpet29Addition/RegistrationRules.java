@@ -179,10 +179,10 @@ public class RegistrationRules
 
     /*
      * 要新建开关自定义配方的规则，除了完善规则、翻译键还有自定义的合成配方之外还需要
-     * 1.先判断配方是否有序，然后往往GatedShapedRecipe类或者GatedShapelessRecipe类里的gateOpen方法里加入
+     * 1.在 recipes/RecipeGate.java的isOpen方法里加入一行（所有版本、有序/无序配方都只写这一处，不用分版本写多遍）
      * if("规则名".equals(gate))return RegistrationRules.规则名;
      * 2.给规则加上validators = {ReloadRecipeOnChange.class}
-     * 3.合成配方的json文件里要带上"gate" : "规则名",
+     * 3.合成配方的json文件里要带上"gate":"规则名",
      */
     //27.可拆解冰块
     @Rule(

@@ -47,25 +47,7 @@ import java.lang.reflect.Field;
  */
 public interface LoggerRegistrar
 {
-    /** 每个 logger 类必须声明的加速字段名，必须是可写的 public static boolean */
     String ACCELERATOR_FIELD = "ACCELERATOR";
-
-    /**
-     * 创建本类要注册的 logger 实例。
-     *
-     * @param accelerator 本类的 {@link #ACCELERATOR_FIELD} 字段，由 {@link LoggerLoader}
-     *                    反射定位后传入，直接交给 {@link Logger} / HUDLogger 构造器即可
-     * @return logger 实例，其名字（{@link Logger#getLogName()}）就是 /log 后跟的那个名字
-     */
     Logger createLogger(Field accelerator);
-
-    /**
-     * 每 20 tick 调用一次，用于采集数据并推送给订阅者，仅对需要主动刷新的
-     * HUD 型 logger 有意义。默认空实现。
-     *
-     * @param server 当前服务端
-     * @param logger {@link #createLogger(Field)} 返回并已注册进 Carpet 的实例，
-     *               直接用它的 {@code log(...)} 方法分发消息即可
-     */
     default void onTick(MinecraftServer server, Logger logger) {}
 }
