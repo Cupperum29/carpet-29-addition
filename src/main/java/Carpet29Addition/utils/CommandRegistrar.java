@@ -14,11 +14,6 @@ import net.minecraft.commands.CommandSourceStack;
 public interface CommandRegistrar
 {
     /**
-     * 把本类负责的命令挂到 dispatcher 上。
-     *
-     * @param dispatcher 服务端命令分发器
-     */
-    /**
      * 不需要构建上下文的普通指令写在这里；用不上就留空。
      *
      * @param dispatcher 服务端命令分发器
