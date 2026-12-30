@@ -217,8 +217,9 @@ public class ItemAlarmForContainerCommands implements CommandRegistrar
         int total = 0;
         boolean isTriggered = false;
         ItemStack keyItem = null;
-        for (ItemStack slot : container)
+        for (int i = 0; i < container.getContainerSize(); i++)
         {
+            ItemStack slot = container.getItem(i);
             if (slot.isEmpty()) continue;
             boolean isKeyItem = BuiltInRegistries.ITEM.getKey(slot.getItem()).equals(alarm.itemId);
             if (alarm.mode == 1 && isKeyItem || alarm.mode == 2 && !isKeyItem)//黑名单/白名单模式
@@ -239,7 +240,10 @@ public class ItemAlarmForContainerCommands implements CommandRegistrar
                 long gameTick = alarm.level.getGameTime();
                 player.sendSystemMessage(Messenger.c(get29StyledTranslationComponent("triggered.0.head", YELLOW, gameTick, alarm.pos.getX(), alarm.pos.getY(), alarm.pos.getZ()), get29StyledTranslationComponent("triggered.0.body", YELLOW, get29StyledTranslationComponent("modeNames." + alarm.mode, YELLOW))));
                 assert keyItem != null;
+                //? if >= 1.21.2
                 player.sendSystemMessage(Messenger.c(get29StyledTranslationComponent("triggered." + alarm.mode, YELLOW, alarm.mode <= 2 ? keyItem.getHoverName() : new ItemStack(BuiltInRegistries.ITEM.getValue(alarm.itemId)).getHoverName(), alarm.mode <= 2 ? "" : alarm.capacity)));//woc怎么这么长
+                //? else
+                //player.sendSystemMessage(Messenger.c(get29StyledTranslationComponent("triggered." + alarm.mode, YELLOW, alarm.mode <= 2 ? keyItem.getHoverName() : new ItemStack(BuiltInRegistries.ITEM.get(alarm.itemId)).getHoverName(), alarm.mode <= 2 ? "" : alarm.capacity)));
             }
         }
     }
@@ -542,7 +546,10 @@ public class ItemAlarmForContainerCommands implements CommandRegistrar
         source.sendSuccess(() -> Messenger.c(get29StyledTranslationComponent("status.head", WHITE)), false);
         source.sendSuccess(() -> Messenger.c(get29StyledTranslationComponent("status.time", WHITE, alarm.startTick)), false);
         source.sendSuccess(() -> Messenger.c(get29StyledTranslationComponent("status.pos", WHITE, alarm.pos.toShortString())), false);
+        //? if >= 1.21.2
         source.sendSuccess(() -> Messenger.c(get29StyledTranslationComponent("status.item", WHITE, new ItemStack(BuiltInRegistries.ITEM.getValue(alarm.itemId)).getHoverName())), false);
+        //? else
+        //source.sendSuccess(() -> Messenger.c(get29StyledTranslationComponent("status.item", WHITE, new ItemStack(BuiltInRegistries.ITEM.get(alarm.itemId)).getHoverName())), false);
         source.sendSuccess(() -> Messenger.c(get29StyledTranslationComponent("status.cycle", WHITE, alarm.cycle)), false);
         source.sendSuccess(() -> Messenger.c(get29StyledTranslationComponent("status.capacity" ,WHITE, alarm.capacity)), false);
         return 1;

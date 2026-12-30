@@ -58,14 +58,23 @@ public class GlowstoneLightUpSignsMixin implements SignApplicator
                     , itemStack
                     , player))
             {
+                //? if > 1.21.4
                 sign.executeClickCommandsIfPresent(serverLevel, player, pos, isFrontText);
+                //? else
+                //sign.executeClickCommandsIfPresent(player, level, pos, isFrontText);
             *///?}
                 player.awardStat(Stats.ITEM_USED.get(itemStack.getItem()));
                 serverLevel.gameEvent(GameEvent.BLOCK_CHANGE, sign.getBlockPos(), GameEvent.Context.of(player, sign.getBlockState()));
                 itemStack.consume(1, player);
+                //? if >= 1.21.4
                 cir.setReturnValue(InteractionResult.SUCCESS_SERVER);
+                //? else
+                //cir.setReturnValue(InteractionResult.SUCCESS);
             }
+            //? if >= 1.21.4
             else cir.setReturnValue(InteractionResult.TRY_WITH_EMPTY_HAND);//第二次点击的结果
+            //? else
+            //else cir.setReturnValue(InteractionResult.SUCCESS_NO_ITEM_USED);
         }
     }
     //? if>=26.3{

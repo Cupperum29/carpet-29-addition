@@ -27,7 +27,7 @@ public class Translator
         String jsonData;
         try{jsonData = IOUtils.toString(langFile, StandardCharsets.UTF_8);}
         catch(IOException e){return Collections.emptyMap();}//读取文件失败，返回空映射
-        @SuppressWarnings("deprecation") // gson 永远不会移除这个方法
+        @SuppressWarnings({"deprecation", "RedundantSuppression"}) // gson 永远不会移除这个方法
         Gson gson = new GsonBuilder().setLenient().create(); // setLenient : 允许在 JSON 中包含注释，即“// 这是一个注释”或“/* 这是一个注释 */”
         return gson.fromJson(jsonData, new TypeToken<Map<String, String>>() {}.getType());//将 JSON 字符串解析为 Map<String, String> 类型
     }

@@ -6,6 +6,7 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.NonNullList;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
@@ -13,7 +14,7 @@ import net.minecraft.world.item.crafting.CraftingBookCategory;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.item.crafting.PlacementInfo;
+
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.Level;
 
@@ -23,6 +24,9 @@ import java.util.List;
 import org.jspecify.annotations.NonNull;
 //? else
 //import org.jetbrains.annotations.NotNull;
+//? if >=1.21.2{
+import net.minecraft.world.item.crafting.PlacementInfo;
+ //?}
 
 //一条"被规则把门的合成表"：gate写哪个规则名，就归哪条规则管
 //1.21.11 写法：直接实现 CraftingRecipe 接口（1.21.11 没有 NormalCraftingRecipe/ItemStackTemplate/Recipe.CommonInfo）
@@ -186,6 +190,12 @@ public class GatedShapelessRecipe implements CraftingRecipe
     @Override
     public boolean showNotification() {return showNotification;}
 
+    //1.21.1 的接口方法叫 getGroup()，1.21.2 起才改名为 group()
+    //? if <1.21.2{
+    /^@Override
+    @NotNull
+    public String getGroup() {return group;}
+    ^///?}else{
     @Override
     //? if < 1.21.11
     //@NotNull
@@ -193,6 +203,7 @@ public class GatedShapelessRecipe implements CraftingRecipe
     //? if >= 1.21.11
     @NonNull
     String group() {return group;}
+    //?}
 
     @Override
     //? if < 1.21.11
@@ -212,6 +223,25 @@ public class GatedShapelessRecipe implements CraftingRecipe
     RecipeSerializer<GatedShapelessRecipe> getSerializer() {return SERIALIZER;}
 
     //告诉配方书"材料该怎么摆进格子"，无序配方直接把材料列表丢给它
+    //? if <1.21.2{
+    /^// ===== 1.21.1 及更早的接口要求（1.21.2 起被 PlacementInfo 取代） =====
+    @Override
+    @NotNull
+    public ItemStack getResultItem(HolderLookup.Provider registries) {return result.copy();}
+
+    @Override
+    @NotNull
+    public NonNullList<Ingredient> getIngredients()
+    {
+        NonNullList<Ingredient> list = NonNullList.create();
+        list.addAll(ingredients);
+        return list;
+    }
+
+    //合成格格子数要装得下所有材料
+    @Override
+    public boolean canCraftInDimensions(int width, int height) {return width * height >= ingredients.size();}
+    ^///?}else{
     @Override
     //? if < 1.21.11
     //@NotNull
@@ -219,6 +249,7 @@ public class GatedShapelessRecipe implements CraftingRecipe
     //? if >= 1.21.11
     @NonNull
     PlacementInfo placementInfo() {return PlacementInfo.create(ingredients);}
+    //?}
 }
 *///?}else{
 package Carpet29Addition.recipes;

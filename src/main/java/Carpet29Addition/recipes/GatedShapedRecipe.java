@@ -5,6 +5,9 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 import net.minecraft.core.HolderLookup;
+//? if <1.21.2{
+/*import net.minecraft.core.NonNullList;
+*///?}
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
@@ -205,6 +208,12 @@ public class GatedShapedRecipe extends NormalCraftingRecipe
     @Override
     public boolean showNotification() {return showNotification;}
 
+    //1.21.1 的接口方法叫 getGroup()，1.21.2 起才改名为 group()
+    //? if <1.21.2{
+    /^@Override
+    @NotNull
+    public String getGroup() {return group;}
+    ^///?}else{
     @Override
     //? if < 1.21.11
     //@NotNull
@@ -212,6 +221,7 @@ public class GatedShapedRecipe extends NormalCraftingRecipe
     //? if >=1.21.11
     @NonNull
     String group() {return group;}
+    //?}
 
     @Override
     //? if < 1.21.11
@@ -236,13 +246,32 @@ public class GatedShapedRecipe extends NormalCraftingRecipe
     //图案摆放信息：pattern.ingredients()返回List<Optional<Ingredient>>，
     //图案里空格的位置正好是Optional.empty()，直接丢给createFromOptionals
     //? if <26.1{
-    /*@Override
+    /*//? if <1.21.2{
+    /^// ===== 1.21.1 及更早的接口要求（1.21.2 起被 PlacementInfo 取代） =====
+    @Override
+    @NotNull
+    public ItemStack getResultItem(HolderLookup.Provider registries) {return result.copy();}
+
+    //图案里的材料（空格位置是 Ingredient.EMPTY）
+    @Override
+    @NotNull
+    public NonNullList<Ingredient> getIngredients() {return pattern.ingredients();}
+
+    //合成格至少要有图案的宽高
+    @Override
+    public boolean canCraftInDimensions(int width, int height)
+    {
+        return width >= pattern.width() && height >= pattern.height();
+    }
+    ^///?}else{
+    @Override
     //? if < 1.21.11
     //@NotNull
     public
     //? if >=1.21.11
     @NonNull
     PlacementInfo placementInfo() {return PlacementInfo.createFromOptionals(pattern.ingredients());}
+    //?}
     *///?}else{
     @Override
     protected @NonNull PlacementInfo createPlacementInfo() {return PlacementInfo.createFromOptionals(pattern.ingredients());}

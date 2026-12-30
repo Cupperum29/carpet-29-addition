@@ -8,11 +8,8 @@ import carpet.CarpetSettings;
 import carpet.helpers.HopperCounter;
 
 import net.minecraft.server.MinecraftServer;
-import net.minecraft.tags.ItemTags;
+
 import net.minecraft.world.item.ItemStack;
-//? if >=26.1{
-import net.minecraft.world.item.ItemStackTemplate;
-//?}
 import net.minecraft.world.item.component.ItemContainerContents;
 
 import org.spongepowered.asm.mixin.Mixin;
@@ -24,7 +21,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import static Carpet29Addition.helpers.ContainerCounterHelper.fillOf;
 import static Carpet29Addition.helpers.ContainerCounterHelper.getBoxContents;
 import static Carpet29Addition.helpers.ContainerCounterHelper.isSameItemAndComponents;
-
+//? if >= 1.21.2
+import net.minecraft.tags.ItemTags;
+//? if >=26.1{
+import net.minecraft.world.item.ItemStackTemplate;
+ //?}
 @Mixin(HopperCounter.class)
 public class HopperCounterParseBoxTypeMixin implements HopperCounterParseBoxTypeInterface
 {
@@ -34,7 +35,10 @@ public class HopperCounterParseBoxTypeMixin implements HopperCounterParseBoxType
     private void Parse(MinecraftServer server, ItemStack stack, CallbackInfo ci)
     {
         if (!(RegistrationRules.hopperCounterParseBoxType && CarpetSettings.hopperCounters)) return;
-        if(!stack.is(ItemTags.SHULKER_BOXES)) return;
+        //? if >= 1.21.2
+        if(!stack.is(ItemTags.SHULKER_BOXES))return;
+        //? else
+        //if(!(stack.getItem().toString().contains("shulker_box")))return;
         boxType[0] += stack.getCount();
         //直接读 CONTAINER 组件，不再 new SimpleContainer 拷贝一遍（这里每个盒子都会走一次）
         ItemContainerContents contents = getBoxContents(stack);
