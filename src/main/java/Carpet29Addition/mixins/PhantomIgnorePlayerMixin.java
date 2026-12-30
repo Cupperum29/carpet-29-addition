@@ -17,15 +17,7 @@ import static Carpet29Addition.RegistrationRules.phantomIgnorePlayer;
 @Mixin(targets = "net.minecraft.world.entity.monster.Phantom$PhantomSweepAttackGoal")
 public class PhantomIgnorePlayerMixin
 {
-    @WrapOperation
-            (
-                    method = "canContinueToUse",
-                    at = @At
-                            (
-                                    value = "INVOKE",
-                                    target = "Lnet/minecraft/world/entity/player/Player;isCreative()Z"
-                            )
-            )
+    @WrapOperation(method = "canContinueToUse", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Player;isCreative()Z"))
     private boolean attackOnlySurvivalFakePlayer(Player player, Operation<Boolean> original)
     {
         return original.call(player) || (phantomIgnorePlayer && !(player instanceof EntityPlayerMPFake && isSurvival(player)));
