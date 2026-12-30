@@ -192,11 +192,13 @@ public class RegistrationRules
     public static boolean iceBreakdown = false;
 
     //28.有用的树脂团
+    //? if >= 1.21.4{
     @Rule(
             categories = {"29", FEATURE},
             validators = {ReloadRecipeOnChange.class}
          )
     public static boolean usefulResinClump = false;
+    //?}
     //? if>=26.4{
     /*//29.冰锥合成冰块
     @Rule(
