@@ -21,9 +21,9 @@ public abstract class BotGameModeMixin
                             (
                                     value = "INVOKE",
                                     target = "Lnet/minecraft/server/level/ServerPlayerGameMode;getGameModeForPlayer()Lnet/minecraft/world/level/GameType;"
-                            //调用的方法的字节码是net/minecraft/server/level/ServerPlayerGameMode.getGameModeForPlayer ()Lnet/minecraft/world/level/GameType;
+                         //调用的方法的字节码是net/minecraft/server/level/ServerPlayerGameMode.getGameModeForPlayer ()Lnet/minecraft/world/level/GameType;
                                     //        ↑                                              ↑                   ↑
-                 //改成target的改法就是：     这里要加上L                                       这里“.”改成“;”       这里空格要去掉
+                 //改成target的改法就是：这里要加上L                                   这里“.”改成“;”      这里空格要去掉
                             )
             )
     private static GameType botGameModeMixin(GameType gamemode)
