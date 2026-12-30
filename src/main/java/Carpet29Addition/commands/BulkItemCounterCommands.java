@@ -28,12 +28,9 @@ import net.minecraft.network.chat.Style;
 import net.minecraft.network.chat.TextColor;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.tags.ItemTags;
 import net.minecraft.world.Container;
-
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-
 import net.minecraft.world.level.Level;
 
 import java.util.*;
@@ -49,12 +46,13 @@ import static net.minecraft.commands.Commands.literal;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.component.ItemContainerContents;
 import static Carpet29Addition.helpers.ContainerCounterHelper.getBoxContents;
-//?}
-//? if <26.1{
+//?}else{
 /*import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.level.block.entity.ShulkerBoxBlockEntity;
 import static Carpet29Addition.helpers.ContainerCounterHelper.getContainerFromBoxItem;
 *///? }
+//? if >= 1.21.2
+import net.minecraft.tags.ItemTags;
 
 //计算指定范围内容器内的物品总数和各物品的数量
 //模式：非盒模式和盒模式
@@ -160,7 +158,10 @@ public class BulkItemCounterCommands implements CommandRegistrar
                         Item item = e.getKey();
                         MutableComponent itemName = Component.translatable(item.getDescriptionId());
                         Style itemStyle = itemName.getStyle();
+                        //?if > 1.21
                         TextColor color = guessColor(item, source.getLevel());
+                        //?else
+                        //TextColor color = guessColor(item, source.getLevel().getServer().registryAccess());
                         itemName.setStyle((color != null) ? itemStyle.withColor(color) : itemStyle.withItalic(true));
                         long count = e.getLongValue();
                         return Messenger.c("g - ", itemName, "g : ", "wb " + count);
@@ -200,11 +201,14 @@ public class BulkItemCounterCommands implements CommandRegistrar
     //是盒子就把盒子内的物品数量和物品种类累加到 counter 里（counter 由调用方传入，方法本身不存状态）
     public static void countItemInBoxItem(ItemStack stack, Object2LongMap<Item> counter)
     {
-        if(!stack.is(ItemTags.SHULKER_BOXES)) {return;}
+        //? if >= 1.21.2
+        if(!stack.is(ItemTags.SHULKER_BOXES))return;
+        //? else
+        //if(!(stack.getItem().toString().contains("shulker_box")))return;
         //? if <26.1{
         /*//是盒子就把盒子内的物品数量和物品种类加到counter里
         SimpleContainer box = getContainerFromBoxItem(stack);//先把盒子的物品都“复制”到一个抽象的容器里
-        for(int i = 0; i< ShulkerBoxBlockEntity.CONTAINER_SIZE; i++)//遍历所有槽位，累加里面的物品种类和数量
+        for(int i = 0; i < ShulkerBoxBlockEntity.CONTAINER_SIZE; i++)//遍历所有槽位，累加里面的物品种类和数量
         {
             ItemStack slot = box.getItem(i);
             if(slot.isEmpty()) continue;//1.先判断槽位是否为空，为空则遍历下个槽位
@@ -224,8 +228,10 @@ public class BulkItemCounterCommands implements CommandRegistrar
     }
     public static void countItemInContainer(Container container, boolean shulker, Object2LongMap<Item> counter)
     {
-        for(ItemStack slot : container)
+        for(int i = 0; i < container.getContainerSize(); i++)
+        //for(ItemStack slot : container)
         {
+            ItemStack slot = container.getItem(i);
             if(slot.isEmpty()) continue;
             if(!shulker)//默认还要计算容器内的所有物品
             {
