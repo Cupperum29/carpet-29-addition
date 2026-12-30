@@ -137,7 +137,7 @@ public class InputIntervalIteratorCommands implements CommandRegistrar
     private int broadcastProgress(CommandSourceStack source, String fakePlayerName) throws CommandSyntaxException
     {
         Requires.commandCheckCreative(source);
-        ServerPlayer player = source.getServer().getPlayerList().getPlayer(fakePlayerName);//遍历状态挂在假人身上，所以要查的是假人，不是执行指令的玩家
+        ServerPlayer player = source.getServer().getPlayerList().getPlayerByName(fakePlayerName);//遍历状态挂在假人身上，所以要查的是假人，不是执行指令的玩家
         if(!PlayerEntityType.isFakePlayerExceptShadow(source, fakePlayerName))return 0;
         if(!(player instanceof EntityPlayerMPFake fake))return 0;
         double progress = ((InputIntervalIteratorInterface) player).broadcast_29_addition$progress(source, false);//status 只回执给执行指令的玩家
@@ -149,7 +149,7 @@ public class InputIntervalIteratorCommands implements CommandRegistrar
     private int stopIterator(CommandSourceStack source, String fakePlayerName) throws CommandSyntaxException
     {
         Requires.commandCheckCreative(source);
-        ServerPlayer player = source.getServer().getPlayerList().getPlayer(fakePlayerName);
+        ServerPlayer player = source.getServer().getPlayerList().getPlayerByName(fakePlayerName);
         if(!PlayerEntityType.isFakePlayerExceptShadow(source, fakePlayerName))return 0;
         if(!(player instanceof EntityPlayerMPFake fake))return 0;
         ((InputIntervalIteratorInterface) player).carpet_29_addition$stopIterator(source, true);//单假人停止需要播报，命令方块才能看到输出
@@ -180,7 +180,7 @@ public class InputIntervalIteratorCommands implements CommandRegistrar
     public int iterateFakePlayerUse(CommandSourceStack source, String fakePlayerName, int beginInterval, int endInterval, int useTimes) throws CommandSyntaxException
     {
         Requires.commandCheckCreative(source);
-        ServerPlayer fakePlayerEntity = source.getServer().getPlayerList().getPlayer(fakePlayerName);
+        ServerPlayer fakePlayerEntity = source.getServer().getPlayerList().getPlayerByName(fakePlayerName);
         //限制开始间隔必须小于结束间隔，否则没有意义（先判断遍历的间隔是否合法，这样在如果不合法了可以少创建一个变量）
         if(beginInterval > endInterval)throw invalidRangeException.create();
         //判断目标是否存在
