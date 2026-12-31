@@ -31,6 +31,8 @@ import java.util.Map;
 import java.util.UUID;
 
 import static Carpet29Addition.RegistrationRules.itemAlarmForContainer;
+import static Carpet29Addition.stonecutters.ClassTransformers.itemInputToIdentifier;
+import static Carpet29Addition.utils.Translator.fullTranslationComponent;
 import static Carpet29Addition.utils.Translator.get29StyledTranslationComponent;
 import static carpet.script.value.NBTSerializableValue.getInventoryAt;
 import static net.minecraft.ChatFormatting.*;
@@ -88,10 +90,7 @@ public class ItemAlarmForContainerCommands implements CommandRegistrar
             this.mode = 1;//黑名单
             this.level = level;
             this.pos = pos;
-            this.itemId = BuiltInRegistries.ITEM.getKey(itemId.item
-                    //? if>=26.1
-                            ()
-                    .value());
+            this.itemId = itemInputToIdentifier(itemId);
             this.startTick = startTick;
             this.offset = (int)(startTick / this.cycle) * this.cycle - (int)startTick;
         }
@@ -101,10 +100,7 @@ public class ItemAlarmForContainerCommands implements CommandRegistrar
             this.mode = 2;//白名单
             this.level = level;
             this.pos = pos;
-            this.itemId = BuiltInRegistries.ITEM.getKey(itemId.item
-                    //? if>=26.1
-                    ()
-                    .value());
+            this.itemId = itemInputToIdentifier(itemId);
             this.startTick = startTick;
             this.offset = (int)(startTick / this.cycle) * this.cycle - (int)startTick;
         }
@@ -114,10 +110,7 @@ public class ItemAlarmForContainerCommands implements CommandRegistrar
             this.mode = 3;//大于
             this.level = level;
             this.pos = pos;
-            this.itemId = BuiltInRegistries.ITEM.getKey(itemId.item
-                    //? if>=26.1
-                            ()
-                    .value());
+            this.itemId = itemInputToIdentifier(itemId);
             this.startTick = startTick;
             this.offset = (int)(startTick / this.cycle) * this.cycle - (int)startTick;
             this.capacity = capacity;
@@ -128,10 +121,7 @@ public class ItemAlarmForContainerCommands implements CommandRegistrar
             this.mode = 4;//小于
             this.level = level;
             this.pos = pos;
-            this.itemId = BuiltInRegistries.ITEM.getKey(itemId.item
-                    //? if>=26.1
-                            ()
-                    .value());
+            this.itemId = itemInputToIdentifier(itemId);
             this.startTick = startTick;
             this.offset = (int)(startTick / this.cycle) * this.cycle - (int)startTick;
             this.capacity = capacity;
@@ -142,10 +132,7 @@ public class ItemAlarmForContainerCommands implements CommandRegistrar
             this.mode = 5;//等于
             this.level = level;
             this.pos = pos;
-            this.itemId = BuiltInRegistries.ITEM.getKey(itemId.item
-                    //? if>=26.1
-                            ()
-                    .value());
+            this.itemId = itemInputToIdentifier(itemId);
             this.startTick = startTick;
             this.offset = (int)(startTick / this.cycle) * this.cycle - (int)startTick;
             this.capacity = capacity;
@@ -156,10 +143,7 @@ public class ItemAlarmForContainerCommands implements CommandRegistrar
             this.mode = 6;//不等于
             this.level = level;
             this.pos = pos;
-            this.itemId = BuiltInRegistries.ITEM.getKey(itemId.item
-                    //? if>=26.1
-                            ()
-                    .value());
+            this.itemId = itemInputToIdentifier(itemId);
             this.startTick = startTick;
             this.offset = (int)((startTick / this.cycle) * this.cycle - startTick);
             this.capacity = capacity;
@@ -176,7 +160,7 @@ public class ItemAlarmForContainerCommands implements CommandRegistrar
             PlayerList playerList = server.getPlayerList();
             ServerPlayer player = playerList.getPlayer(playerUUID);
             if(player == null)return;
-            player.sendSystemMessage(Messenger.c(get29StyledTranslationComponent("stop.head", YELLOW, pos.getX(), pos.getY(), pos.getZ()), get29StyledTranslationComponent("stop.body", YELLOW, get29StyledTranslationComponent("modeNames." + (mode >= 1 && mode <= 6 ? mode : 0), YELLOW))));
+            player.sendSystemMessage(Messenger.c(fullTranslationComponent("Carpet29Addition.commands.ItemAlarmForContainerCommands.stop.head", YELLOW, pos.getX(), pos.getY(), pos.getZ()), fullTranslationComponent("Carpet29Addition.commands.ItemAlarmForContainerCommands.stop.body", YELLOW, fullTranslationComponent("Carpet29Addition.commands.ItemAlarmForContainerCommands.modeNames." + (mode >= 1 && mode <= 6 ? mode : 0), YELLOW))));//哇真的好长啊
         }
         public void finish()//检测到触发警报时
         {
