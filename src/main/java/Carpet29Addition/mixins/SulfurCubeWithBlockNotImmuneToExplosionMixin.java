@@ -22,7 +22,7 @@ public abstract class SulfurCubeWithBlockNotImmuneToExplosionMixin extends Abstr
     protected SulfurCubeWithBlockNotImmuneToExplosionMixin(EntityType<? extends AbstractCubeMob> type, Level level){super(type, level);}
 
     @Inject(method = "hurtServer", at = @At(value = "INVOKE", target = "net/minecraft/world/damagesource/DamageSource.is(Lnet/minecraft/tags/TagKey;)Z",ordinal = 2), cancellable = true)
-    private void safeHurtServer(ServerLevel level, DamageSource source, float damage, CallbackInfoReturnable<Boolean> cir)
+    private void notImmuneToExplosion(ServerLevel level, DamageSource source, float damage, CallbackInfoReturnable<Boolean> cir)
     {
         if(!sulfurCubeWithBlockNotImmuneToExplosion) return;
         if(source.is(DamageTypeTags.IS_EXPLOSION)) cir.setReturnValue(super.hurtServer(level, source, damage));
