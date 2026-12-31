@@ -41,7 +41,7 @@ public class AxeRemoveWaxFromSignMixin
             serverLevel.playSound(null, signBlockEntity.getBlockPos(), signBlockEntity.getSignInteractionFailedSoundEvent(), SoundSource.BLOCKS);
             if(axeRemoveWaxFromSignConsumesDurability)//默认不会消耗耐久，由规则控制是否消耗耐久
             {//用斧头刮个蜡能耗啥耐久啊我靠
-                //? if > 1.21.4
+                //? if > 1.21.5
                 itemStack.hurtAndBreak(1, player, hand);
                 //? else
                 //itemStack.consume(1, player);
