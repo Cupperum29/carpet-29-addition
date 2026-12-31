@@ -138,7 +138,7 @@ public abstract class HopperCounterCalculateBoxLoaderMixin implements HopperCoun
                     Item item = e.getKey();
                     MutableComponent itemName = Component.translatable(item.getDescriptionId());
                     Style itemStyle = itemName.getStyle();
-                    //? if >= 1.21.4
+                    //? if >= 1.21.2
                     TextColor color = guessColor(item, server.overworld());
                     //? else
                     //TextColor color = guessColor(item, server.registryAccess());
