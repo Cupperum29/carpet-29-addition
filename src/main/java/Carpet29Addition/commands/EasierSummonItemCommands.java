@@ -59,7 +59,7 @@ public class EasierSummonItemCommands  implements CommandRegistrar
         //?if >=26.1
         ItemStack stack = new ItemStack(itemInput.item(), count);
         //?else
-        //ItemStack stack = new ItemStack(itemInput.item, count);
+        //ItemStack stack = new ItemStack(itemInput.getItem(), count);
         //下面抄生物掉落物的逻辑
         ItemEntity droppedItem = new ItemEntity(level, pos.x, pos.y, pos.z, stack, 0, 0, 0);//三个0取消随机动量
         droppedItem.setNoPickUpDelay();
@@ -72,7 +72,7 @@ public class EasierSummonItemCommands  implements CommandRegistrar
         //?if >=26.1
         ItemStack stack = new ItemStack(itemInput.item(), count);
         //?else
-        //ItemStack stack = new ItemStack(itemInput.item, count);
+        //ItemStack stack = new ItemStack(itemInput.getItem(), count);
         //下面抄生物掉落物的逻辑
         ItemEntity droppedItem = new ItemEntity(level, pos.x, pos.y, pos.z, stack, 0, 0, 0);//三个0取消随机动量
         droppedItem.setNoPickUpDelay();
