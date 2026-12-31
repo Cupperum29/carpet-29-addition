@@ -53,6 +53,7 @@ public class Translator
     {
         return Component.translatable(fullKey);
     }
+    //fullTranslationComponent(fullKey,args)
     public static MutableComponent fullTranslationComponent(String fullKey,Object... args)//带参数
     {
         return Component.translatable(fullKey,args);
@@ -68,6 +69,7 @@ public class Translator
         return Component.translatable(fullKey,args).withStyle(color);
     }
     //只需输入自定义结尾键名，前面接上调用处的类路径
+    //下面的方法不能在Mixin类和内部类里用
     //get29StyledTranslationComponent(custom)
     public static MutableComponent get29StyledTranslationComponent(String custom)//主要是指令抛异常用的无颜色方法，因为他自带红色
     {
