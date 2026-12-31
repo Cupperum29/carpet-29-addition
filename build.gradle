@@ -21,50 +21,104 @@ stonecutter.files {
 }
 
 // 把 ">= 26.2<26.4" 之类的链式条件解析成布尔值。
+// 支持的标记写法（仿 Stonecutter，块一律以 //?} 收尾，不支持单行/内联写法）：
+//   //? if >= 26.1 { ... //?}
+//   //? if >= 26.1 { ... //?} else { ... //?}
+//   //? if >= 26.4 { ... //?} else if >= 26.1 { ... //?} else { ... //?}
+//   //? if >= 26.4 { ... //?} elif >= 26.1 { ... //?} elif >= 1.21.11 { ... //?} else { ... //?}
+//       （elif 是 stonecutter 对 else if 的简写，两者等价、可混用）
+//   也兼容省略大括号/省略 "}" 的写法：//? if >=26.1 ... //? else ... //?}、//? elif >=26.1 ... //?}
 // 注意：标记行本身的写法要宽容——stonecutter 允许 "//? if"、"//?if"、"//? if >= 26.2"（操作符后有空格）、
-// "//?}"、"//? }"（收尾标记带空格），全部都要认，否则 skip 状态会溢出到文件末尾把内容吞掉。
+// "//?}"、"//? }"（收尾标记带空格）、"//?}else{"、"//?} else {"，全部都要认，
+// 否则 skip 状态会溢出到文件末尾把内容吞掉。
 def processConditionalComments = { File src, String version ->
     if (!src.exists()) return ""
     def pa = version.split('\\.')*.toInteger()
+
+    // 判断单个条件串（如 ">= 26.2 <26.4"）在当前版本下是否成立
+    def evalCondition = { String raw ->
+        // 先去掉结尾的 "{"（"//? if >= 26.2{" 这种），再去掉操作符与版本号之间的空格（">= 26.2" -> ">=26.2"）。
+        // 不去掉的话按空白切分会把 ">=" 拆成 op=">" + 版本号 "="，toInteger() 直接抛 NumberFormatException
+        def cond = raw.replaceAll(/\{.*$/, "").trim()
+        cond = cond.replaceAll(/([<>=!]+)\s+/, '$1')
+        def allMatch = true
+        cond.split(/\s+/).each { part ->
+            if (!part) return
+            def m = (part =~ /^([<>=!]*)([0-9][0-9.]*)$/)
+            if (!m.matches()) return   // 认不出的条件项就忽略，别误伤内容
+            def op = m[0][1] ?: '=='
+            def pb = m[0][2].split('\\.')*.toInteger()
+            def maxLen = Math.max(pa.size(), pb.size())
+            def cmp = 0
+            for (int i = 0; i < maxLen; i++) {
+                def va = i < pa.size() ? pa[i] : 0
+                def vb = i < pb.size() ? pb[i] : 0
+                if (va != vb) { cmp = va - vb; break }
+            }
+            def match = true
+            if (op == '>=') match = cmp >= 0
+            else if (op == '<=') match = cmp <= 0
+            else if (op == '>') match = cmp > 0
+            else if (op == '<') match = cmp < 0
+            else if (op == '!=') match = cmp != 0
+            else if (op == '==') match = cmp == 0
+            if (!match) { allMatch = false }
+        }
+        return allMatch
+    }
+
     def lines = src.readLines()
     def result = []
-    def skipStack = []   // 每层条件块是否跳过；用栈而非单标志，顺带支持嵌套块
+    // 条件块栈（用栈而非单标志，顺带支持嵌套块）。每层是一个 Map：
+    //   parentSkip: 外层当前分支是否跳过（外层被跳过时，内层无论条件真假都不输出）
+    //   skip      : 本层当前分支是否跳过 = parentSkip || 本分支条件不成立 || 前面的分支已命中
+    //   taken     : 这条 if / else if 链里是否已有分支命中过（决定后面的 else 分支是否跳过）
+    def stack = []
+
     lines.each { line ->
         def trimmed = line.trim()
-        def compact = trimmed.replaceAll(/\s+/, "")
-        def ifMatch = (trimmed =~ /^\/\/\?\s*if\s*(.+)$/)
-        if (ifMatch.matches()) {
-            def cond = ifMatch[0][1].replaceAll(/\{.*$/, "").trim()
-            // 先去掉操作符与版本号之间的空格（">= 26.2" -> ">=26.2"）。
-            // 不去掉的话按空白切分会把 ">=" 拆成 op=">" + 版本号 "="，toInteger() 直接抛 NumberFormatException
-            cond = cond.replaceAll(/([<>=!]+)\s+/, '$1')
-            def allMatch = true
-            cond.split(/\s+/).each { part ->
-                if (!part) return
-                def m = (part =~ /^([<>=!]*)([0-9][0-9.]*)$/)
-                if (!m.matches()) return   // 认不出的条件项就忽略，别误伤内容
-                def op = m[0][1] ?: '=='
-                def pb = m[0][2].split('\\.')*.toInteger()
-                def maxLen = Math.max(pa.size(), pb.size())
-                def cmp = 0
-                for (int i = 0; i < maxLen; i++) {
-                    def va = i < pa.size() ? pa[i] : 0
-                    def vb = i < pb.size() ? pb[i] : 0
-                    if (va != vb) { cmp = va - vb; break }
+
+        if (trimmed.startsWith("//?")) {
+            def body = trimmed.substring(3).trim()
+            // "//?}..." 这种带 "}" 的标记：先吃掉 "}"，剩下的可能是空（纯收尾）、else 或 else if
+            def hasBrace = body.startsWith("}")
+            if (hasBrace) body = body.substring(1).trim()
+
+            def ifMatch = (body =~ /^if\s*(.+)$/)
+            // else if 与 elif 是同一种东西的两种写法，统一归到 elseIfMatch 处理
+            def elseIfMatch = (body =~ /^(?:else\s*if|elif)\s*(.+)$/)
+
+            if (ifMatch.matches()) {
+                // 新开一个 if 块
+                def parentSkip = stack.isEmpty() ? false : stack.last().skip as boolean
+                def match = evalCondition(ifMatch[0][1])
+                stack << [parentSkip: parentSkip, skip: parentSkip || !match, taken: match]
+            } else if (hasBrace && body.isEmpty()) {
+                // 纯收尾 "//?}"：结束当前块。
+                // 注意必须用 remove(size - 1) 弹出栈顶，不能用 Groovy 的 List.pop()——
+                // 它的语义是"删第一个元素"，嵌套块时会把最外层删掉、留下内层，分支状态全乱
+                if (!stack.isEmpty()) stack.remove(stack.size() - 1)
+            } else if (elseIfMatch.matches()) {
+                // else if：同一 if 链的下一个分支，只有前面分支都没命中且自身条件成立才输出
+                if (!stack.isEmpty()) {
+                    def frame = stack.last()
+                    def match = evalCondition(elseIfMatch[0][1])
+                    frame.skip = frame.parentSkip || frame.taken || !match
+                    frame.taken = frame.taken || match
                 }
-                def match = true
-                if (op == '>=') match = cmp >= 0
-                else if (op == '<=') match = cmp <= 0
-                else if (op == '>') match = cmp > 0
-                else if (op == '<') match = cmp < 0
-                else if (op == '!=') match = cmp != 0
-                else if (op == '==') match = cmp == 0
-                if (!match) { allMatch = false }
+            } else if (body ==~ /^else(\s*\{)?$/) {
+                // else：兜底分支，前面分支都没命中才输出
+                if (!stack.isEmpty()) {
+                    def frame = stack.last()
+                    frame.skip = frame.parentSkip || frame.taken
+                    frame.taken = true
+                }
             }
-            skipStack << !allMatch
-        } else if (compact == "//?}") {
-            if (!skipStack.isEmpty()) skipStack.pop()
-        } else if (!skipStack.any { it }) {
+            // 认不出的 //? 标记行一律丢弃（当注释处理，不输出）
+            return
+        }
+
+        if (stack.isEmpty() || !stack.last().skip) {
             result << line
         }
     }
