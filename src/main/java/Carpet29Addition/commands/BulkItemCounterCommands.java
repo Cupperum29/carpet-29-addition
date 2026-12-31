@@ -158,7 +158,7 @@ public class BulkItemCounterCommands implements CommandRegistrar
                         Item item = e.getKey();
                         MutableComponent itemName = Component.translatable(item.getDescriptionId());
                         Style itemStyle = itemName.getStyle();
-                        //?if > 1.21
+                        //?if >= 1.21.2
                         TextColor color = guessColor(item, source.getLevel());
                         //?else
                         //TextColor color = guessColor(item, source.getLevel().getServer().registryAccess());
