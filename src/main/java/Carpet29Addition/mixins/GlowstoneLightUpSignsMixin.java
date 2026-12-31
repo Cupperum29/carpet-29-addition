@@ -14,21 +14,20 @@ import net.minecraft.world.item.SignApplicator;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.SignBlock;
 import net.minecraft.world.level.block.entity.SignBlockEntity;
-//? if >=26.3{
-import net.minecraft.world.level.block.entity.SignTextSlot;
-//?}
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.BlockHitResult;
-//? if >1.21.8
-import org.jspecify.annotations.NonNull;
+
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import static Carpet29Addition.RegistrationRules.glowstoneDustLightUpSigns;
-
+//? if >=26.3
+import net.minecraft.world.level.block.entity.SignTextSlot;
+//? if >=1.21.11
+import org.jspecify.annotations.NonNull;
 @Mixin(SignBlock.class)
 public class GlowstoneLightUpSignsMixin implements SignApplicator
 {
@@ -58,7 +57,7 @@ public class GlowstoneLightUpSignsMixin implements SignApplicator
                     , itemStack
                     , player))
             {
-                //? if > 1.21.4
+                //? if > 1.21.5
                 sign.executeClickCommandsIfPresent(serverLevel, player, pos, isFrontText);
                 //? else
                 //sign.executeClickCommandsIfPresent(player, level, pos, isFrontText);
@@ -71,7 +70,7 @@ public class GlowstoneLightUpSignsMixin implements SignApplicator
                 //? else
                 //cir.setReturnValue(InteractionResult.SUCCESS);
             }
-            //? if >= 1.21.4
+            //? if >= 1.21.2
             else cir.setReturnValue(InteractionResult.TRY_WITH_EMPTY_HAND);//第二次点击的结果
             //? else
             //else cir.setReturnValue(InteractionResult.SUCCESS_NO_ITEM_USED);
@@ -100,7 +99,7 @@ public class GlowstoneLightUpSignsMixin implements SignApplicator
     }
     //? }else{
     /^@Override
-    //? if >1.21.8
+    //? if >1.21.10
     public boolean tryApplyToSign(@NonNull Level level, @NonNull SignBlockEntity sign, boolean isFrontText, @NonNull Player player)
     //? else
     //public boolean tryApplyToSign(Level level, SignBlockEntity sign, boolean isFrontText, Player player)
