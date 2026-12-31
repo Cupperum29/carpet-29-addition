@@ -35,7 +35,7 @@ public class HopperCounterParseBoxTypeMixin implements HopperCounterParseBoxType
     private void Parse(MinecraftServer server, ItemStack stack, CallbackInfo ci)
     {
         if (!(RegistrationRules.hopperCounterParseBoxType && CarpetSettings.hopperCounters)) return;
-        //? if >= 1.21.2
+        //? if >= 1.21.4
         if(!stack.is(ItemTags.SHULKER_BOXES))return;
         //? else
         //if(!(stack.getItem().toString().contains("shulker_box")))return;
