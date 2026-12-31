@@ -187,7 +187,7 @@ public class RegistrationRules
     //27.可拆解冰块
     @Rule(
             categories = {"29", FEATURE},
-            validators = {ReloadRecipeOnChange.class}
+            validators = ReloadRecipeOnChange.class
          )
     public static boolean iceBreakdown = false;
 
@@ -195,7 +195,7 @@ public class RegistrationRules
     //? if >= 1.21.4{
     @Rule(
             categories = {"29", FEATURE},
-            validators = {ReloadRecipeOnChange.class}
+            validators = ReloadRecipeOnChange.class
          )
     public static boolean usefulResinClump = false;
     //?}
@@ -203,14 +203,14 @@ public class RegistrationRules
     /*//29.冰锥合成冰块
     @Rule(
             categories = {"29", FEATURE},
-            validators = {ReloadRecipeOnChange.class}
+            validators = ReloadRecipeOnChange.class
          )
     public static boolean iciclesCraftIntoIce = false;
 
     //30.冰锥合成冰晶
     @Rule(
             categories = {"29", FEATURE},
-            validators = {ReloadRecipeOnChange.class}
+            validators = ReloadRecipeOnChange.class
          )
     public static boolean iciclesCraftIntoIceCrystal = false;
     *///?}
@@ -256,13 +256,13 @@ public class RegistrationRules
     public static boolean easierSummonItemCommands = false;
 
     //40.更详细的kill指令反馈
-    @Rule(categories = {"29", FEATURE, CREATIVE})
+    @Rule(categories = {"29", CREATIVE})
     public static boolean detailedKillCommandFeedback = false;
 
     //41.自定义记录器更新间隔
     @Rule(
-            categories = {"29", FEATURE},
-            validators = {PositiveInteger.class}
+            categories = "29",
+            validators = PositiveInteger.class
          )
     public static int customLoggerUpdateInterval = 20;
 
@@ -271,4 +271,10 @@ public class RegistrationRules
     //42.带方块硫方怪不免疫TNT爆炸
     @Rule(categories = {"29", FEATURE})
     public static boolean sulfurCubeWithBlockNotImmuneToExplosion = false;
+
+    /*
+    //114514.自定义循环命令方块运行间隔
+    @Rule(categories = {"29", CREATIVE})
+    public static boolean customRepeatingCommandBlockInterval = false;
+     */
 }

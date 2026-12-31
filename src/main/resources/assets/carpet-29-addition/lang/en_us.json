@@ -138,6 +138,10 @@
   "carpet.rule.sulfurCubeWithBlockNotImmuneToExplosion.name": "Sulfur Cube with Block Not Immune to Explosion",
   "carpet.rule.sulfurCubeWithBlockNotImmuneToExplosion.desc": "When enabled, sulfur cube will not be immune to TNT explosion damage",
   "carpet.rule.sulfurCubeWithBlockNotImmuneToExplosion.extra.0": "You don't want your perimeter to be full of sulfur cubes, do you?",
+  //Custom repeating command block interval
+  "carpet.rule.customRepeatingCommandBlockInterval.name": "Custom Repeating Command Block Interval",
+  "carpet.rule.customRepeatingCommandBlockInterval.desc": "Adds an input box to the repeating command block GUI to set its running interval, unit: gt",
+  "carpet.rule.customRepeatingCommandBlockInterval.extra.0": "Only affects the command block, not command block minecarts",
 //Commands
   //validators
   "Carpet29Addition.commands.validators.PlayerEntityType.PLAYER_NOT_EXIST": "Player entity %s does not exist, please try again!",
