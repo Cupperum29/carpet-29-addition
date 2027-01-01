@@ -28,13 +28,13 @@ public abstract class SnowGolemImmuneMeltingMixin extends AbstractGolem
                     method = "aiStep",
                     at = @At(
                             value = "INVOKE",
-                            //? if > 1.21.8
+                            //? if >= 1.21.11
                             target = "Lnet/minecraft/world/attribute/EnvironmentAttributeSystem;getValue(Lnet/minecraft/world/attribute/EnvironmentAttribute;Lnet/minecraft/world/phys/Vec3;)Ljava/lang/Object;"
                             //? else
                             //target = "Lnet/minecraft/core/Holder;is(Lnet/minecraft/tags/TagKey;)Z"
                             )
             )
-    //? if > 1.21.8
+    //? if >= 1.21.11
     private Object BiomeAndNether(Object original)
     //? else
     //private boolean BiomeAndNether(boolean original)
@@ -44,7 +44,7 @@ public abstract class SnowGolemImmuneMeltingMixin extends AbstractGolem
     }
 
     //免疫水方块和下雨的融化（其实不该叫融化，因为不受SNOW_GOLEM_MELTS控制）
-    @ModifyReturnValue(method = "isSensitiveToWater", at = @At("RETURN"),require = 1)
+    @ModifyReturnValue(method = "isSensitiveToWater", at = @At("RETURN"), require = 1)
     private boolean water(boolean original)
     {
         return !snowGolemImmuneMelting && original; //免疫水true -> 对水敏感false，因此要取反
