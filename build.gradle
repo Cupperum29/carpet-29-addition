@@ -199,8 +199,13 @@ dependencies {
         } else {
             modImplementation "carpet:fabric-carpet:${project.carpet_version}"
         }
-        modCompileOnly "fi.dy.masa.litematica:litematica-fabric-${project.litematica_version}"
-        modCompileOnly "fi.dy.masa.malilib:malilib-fabric-${project.malilib_version}"
+        // transitive=false：malilib/litematica 的 POM 传递依赖 1.21.10 版 fabric 模块
+        // （如 fabric-resource-loader-v1 1.0.4，其 loom:injected_interfaces 会把 DataResourceStore
+        // 接口注入 MinecraftServer），与本环境 fabric-api 0.134.1 捆绑的 1.0.2 同 ID 冲突，
+        // 运行时 Loader 去重排除 1.0.4 后注入的接口找不到类，Bootstrap 阶段即崩（2027-01-01 崩溃报告）。
+        // 故必须切断传递依赖，只留 malilib/litematica 本体。
+        modCompileOnly("fi.dy.masa.litematica:litematica-fabric-${project.litematica_version}") { transitive = false }
+        modCompileOnly("fi.dy.masa.malilib:malilib-fabric-${project.malilib_version}") { transitive = false }
     }
     else
     {
@@ -455,6 +460,177 @@ tasks.register("verifyCommandArgumentImports") {
             throw new GradleException("指令参数 import 自检失败（${mcVer}）:\n  - " + problems.join("\n  - "))
         }
     }
+}
+
+// 检验 mixin 类的目标是否真实存在
+def readClassConstantStrings = { byte[] bytes ->
+    def strings = []
+    def din = new DataInputStream(new ByteArrayInputStream(bytes))
+    if ((din.readInt() & 0xFFFFFFFFL) != 0xCAFEBABEL) return strings
+    din.readUnsignedShort(); din.readUnsignedShort()   // minor_version、major_version
+    int cpCount = din.readUnsignedShort()
+    for (int i = 1; i < cpCount; i++) {
+        int tag = din.readUnsignedByte()
+        switch (tag) {
+            case 1: strings << din.readUTF(); break                          // Utf8（注解字符串就存这）
+            case 3: case 4: din.skipBytes(4); break                           // Integer / Float
+            case 5: case 6: din.skipBytes(8); i++; break                      // Long / Double（占两个槽位）
+            case 7: case 8: case 16: case 19: case 20: din.skipBytes(2); break // Class/String/MethodType/Module/Package
+            case 15: din.skipBytes(3); break                                  // MethodHandle
+            case 9: case 10: case 11: case 12: case 17: case 18: din.skipBytes(4); break // Fieldref/Methodref/…
+            default: throw new GradleException("未知的常量池 tag ${tag}")
+        }
+    }
+    return strings
+}
+
+tasks.register("verifyMixinTargets") {
+    description = "自检编译产出的 mixin 类：@At(target=…) 里的类/方法/字段必须在当前版本类路径里真实存在"
+    group = "verification"
+    doLast {
+        // 只认“整串就是一个目标描述符”的字符串，避免误伤普通字符串常量
+        def methPat = ~/^L([A-Za-z0-9_\/$]+);([A-Za-z0-9_$<>]+)(\([A-Za-z0-9_\/;$\[\]]*\)[A-Za-z0-9_\/;\[]+)$/
+        def fieldPat = ~/^L([A-Za-z0-9_\/$]+);([A-Za-z0-9_$<>]+):([A-Za-z0-9_\/;$\[\[]+)$/
+
+        // 1) 给当前版本的类路径建索引：内部类名（net/minecraft/…） -> 它所在的 jar/目录
+        def cpFiles = []
+        ["compileClasspath", "clientCompileClasspath"].each { name ->
+            def cfg = configurations.findByName(name)
+            if (cfg != null) cpFiles.addAll(cfg.files)
+        }
+        [file("${buildDir}/classes/java/main"), file("${buildDir}/classes/java/client")].each { d ->
+            if (d.exists()) cpFiles << d
+        }
+        def zipCache = [:]     // jar 文件 -> ZipFile（避免反复打开）
+        def classIndex = [:]
+        cpFiles.each { File f ->
+            if (!f.exists()) return
+            if (f.isDirectory()) {
+                f.eachFileRecurse { File c ->
+                    if (!c.name.endsWith(".class")) return
+                    def rel = f.toPath().relativize(c.toPath()).toString().replace('\\', '/')
+                    def cn = rel.substring(0, rel.length() - 6)
+                    if (!classIndex.containsKey(cn)) classIndex[cn] = f
+                }
+            } else if ((f.name.endsWith(".jar") || f.name.endsWith(".zip")) && !zipCache.containsKey(f)) {
+                try {
+                    def zf = new java.util.zip.ZipFile(f)
+                    zipCache[f] = zf
+                    zf.entries().each { e ->
+                        if (!e.isDirectory() && e.name.endsWith(".class")) {
+                            def cn = e.name.substring(0, e.name.length() - 6)
+                            if (!classIndex.containsKey(cn)) classIndex[cn] = f
+                        }
+                    }
+                } catch (Exception ignored) { /* 不是 zip 的文件跳过 */ }
+            }
+        }
+
+        // 2) 读一个类的成员签名与继承关系（方法/字段 + 父类/接口），用 JDK25 自带的 ClassFile 解析器
+        def classInfoCache = [:]
+        def readClassInfo = { String owner ->
+            if (classInfoCache.containsKey(owner)) return classInfoCache[owner]
+            byte[] cb = null
+            def src = classIndex[owner]
+            if (src != null) {
+                if (src.isDirectory()) {
+                    def cf = new File(src, owner + ".class")
+                    if (cf.exists()) cb = cf.bytes
+                } else {
+                    def e = zipCache[src]?.getEntry(owner + ".class")
+                    if (e != null) cb = zipCache[src].getInputStream(e).bytes
+                }
+            }
+            def methods = new HashSet<String>()
+            def fields = new HashSet<String>()
+            String superName = null
+            def interfaces = []
+            if (cb != null) {
+                def model = java.lang.classfile.ClassFile.of().parse(cb)
+                model.methods().each { m -> methods << (m.methodName().stringValue() + m.methodType().stringValue()) }
+                model.fields().each { fd -> fields << (fd.fieldName().stringValue() + ':' + fd.fieldType().stringValue()) }
+                // superclass()/interfaces() 返回 ClassEntry，asInternalName() 是内部名（net/minecraft/…）
+                if (model.superclass().isPresent()) superName = model.superclass().get().asInternalName()
+                model.interfaces().each { i -> interfaces << i.asInternalName() }
+            }
+            return classInfoCache[owner] = [methods: methods, fields: fields, superName: superName, interfaces: interfaces]
+        }
+
+        // 成员可能声明在父类或接口里（如 1.21.11 的 EnvironmentAttributeSystem.getValue 二参版是
+        // 接口 EnvironmentAttributeReader 的默认方法）——按 JVM 解析规则沿继承链找，不能只看自身
+        def hasMember = { String owner, String sig, String kind ->
+            def visited = [] as Set
+            def stack = [owner]
+            while (!stack.isEmpty()) {
+                def cur = stack.removeLast()
+                if (!visited.add(cur) || !classIndex.containsKey(cur)) continue
+                def info = readClassInfo(cur)
+                if ((kind == 'method' ? info.methods : info.fields).contains(sig)) return true
+                if (info.superName != null) stack << info.superName
+                stack.addAll(info.interfaces)
+            }
+            return false
+        }
+
+        // 兜底：target 指向 JDK 类（如 @At INVOKE 指向 Math.max）时类路径索引里没有，交给构建 JVM 的反射
+        def jdkClassExists = { String owner ->
+            try {
+                Class.forName(owner.replace('/', '.'), false, this.class.classLoader)
+                return true
+            } catch (Throwable ignored) { return false }
+        }
+
+        // 3) 扫 mixin 编译产物、逐条核对
+        def mixinDirs = [
+                file("${buildDir}/classes/java/main/Carpet29Addition/mixins"),
+                file("${buildDir}/classes/java/client/Carpet29Addition/client/mixins")
+        ].findAll { it.exists() }
+        def problems = []
+        mixinDirs.each { File dir ->
+            dir.eachFileRecurse { File cls ->
+                if (!cls.name.endsWith(".class")) return
+                def mixinName = cls.name - ".class"
+                readClassConstantStrings(cls.bytes).each { String s ->
+                    def mm = (s =~ methPat)
+                    if (mm.matches()) {
+                        def owner = mm[0][1], name = mm[0][2], desc = mm[0][3]
+                        if (!classIndex.containsKey(owner)) {
+                            if (!jdkClassExists(owner)) {
+                                problems << "${mixinName}: 目标类不存在（${mcVer}）: ${owner}   ← target=${s}"
+                            }
+                            return
+                        }
+                        if (!hasMember(owner, name + desc, 'method')) {
+                            problems << "${mixinName}: ${owner} 里没有方法 ${name}${desc}   ← target=${s}"
+                        }
+                        return
+                    }
+                    def fm = (s =~ fieldPat)
+                    if (fm.matches()) {
+                        def owner = fm[0][1], name = fm[0][2], desc = fm[0][3]
+                        if (!classIndex.containsKey(owner)) {
+                            if (!jdkClassExists(owner)) {
+                                problems << "${mixinName}: 目标类不存在（${mcVer}）: ${owner}   ← target=${s}"
+                            }
+                            return
+                        }
+                        if (!hasMember(owner, name + ':' + desc, 'field')) {
+                            problems << "${mixinName}: ${owner} 里没有字段 ${name}:${desc}   ← target=${s}"
+                        }
+                    }
+                }
+            }
+        }
+        zipCache.values().each { try { it.close() } catch (Exception ignored) {} }
+        if (!problems.isEmpty()) {
+            throw new GradleException("Mixin 目标自检失败（${mcVer}）:\n  - " + problems.unique().join("\n  - "))
+        }
+    }
+}
+
+// 编译一完成就自检（compileJava / compileClientJava 任一跑完都会触发；自检失败则整个命令失败）
+tasks.matching { it.name == "compileJava" || it.name == "compileClientJava" }.configureEach {
+    finalizedBy "verifyMixinTargets"
 }
 
 tasks.matching { it.name == "build" }.configureEach {
