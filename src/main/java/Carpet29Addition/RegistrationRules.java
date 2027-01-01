@@ -1,6 +1,5 @@
 package Carpet29Addition;
 
-
 import carpet.CarpetServer;
 import carpet.api.settings.*;
 
@@ -274,7 +273,7 @@ public class RegistrationRules
     @Rule(categories = {"29", FEATURE})
     public static boolean sulfurCubeWithBlockNotImmuneToExplosion = false;
 
-    //43.修复开关怪物生成规则后怪物无法生成的问题
+    //43.修复开关怪物生成规则后怪物无法生成的问题（MC-304138）
     //? if >= 1.21.9{
     @Rule(categories = {"29", BUGFIX})
     public static boolean fixSpawnMobRule = true;
