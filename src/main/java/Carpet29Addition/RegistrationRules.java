@@ -5,6 +5,7 @@ import carpet.api.settings.*;
 
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.server.MinecraftServer;
+
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Objects;
