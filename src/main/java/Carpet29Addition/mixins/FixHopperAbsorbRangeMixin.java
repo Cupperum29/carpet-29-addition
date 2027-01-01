@@ -1,3 +1,4 @@
+/*
 package Carpet29Addition.mixins;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
@@ -24,3 +25,4 @@ public interface FixHopperAbsorbRangeMixin extends Container
         //return fixHopperAbsorbRange && original == Hopper.SUCK_AABB ? Block.box(0F, 11.0F, 0F, 16.0F-8E-7, 32.0F, 16.0F-8E-7).toAabbs().getFirst() : original;
     }
 }
+ */
