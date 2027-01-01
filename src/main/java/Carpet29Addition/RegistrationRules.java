@@ -239,9 +239,11 @@ public class RegistrationRules
     @Rule(categories = {"29", STORAGE_TECH, CALCULATOR})
     public static boolean boxLoaderEfficiencyCalculator = true;
 
+    /*
     //36.修复漏斗吸取范围 10^7容差
     @Rule(categories = {"29", STORAGE_TECH, BUGFIX})
     public static boolean fixHopperAbsorbRange = true;
+     */
 
     //37.修复水流推动掉落物范围
     @Rule(categories = {"29", STORAGE_TECH, BUGFIX})
@@ -271,6 +273,12 @@ public class RegistrationRules
     //42.带方块硫方怪不免疫TNT爆炸
     @Rule(categories = {"29", FEATURE})
     public static boolean sulfurCubeWithBlockNotImmuneToExplosion = false;
+
+    //43.修复开关怪物生成规则后怪物无法生成的问题
+    //? if >= 1.21.9{
+    @Rule(categories = {"29", BUGFIX})
+    public static boolean fixSpawnMobRule = true;
+    //?}
 
     /*
     //114514.自定义循环命令方块运行间隔

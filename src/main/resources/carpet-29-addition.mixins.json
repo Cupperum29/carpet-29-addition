@@ -16,7 +16,6 @@
     "CustomLoggerUpdateIntervalMixin",
     "DetailedKillCommandFeedbackMixin",
     "DisableLeaderZombieMixin",
-    "FixHopperAbsorbRangeMixin",
     "FixWaterPushRangeMixin",
     "GlowstoneLightUpSignsMixin",
     "HarmlessPillagersMixin",

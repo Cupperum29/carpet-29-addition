@@ -142,7 +142,10 @@
   "carpet.rule.customRepeatingCommandBlockInterval.name": "自定义循环命令方块运行间隔",
   "carpet.rule.customRepeatingCommandBlockInterval.desc": "为循环命令方块的GUI界面提供一个输入框，用于设置循环命令方块的运行间隔，单位:gt",
   "carpet.rule.customRepeatingCommandBlockInterval.extra.0": "只改方块不改命令方块矿车",
-//指令
+  //修复开关怪物生成规则后怪物无法生成的问题
+  "carpet.rule.fixSpawnMobRule.name": "修复开关怪物生成规则后怪物无法生成的问题",
+  "carpet.rule.fixSpawnMobRule.desc": "修复关闭再打开怪物生成规则后，怪物无法生成，需要玩家将难度设置为和平再设置为困难才能生成怪物的问题（MC-304138）",
+ //指令
   "Carpet29Addition.commands.validators.PlayerEntityType.PLAYER_NOT_EXIST": "玩家实体%s不存在，请重新输入！",
   "Carpet29Addition.commands.validators.PlayerEntityType.NOT_BOT": "玩家实体%s不是假人，请重新输入！",
   "Carpet29Addition.commands.validators.PlayerEntityType.warn.SHADOW_BOT": "假人%s是玩家shadow出来的假人，请重新输入！",

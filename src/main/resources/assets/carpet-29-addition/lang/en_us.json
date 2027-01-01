@@ -142,6 +142,9 @@
   "carpet.rule.customRepeatingCommandBlockInterval.name": "Custom Repeating Command Block Interval",
   "carpet.rule.customRepeatingCommandBlockInterval.desc": "Adds an input box to the repeating command block GUI to set its running interval, unit: gt",
   "carpet.rule.customRepeatingCommandBlockInterval.extra.0": "Only affects the command block, not command block minecarts",
+  //Fix spawn mob rule
+  "carpet.rule.fixSpawnMobRule.name": "Fix Spawn Mob Rule",
+  "carpet.rule.fixSpawnMobRule.desc": "Fixes the issue where a player needs to set the difficulty to peaceful and then to hard to spawn mobs after closing the spawn mob rule (MC-304138)",
 //Commands
   //validators
   "Carpet29Addition.commands.validators.PlayerEntityType.PLAYER_NOT_EXIST": "Player entity %s does not exist, please try again!",

@@ -20,6 +20,9 @@
     //? if >= 26.4{
     "SnowGolemShootIceBallsMixin",
     //? }
+    //? if >= 1.21.9{
+    "FixSpawnMobRuleMixin",
+    //? }
     //? if < 26.3{
     "CorrectMiningFatigue3Mixin",
     //? }
