@@ -20,6 +20,12 @@ public class DateHelper
                     Map.entry("中秋",new int[]{lunarToSolar(8,15)[0],lunarToSolar(8,15)[1],3}),
                     Map.entry("国庆",new int[]{10,1,7})
             );
+    //判断日期是否为节假日
+    public static boolean isFestival(final LocalDate date)
+    {
+        for(String festival : FESTIVAL_DATE.keySet()) if(isDateInRange(date,FESTIVAL_DATE.get(festival))) return true;
+        return false;
+    }
     //判断日期是否在指定范围内，范围为闭区间
     public static boolean isDateInRange(final LocalDate date, LocalDate start, LocalDate end)
     {

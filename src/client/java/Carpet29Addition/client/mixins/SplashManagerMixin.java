@@ -2,21 +2,31 @@ package Carpet29Addition.client.mixins;
 
 import Carpet29Addition.client.helpers.DateHelper;
 
+import net.minecraft.client.gui.components.SplashRenderer;
 import net.minecraft.client.resources.SplashManager;
+import net.minecraft.util.RandomSource;
 
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
+
+import static Carpet29Addition.client.helpers.DateHelper.isFestival;
 //? if >=1.21.11{
 import net.minecraft.network.chat.Component;
 import net.minecraft.ChatFormatting;
-//? }
+//? }else{
+/*import org.spongepowered.asm.mixin.Final;
+*///? }
 
 //标题彩蛋
 @Mixin(SplashManager.class)
@@ -181,8 +191,18 @@ public class SplashManagerMixin
                     Map.entry("国庆",List.of("国庆快乐！","1949年10月1日，中华人民共和国成立了！"))
             );
 
+    //? if >= 1.21.11
+    @Shadow public List<Component> splashes;
+    //? else
+    //@Final @Shadow public List<String> splashes;
+    @Inject(method = "getSplash", at = @At("HEAD"), cancellable = true)
+    private void appendCustomSplash(CallbackInfoReturnable<SplashRenderer> cir)
+    {
+        LocalDate now = LocalDate.now();
+        if(!(isFestival(now)))return;
+        cir.setReturnValue(new SplashRenderer(this.splashes.get(RandomSource.create().nextInt(this.splashes.size()))));
+    }
     //? if >= 1.21.11{
-    
     @Unique
     private static List<Component> yellowSplashes(List<String> texts)
     {
