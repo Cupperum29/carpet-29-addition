@@ -14,7 +14,6 @@ import static Carpet29Addition.utils.Translator.get29StyledTranslationComponent;
 //? if >=26.4{
 /*import carpet.utils.CommandHelper;
 *///?}elif >= 1.21.11{
-
 import net.minecraft.server.permissions.Permissions;
 //? }
 public class Requires

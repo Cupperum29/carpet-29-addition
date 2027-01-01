@@ -7,12 +7,11 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+import static Carpet29Addition.RegistrationRules.fixSpawnMobRule;
 //? if >= 1.21.11{
 import net.minecraft.world.level.gamerules.GameRule;
 import net.minecraft.world.level.gamerules.GameRules;
-
-import static Carpet29Addition.RegistrationRules.fixSpawnMobRule;
-
 //?} else {
 /*import net.minecraft.world.level.GameRules;
 *///?}
