@@ -145,6 +145,10 @@
   //Fix spawn mob rule
   "carpet.rule.fixSpawnMobRule.name": "Fix Spawn Mob Rule",
   "carpet.rule.fixSpawnMobRule.desc": "Fixes the issue where a player needs to set the difficulty to peaceful and then to hard to spawn mobs after closing the spawn mob rule (MC-304138)",
+  //44. Ctrl + middle click copies entity containers
+  "carpet.rule.copyEntityContainer.name": "Ctrl + Middle Click Copies Entity Containers",
+  "carpet.rule.copyEntityContainer.desc": "When enabled, players can copy an entity's container with Ctrl + middle click",
+  "carpet.rule.copyEntityContainer.extra.0": "This feature should be implemented in the vanilla game",
 //Commands
   //validators
   "Carpet29Addition.commands.validators.PlayerEntityType.PLAYER_NOT_EXIST": "Player entity %s does not exist, please try again!",

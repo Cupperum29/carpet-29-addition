@@ -26,6 +26,10 @@
     {
       "config":"carpet-29-addition.client.mixins.json",
       "environment":"client"
+    },
+    {
+      "config":"carpet-29-addition.client.versioned.mixins.json",
+      "environment":"client"
     }
   ],
   "depends":

@@ -145,6 +145,10 @@
   //修复开关怪物生成规则后怪物无法生成的问题
   "carpet.rule.fixSpawnMobRule.name": "修复开关怪物生成规则后怪物无法生成的问题",
   "carpet.rule.fixSpawnMobRule.desc": "修复关闭再打开怪物生成规则后，怪物无法生成，需要玩家将难度设置为和平再设置为困难才能生成怪物的问题（MC-304138）",
+  //44.ctrl+中键可复制实体容器
+  "carpet.rule.copyEntityContainer.name": "ctrl+中键可复制实体容器",
+  "carpet.rule.copyEntityContainer.desc": "启用该规则后，玩家可以使用ctrl+中键复制实体的容器",
+  "carpet.rule.copyEntityContainer.extra.0": "这在原版里竟然没有，Mojang又偷懒了",
  //指令
   "Carpet29Addition.commands.validators.PlayerEntityType.PLAYER_NOT_EXIST": "玩家实体%s不存在，请重新输入！",
   "Carpet29Addition.commands.validators.PlayerEntityType.NOT_BOT": "玩家实体%s不是假人，请重新输入！",

@@ -23,6 +23,9 @@
     //? if >= 1.21.9{
     "FixSpawnMobRuleMixin",
     //? }
+    //? if >= 1.21.4{
+    "CopyEntityContainerMixin",
+    //? }
     //? if < 26.3{
     "CorrectMiningFatigue3Mixin",
     //? }

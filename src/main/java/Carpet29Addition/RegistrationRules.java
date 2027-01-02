@@ -280,6 +280,9 @@ public class RegistrationRules
     public static boolean fixSpawnMobRule = true;
     //?}
 
+    //44.ctrl+中键可复制实体容器
+    @Rule(categories = {"29", CREATIVE})
+    public static boolean copyEntityContainer = false;
     /*
     //114514.自定义循环命令方块运行间隔
     @Rule(categories = {"29", CREATIVE})
